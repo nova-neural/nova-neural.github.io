@@ -57,6 +57,15 @@ let imageGenerationData = null;
 let lastAssistantAnswer = '';
 const LEGACY_STORAGE_KEYS = ['nova-conversations-v3'];
 const MODEL_KEY = 'nova-model-v4';
+const NOVA_REASONING_LEVEL_KEY = 'nova-reasoning-level-v1';
+const NOVA_REASONING_LEVELS = ['light', 'medium', 'hard', 'very-hard'];
+let reasoningLevel = (() => {
+  try {
+    const saved = localStorage.getItem(NOVA_REASONING_LEVEL_KEY);
+    return NOVA_REASONING_LEVELS.includes(saved) ? saved : 'medium';
+  } catch { return 'medium'; }
+})();
+
 const THEME_KEY = 'nova-theme-v1';
 let history = [];
 let conversations = [];
@@ -2157,6 +2166,26 @@ function addWaiting() {
   waiting.innerHTML = '<div class="bubble-avatar">N</div><div class="bubble-wrap"><div class="message-meta">NOVA · РАБОТАЕТ</div><div class="bubble"><div class="typing-line">Собираю ответ <span class="typing-dots"><i></i><i></i><i></i></span></div></div></div>';
   $('messages').appendChild(waiting); scrollToBottom(); currentWaiting = waiting;
 }
+function getReasoningInstruction(level = reasoningLevel) {
+  const instructions = {
+    light: 'Режим размышления — лёгкий: отвечай быстро и кратко, проверь только ключевое.',
+    medium: 'Режим размышления — средний: внимательно разберись в запросе и проверь основные выводы.',
+    hard: 'Режим размышления — сложный: проанализируй задачу по этапам, учти ограничения и альтернативы, проверь решение.',
+    'very-hard': 'Режим размышления — очень сложный: тщательно проверь предположения, крайние случаи, альтернативы и согласованность вывода; покажи пользователю ясный результат без скрытых внутренних рассуждений.'
+  };
+  return instructions[level] || instructions.medium;
+}
+function setReasoningLevel(value, persist = true) {
+  if (!NOVA_REASONING_LEVELS.includes(value)) value = 'medium';
+  reasoningLevel = value;
+  const control = $('reasoningLevel');
+  if (control && control.value !== value) control.value = value;
+  if (persist) {
+    try { localStorage.setItem(NOVA_REASONING_LEVEL_KEY, value); }
+    catch (error) { console.warn('[NOVA] Could not save reasoning level:', error?.message || error); }
+  }
+}
+
 async function requestAnswer() {
   if (busy || !history.some(m => m.role === 'user')) return;
   const accessToken = await getAccessToken();
@@ -2178,7 +2207,8 @@ async function requestAnswer() {
   const responseModel = model;
   const responseModelName = getModelName(responseModel);
   try {
-    const answer = await invokeNovaModel(responseModel, [systemPrompt, ...enrichedHistory.map(({ role, content }) => ({ role, content }))]);
+    const reasoningPrompt = { ...systemPrompt, content: systemPrompt.content + '\\n' + getReasoningInstruction() };
+    const answer = await invokeNovaModel(responseModel, [reasoningPrompt, ...enrichedHistory.map(({ role, content }) => ({ role, content }))]);
     const displayModelName = responseModelName;
     history.push({ role: 'assistant', content: answer });
     lastAssistantAnswer = answer;
@@ -2558,6 +2588,15 @@ $('renameChat').addEventListener('click', () => {
   chat.title = title.trim().slice(0, 64); chat.customTitle = true; saveConversations(); $('chatTitle').textContent = chat.title; renderHistory($('historySearch').value); showToast('Название обновлено');
 });
 $('historySearch').addEventListener('input', e => renderHistory(e.target.value));
+const reasoningLevelControl = $('reasoningLevel');
+if (reasoningLevelControl) {
+  setReasoningLevel(reasoningLevel, false);
+  reasoningLevelControl.addEventListener('change', event => {
+    setReasoningLevel(event.target.value);
+    const labels = { light: 'Лёгкий', medium: 'Средний', hard: 'Сложный', 'very-hard': 'Очень сложный' };
+    showToast('Уровень размышления: ' + labels[reasoningLevel]);
+  });
+}
 $('sendBtn').addEventListener('click', send);
 $('prompt').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
 $('prompt').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 155) + 'px'; });
