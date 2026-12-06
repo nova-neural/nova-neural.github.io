@@ -1862,9 +1862,22 @@ function novaCalculate(expression){
  try{const value=expr();return i===src.length&&Number.isFinite(value)?value:null;}catch(e){return e.message==='На ноль делить нельзя'?e.message:null;}
 }
 function tryLocalNovaTool(input){
- const text=String(input||'').trim(),m=text.match(/^(?:(?:сколько будет|посчитай|вычисли|calculate)\s*)?([-+]?\d[\d.,\s()+*/%^×÷-]{0,110})[?=]?$/i);
+ const text=String(input||'').trim();
+ if(/^(?:что ты помнишь|что помнишь|вспомни|найди в памяти|поищи в памяти|remember)\\b/i.test(text)){
+  const found=selectRelevantNovaMemory([{role:'user',content:text}],5);
+  return found.length?'Нашёл в локальной памяти NOVA:\\n'+found.map((x,i)=>(i+1)+'. '+x.text).join('\\n'):'Подходящих заметок в локальной памяти пока нет.';
+ }
+ const conversion=text.match(/^(?:переведи|конвертируй|convert)\\s+(-?\\d+(?:[.,]\\d+)?)\\s*(км|километр(?:а|ов)?|м|метр(?:а|ов)?|см|сантиметр(?:а|ов)?|кг|килограмм(?:а|ов)?|г|грамм(?:а|ов)?|л|литр(?:а|ов)?|мл|миллилитр(?:а|ов)?|мили|миль|фут(?:а|ов)?|дюйм(?:а|ов)?|фунт(?:а|ов)?|унци(?:я|и)|km|m|cm|kg|g|l|ml|mi|ft|in|lb|oz|c|f|°c|°f)\\s+(?:в|to)\\s+(мили|миль|км|километр(?:а|ов)?|метр(?:а|ов)?|м|см|сантиметр(?:а|ов)?|кг|килограмм(?:а|ов)?|грамм(?:а|ов)?|г|литр(?:а|ов)?|л|мл|фут(?:а|ов)?|дюйм(?:а|ов)?|фунт(?:а|ов)?|унци(?:я|и)|km|m|cm|kg|g|l|ml|mi|ft|in|lb|oz|c|f|°c|°f)$/i);
+ if(conversion){
+  const n=Number(conversion[1].replace(',','.')),unit=x=>({км:'km',километр:'km',километра:'km',километров:'km',km:'km',м:'m',метр:'m',метра:'m',метров:'m',m:'m',см:'cm',сантиметр:'cm',сантиметра:'cm',сантиметров:'cm',cm:'cm',кг:'kg',килограмм:'kg',килограмма:'kg',килограммов:'kg',kg:'kg',г:'g',грамм:'g',грамма:'g',граммов:'g',g:'g',л:'l',литр:'l',литра:'l',литров:'l',l:'l',мл:'ml',миллилитр:'ml',миллилитра:'ml',миллилитров:'ml',ml:'ml',мили:'mi',миль:'mi',mi:'mi',фут:'ft',фута:'ft',футов:'ft',ft:'ft',дюйм:'in',дюйма:'in',дюймов:'in',in:'in',фунт:'lb',фунта:'lb',фунтов:'lb',lb:'lb',унция:'oz',унции:'oz',oz:'oz',c:'c','°c':'c',f:'f','°f':'f'})[x.toLowerCase()]||x.toLowerCase();
+  const from=unit(conversion[2]),to=unit(conversion[3]);let value=null;
+  const factors={km:1000,m:1,cm:.01,kg:1,g:.001,l:1,ml:.001,mi:1609.344,ft:.3048,in:.0254,lb:.45359237,oz:.028349523125};
+  if(from==='c'&&to==='f')value=n*9/5+32;else if(from==='f'&&to==='c')value=(n-32)*5/9;else if(factors[from]&&factors[to])value=n*factors[from]/factors[to];
+  if(value!==null&&Number.isFinite(value))return n.toLocaleString('ru-RU')+' '+from+' = **'+Number(value.toPrecision(10)).toLocaleString('ru-RU')+' '+to+'**\\n\\nПеревод выполнен локально, без обращения к AI-провайдеру.';
+ }
+ const m=text.match(/^(?:(?:сколько будет|посчитай|вычисли|calculate)\\s*)?([-+]?\\d[\\d.,\\s()+*/%^×÷-]{0,110})[?=]?$/i);
  if(!m)return null;const result=novaCalculate(m[1]);if(result===null)return null;if(typeof result==='string')return result;
- return 'Результат: **'+Number(result.toPrecision(12)).toLocaleString('ru-RU')+'**\n\nВычислено локально, без обращения к AI-провайдеру.';
+ return 'Результат: **'+Number(result.toPrecision(12)).toLocaleString('ru-RU')+'**\\n\\nВычислено локально, без обращения к AI-провайдеру.';
 }
 
 function loadNovaMemory(){ try{return JSON.parse(localStorage.getItem(NOVA_MEMORY_KEY)||'[]').filter(x=>x&&typeof x.text==='string')}catch{return[]} }
