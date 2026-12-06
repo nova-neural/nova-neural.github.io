@@ -1863,7 +1863,7 @@ function novaCalculate(expression){
 }
 function tryLocalNovaTool(input){
  const text=String(input||'').trim();
- if(/^(?:что ты помнишь|что помнишь|вспомни|найди в памяти|поищи в памяти|remember)\\b/i.test(text)){
+ if(/^(?:что ты помнишь|что помнишь|вспомни|найди в памяти|поищи в памяти|remember)(?:\\s|$|[?!.,])/i.test(text)){
   const found=selectRelevantNovaMemory([{role:'user',content:text}],5);
   return found.length?'Нашёл в локальной памяти NOVA:\\n'+found.map((x,i)=>(i+1)+'. '+x.text).join('\\n'):'Подходящих заметок в локальной памяти пока нет.';
  }
