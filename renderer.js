@@ -2246,7 +2246,7 @@ function novaPasswordPolicyMessage(password) {
 function authErrorMessage(error, fallback) {
   const message = String(error?.message || '');
   const code = String(error?.code || '');
-  if (code.includes('auth/weak-password') || message.toLowerCase().includes('password does not meet the requirements')) return novaPasswordPolicyMessage('') || 'Пароль не соответствует требованиям безопасности: от 12 символов, строчные и заглавные латинские буквы, цифра и специальный символ.';
+  if (code.includes('auth/weak-password') || message.toLowerCase().includes('password does not meet the requirements')) return 'Пароль не соответствует требованиям безопасности: минимум 12 символов, строчные и заглавные латинские буквы, цифра и специальный символ.';
   if (code.includes('auth/invalid-credential') || code.includes('auth/wrong-password') || code.includes('auth/user-not-found')) return 'Неверный email или пароль. Если аккаунт ещё не создан — нажми «Создать аккаунт».';
   if (code.includes('auth/email-already-in-use')) return 'Этот email уже зарегистрирован. Попробуй войти.';
   if (code.includes('auth/popup-closed-by-user')) return 'Окно Google было закрыто до завершения входа.';
