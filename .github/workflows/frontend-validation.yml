@@ -54,6 +54,9 @@ jobs:
           }
 
           if (!html.includes('id="reasoningLevel"') ||
+              !html.includes('id="reasoningTrigger"') ||
+              !html.includes('id="reasoningMenu"') ||
+              !html.includes('data-reasoning-level="very-hard"') ||
               !html.includes('<option value="light">Лёгкий</option>') ||
               !html.includes('<option value="medium" selected>Средний</option>') ||
               !html.includes('<option value="hard">Сложный</option>') ||
@@ -61,8 +64,10 @@ jobs:
               !js.includes('function getReasoningInstruction') ||
               !js.includes('NOVA_REASONING_LEVEL_KEY') ||
               !js.includes('getReasoningInstruction()') ||
-              !css.includes('.reasoning-control')) {
-            throw new Error('NOVA reasoning level selector, persistence, prompt mapping or styles are missing.');
+              !js.includes('function updateReasoningPicker()') ||
+              !css.includes('.reasoning-menu') ||
+              !css.includes('.reasoning-option[aria-pressed="true"]')) {
+            throw new Error('NOVA reasoning popover, persistence, prompt mapping or styles are missing.');
           }
 
           if (js.includes('apa768799-coder.github.io/ii/') ||
