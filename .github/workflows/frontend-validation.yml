@@ -47,6 +47,11 @@ jobs:
               !js.includes('https://nova-neural.github.io/')) {
             throw new Error('Renderer contains a stale website URL or is missing the new redirect.');
           }
+          if (!js.includes('function novaPasswordPolicyMessage(password)') ||
+              !js.includes('password.length < 12') ||
+              !js.includes('Добавь в пароль хотя бы одну цифру')) {
+            throw new Error('NOVA password validation does not match the Firebase password policy.');
+          }
           if (!authBridge.includes('if (!firebaseUser.emailVerified)') ||
               !authBridge.includes('const randomPassword = crypto.randomUUID();') ||
               authBridge.includes('crypto.randomUUID()}-')) {
