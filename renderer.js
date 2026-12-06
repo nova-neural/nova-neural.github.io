@@ -1847,10 +1847,10 @@ function selectRelevantNovaMemory(messages,limit=3){
  if(!query.size)return notes.filter(x=>x.pinned).slice(0,limit);
  return notes.map((item,index)=>{const words=new Set(novaTokens(item.text));let score=0;for(const w of words)if(query.has(w))score+=1+Math.min(w.length,10)*.04;if(item.pinned)score+=2;return{item,index,score};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.index-a.index).slice(0,limit).map(x=>x.item);
 }
-function selectNovaContextWindow(messages,maxMessages=10){
- const usable=messages.filter(x=>x&&['user','assistant'].includes(x.role)),recent=usable.slice(-maxMessages),first=usable.find(x=>x.role==='user');
- if(first&&!recent.includes(first)&&recent.length)recent[0]=first;
- return recent.map(({role,content})=>({role,content}));
+function selectNovaContextWindow(messages,maxMessages=10,maxChars=24000){
+ const usable=messages.filter(x=>x&&['user','assistant'].includes(x.role)).slice(-maxMessages),selected=[];let remaining=maxChars;
+ for(let i=usable.length-1;i>=0&&remaining>0;i--){const item=usable[i];if(typeof item.content!=='string')continue;const content=item.content.length>remaining?item.content.slice(-remaining):item.content;selected.unshift({role:item.role,content});remaining-=content.length;}
+ return selected;
 }
 function novaCalculate(expression){
  const src=String(expression).replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/\\s+/g,'');
