@@ -580,7 +580,7 @@
       <label class="settings-label" for="authEmail">EMAIL</label>
       <div class="key-input-wrap auth-input-wrap"><input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email"></div>
       <label class="settings-label auth-password-label" for="authPassword">ПАРОЛЬ</label>
-      <div class="key-input-wrap auth-input-wrap"><input id="authPassword" type="password" placeholder="Не менее 8 символов" autocomplete="current-password"></div>
+      <div class="key-input-wrap auth-input-wrap"><input id="authPassword" type="password" placeholder="12+ символов: A–Z, a–z, цифра и знак" autocomplete="current-password"></div>
       <div class="settings-actions auth-actions">
         <button id="authSignIn" class="primary-btn" type="button">Войти</button>
         <button id="authSignUp" class="secondary-btn" type="button">Создать аккаунт</button>
@@ -596,9 +596,9 @@
     </div>
     <div id="authRecoveryPanel" hidden>
       <h2 id="authRecoveryHeading">Задай новый пароль</h2>
-      <p class="settings-description">Ссылка восстановления проверена. Придумай новый пароль длиной не менее 8 символов.</p>
+      <p class="settings-description">Новый пароль: минимум 12 символов, строчная и заглавная латинские буквы, цифра и специальный символ.</p>
       <label class="settings-label" for="authNewPassword">НОВЫЙ ПАРОЛЬ</label>
-      <div class="key-input-wrap auth-input-wrap"><input id="authNewPassword" type="password" placeholder="Не менее 8 символов" autocomplete="new-password"></div>
+      <div class="key-input-wrap auth-input-wrap"><input id="authNewPassword" type="password" placeholder="12+ символов: A–Z, a–z, цифра и знак" autocomplete="new-password"></div>
       <div class="settings-actions auth-actions"><button id="authSaveNewPassword" class="primary-btn" type="button">Сохранить новый пароль</button></div>
       <div class="auth-status" id="authRecoveryStatus" role="status" aria-live="polite"></div>
     </div>
