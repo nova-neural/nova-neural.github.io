@@ -3006,3 +3006,19 @@ html[data-theme="dark"] .nano-option select,html[data-theme="dark"] .nano-option
 @media(prefers-reduced-motion:reduce){
   .sidebar,.mobile-quick-button{transition:none!important}
 }
+
+
+/* NOVA reasoning level selector */
+.reasoning-control{display:inline-flex;align-items:center;gap:7px;padding:4px 8px;border:1px solid #304a43;border-radius:8px;background:linear-gradient(145deg,#172923,#142229);color:#9bb8a8;white-space:nowrap}
+.reasoning-control-label{display:inline-flex;align-items:center;gap:5px;font-size:8px;font-weight:650;color:#9bbca9}
+.reasoning-control-label span{font-size:12px;color:#a6e3bf}
+.reasoning-control select{max-width:112px;border:0;outline:0;background:transparent;color:#e3f2e9;font:600 9px var(--font);cursor:pointer}
+.reasoning-control select option{background:#17242a;color:#e3f2e9}
+.reasoning-control:focus-within{border-color:#73b891;box-shadow:0 0 0 2px #8be0b31a}
+@media(max-width:680px){
+  .composer-bottom{align-items:flex-end}
+  .composer-tools{gap:7px;flex:1 1 auto;flex-wrap:wrap}
+  .reasoning-control{gap:5px;padding:4px 6px}
+  .reasoning-control-label{font-size:7px}
+  .reasoning-control select{max-width:100px;font-size:8px}
+}
