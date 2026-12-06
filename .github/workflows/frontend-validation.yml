@@ -53,6 +53,18 @@ jobs:
             throw new Error('NOVA shared intelligence core or task-adaptive model settings are missing.');
           }
 
+          if (!html.includes('id="reasoningLevel"') ||
+              !html.includes('<option value="light">Лёгкий</option>') ||
+              !html.includes('<option value="medium" selected>Средний</option>') ||
+              !html.includes('<option value="hard">Сложный</option>') ||
+              !html.includes('<option value="very-hard">Очень сложный</option>') ||
+              !js.includes('function getReasoningInstruction') ||
+              !js.includes('NOVA_REASONING_LEVEL_KEY') ||
+              !js.includes('getReasoningInstruction()') ||
+              !css.includes('.reasoning-control')) {
+            throw new Error('NOVA reasoning level selector, persistence, prompt mapping or styles are missing.');
+          }
+
           if (js.includes('apa768799-coder.github.io/ii/') ||
               !js.includes('https://nova-neural.github.io/')) {
             throw new Error('Renderer contains a stale website URL or is missing the new redirect.');
