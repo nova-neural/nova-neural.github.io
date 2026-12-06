@@ -511,15 +511,34 @@
             <label class="composer-tool" title="Прикрепить текстовый файл"><span class="tool-plus">＋</span> Прикрепить<input id="fileInput" type="file" multiple hidden></label>
             <button id="voiceBtn" class="composer-tool" title="Голосовой ввод"><svg viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5M7.5 17.5h5"/></svg> Голос</button>
             <span class="composer-divider"></span>
-            <label class="reasoning-control" for="reasoningLevel" title="Выбери, насколько глубоко NOVA должна прорабатывать задачу">
-              <span class="reasoning-control-label"><span aria-hidden="true">✧</span> Размышление</span>
-              <select id="reasoningLevel" aria-label="Уровень размышления NOVA">
+            <div class="reasoning-picker" id="reasoningPicker">
+              <button class="reasoning-trigger" id="reasoningTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="reasoningMenu" title="Изменить глубину размышления">
+                <span class="reasoning-trigger-icon" aria-hidden="true">✧</span>
+                <span class="reasoning-trigger-copy"><small>РЕЖИМ</small><strong id="reasoningCurrentLabel">Средний</strong></span>
+                <svg class="reasoning-trigger-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </button>
+              <div class="reasoning-menu" id="reasoningMenu" hidden role="group" aria-label="Уровень размышления NOVA">
+                <div class="reasoning-menu-head"><strong>Глубина размышления</strong><span>Выбери, насколько тщательно прорабатывать задачу</span></div>
+                <button class="reasoning-option" type="button" data-reasoning-level="light" aria-pressed="false">
+                  <span class="reasoning-option-icon">↯</span><span class="reasoning-option-copy"><strong>Лёгкий</strong><small>Быстрые ответы на простые вопросы</small></span><span class="reasoning-option-check">✓</span>
+                </button>
+                <button class="reasoning-option" type="button" data-reasoning-level="medium" aria-pressed="true">
+                  <span class="reasoning-option-icon">◈</span><span class="reasoning-option-copy"><strong>Средний</strong><small>Баланс скорости и анализа</small></span><span class="reasoning-option-check">✓</span>
+                </button>
+                <button class="reasoning-option" type="button" data-reasoning-level="hard" aria-pressed="false">
+                  <span class="reasoning-option-icon">⌘</span><span class="reasoning-option-copy"><strong>Сложный</strong><small>Шаги, причины и альтернативы</small></span><span class="reasoning-option-check">✓</span>
+                </button>
+                <button class="reasoning-option" type="button" data-reasoning-level="very-hard" aria-pressed="false">
+                  <span class="reasoning-option-icon">✧</span><span class="reasoning-option-copy"><strong>Очень сложный</strong><small>Глубокая проверка деталей и крайних случаев</small></span><span class="reasoning-option-check">✓</span>
+                </button>
+              </div>
+              <select id="reasoningLevel" class="reasoning-native-select" tabindex="-1" aria-hidden="true">
                 <option value="light">Лёгкий</option>
                 <option value="medium" selected>Средний</option>
                 <option value="hard">Сложный</option>
                 <option value="very-hard">Очень сложный</option>
               </select>
-            </label>
+            </div>
             
           </div>
           <button id="sendBtn" class="send-button"><span>Отправить</span><b>↑</b></button>
