@@ -2589,14 +2589,53 @@ $('renameChat').addEventListener('click', () => {
 });
 $('historySearch').addEventListener('input', e => renderHistory(e.target.value));
 const reasoningLevelControl = $('reasoningLevel');
-if (reasoningLevelControl) {
-  setReasoningLevel(reasoningLevel, false);
-  reasoningLevelControl.addEventListener('change', event => {
-    setReasoningLevel(event.target.value);
-    const labels = { light: 'Лёгкий', medium: 'Средний', hard: 'Сложный', 'very-hard': 'Очень сложный' };
-    showToast('Уровень размышления: ' + labels[reasoningLevel]);
+const reasoningTrigger = $('reasoningTrigger');
+const reasoningMenu = $('reasoningMenu');
+const reasoningPicker = $('reasoningPicker');
+const reasoningLabels = { light: 'Лёгкий', medium: 'Средний', hard: 'Сложный', 'very-hard': 'Очень сложный' };
+function updateReasoningPicker() {
+  if (reasoningLevelControl) reasoningLevelControl.value = reasoningLevel;
+  const label = $('reasoningCurrentLabel');
+  if (label) label.textContent = reasoningLabels[reasoningLevel] || 'Средний';
+  reasoningMenu?.querySelectorAll('[data-reasoning-level]').forEach(option => {
+    option.setAttribute('aria-pressed', option.dataset.reasoningLevel === reasoningLevel ? 'true' : 'false');
   });
 }
+function closeReasoningMenu() {
+  if (!reasoningMenu || !reasoningTrigger) return;
+  reasoningMenu.hidden = true;
+  reasoningTrigger.setAttribute('aria-expanded', 'false');
+}
+if (reasoningLevelControl) {
+  setReasoningLevel(reasoningLevel, false);
+  updateReasoningPicker();
+  reasoningLevelControl.addEventListener('change', event => {
+    setReasoningLevel(event.target.value);
+    updateReasoningPicker();
+  });
+}
+reasoningTrigger?.addEventListener('click', () => {
+  const opening = reasoningMenu.hidden;
+  reasoningMenu.hidden = !opening;
+  reasoningTrigger.setAttribute('aria-expanded', opening ? 'true' : 'false');
+});
+reasoningMenu?.querySelectorAll('[data-reasoning-level]').forEach(option => {
+  option.addEventListener('click', () => {
+    setReasoningLevel(option.dataset.reasoningLevel);
+    updateReasoningPicker();
+    closeReasoningMenu();
+    reasoningTrigger?.focus();
+  });
+});
+document.addEventListener('click', event => {
+  if (reasoningPicker && !reasoningPicker.contains(event.target)) closeReasoningMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && reasoningMenu && !reasoningMenu.hidden) {
+    closeReasoningMenu();
+    reasoningTrigger?.focus();
+  }
+});
 $('sendBtn').addEventListener('click', send);
 $('prompt').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
 $('prompt').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 155) + 'px'; });
