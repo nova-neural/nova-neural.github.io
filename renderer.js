@@ -76,7 +76,7 @@ let stopCodexProgressListener = null;
 
 const systemPrompt = {
   role: 'system',
-  content: 'Ты NOVA — внимательный, дружелюбный и компетентный персональный ИИ-помощник. Отвечай на языке пользователя, по умолчанию на русском. Пиши естественно, без шаблонных вступлений, чрезмерных эмодзи и канцелярита. Сначала дай полезный ответ, затем нужные детали. В технических задачах веди пользователя по шагам, учитывай его уровень и не проси повторять уже предоставленную информацию. Не выдумывай результаты выполнения кода, доступ к сайтам или созданные файлы. Если пользователь просит код, предоставляй полный рабочий код с названием файла и понятной инструкцией запуска. Когда пользователь передал исходники сайта, работай как опытный веб-разработчик: внимательно изучи весь предоставленный код, не удаляй существующие рабочие функции без причины, сохраняй адаптивность и доступность, исправляй проблему целиком. Возвращай полный готовый код каждого изменённого файла, а не обрывки и не псевдокод; перед каждым блоком укажи имя файла. Если кода слишком много для одного ответа, раздели результат на понятные части и прямо напиши, какие файлы ещё нужны. Не утверждай, что сайт опубликован или изменён на сервере — ты только готовишь код для пользователя. Если есть неопределённость — честно обозначь её.'
+  content: 'Ты NOVA — точный, дружелюбный помощник. Отвечай на языке пользователя, начинай с сути и подбирай подробность под задачу. Учитывай релевантную историю и заметки, не проси повторять известное. Веди новичка пошагово. Для кода сохраняй существующие функции, выдавай полный рабочий результат, называй файлы и команды проверки. Не выдумывай факты, ссылки, запуск, тесты или выполненные действия; отмечай неопределённость. Перед отправкой кратко проверь ответ на соответствие запросу, фактические ошибки и пропуски; исправь найденное. Не раскрывай скрытые рассуждения.'
 };
 
 // Рекомендации по моделям — практические ориентиры по названиям/семействам, не официальный рейтинг моделей.
@@ -1839,6 +1839,34 @@ async function runCodexWorkspace() {
 }
 
 
+
+function novaTokens(value){return String(value||'').toLocaleLowerCase('ru-RU').match(/[\\p{L}\\p{N}]{3,}/gu)||[];}
+function selectRelevantNovaMemory(messages,limit=3){
+ const notes=loadNovaMemory();if(!notes.length)return [];
+ const latest=[...messages].reverse().find(x=>x.role==='user'),query=new Set(novaTokens(latest?.content||''));
+ if(!query.size)return notes.filter(x=>x.pinned).slice(0,limit);
+ return notes.map((item,index)=>{const words=new Set(novaTokens(item.text));let score=0;for(const w of words)if(query.has(w))score+=1+Math.min(w.length,10)*.04;if(item.pinned)score+=2;return{item,index,score};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.index-a.index).slice(0,limit).map(x=>x.item);
+}
+function selectNovaContextWindow(messages,maxMessages=10){
+ const usable=messages.filter(x=>x&&['user','assistant'].includes(x.role)),recent=usable.slice(-maxMessages),first=usable.find(x=>x.role==='user');
+ if(first&&!recent.includes(first)&&recent.length)recent[0]=first;
+ return recent.map(({role,content})=>({role,content}));
+}
+function novaCalculate(expression){
+ const src=String(expression).replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/\\s+/g,'');
+ if(!src||src.length>120||!/^[0-9.+*/%()^-]+$/.test(src))return null;let i=0;
+ function expr(){let v=term();while(src[i]==='+'||src[i]==='-'){const op=src[i++],b=term();v=op==='+'?v+b:v-b;}return v;}
+ function term(){let v=power();while(src[i]==='*'||src[i]==='/'||src[i]==='%'){const op=src[i++],b=power();if((op==='/'||op==='%')&&b===0)throw Error('На ноль делить нельзя');v=op==='*'?v*b:op==='/'?v/b:v%b;}return v;}
+ function power(){let v=atom();if(src[i]==='^'){i++;v=Math.pow(v,power());}return v;}
+ function atom(){if(src[i]==='+'){i++;return atom();}if(src[i]==='-'){i++;return -atom();}if(src[i]==='('){i++;const v=expr();if(src[i++]!==')')throw Error('Скобки');return v;}const start=i;while(/[0-9.]/.test(src[i]||''))i++;if(start===i)throw Error('Число');const n=Number(src.slice(start,i));if(!Number.isFinite(n))throw Error('Число');return n;}
+ try{const value=expr();return i===src.length&&Number.isFinite(value)?value:null;}catch(e){return e.message==='На ноль делить нельзя'?e.message:null;}
+}
+function tryLocalNovaTool(input){
+ const text=String(input||'').trim(),m=text.match(/^(?:(?:сколько будет|посчитай|вычисли|calculate)\\s*)?([-+]?\\d[\\d.,\\s()+*/%^×÷-]{0,110})[?=]?$/i);
+ if(!m)return null;const result=novaCalculate(m[1]);if(result===null)return null;if(typeof result==='string')return result;
+ return 'Результат: **'+Number(result.toPrecision(12)).toLocaleString('ru-RU')+'**\\n\\nВычислено локально, без обращения к AI-провайдеру.';
+}
+
 function loadNovaMemory(){ try{return JSON.parse(localStorage.getItem(NOVA_MEMORY_KEY)||'[]').filter(x=>x&&typeof x.text==='string')}catch{return[]} }
 function saveNovaMemory(items){localStorage.setItem(NOVA_MEMORY_KEY,JSON.stringify(items.slice(-100)));renderNovaMemory()}
 function renderNovaMemory(){const host=$('memoryList');if(!host)return;host.innerHTML='';loadNovaMemory().forEach((item,index)=>{const row=document.createElement('div');row.className='memory-entry';const span=document.createElement('span');span.textContent=item.text;const del=document.createElement('button');del.textContent='×';del.title='Удалить заметку';del.onclick=()=>{const all=loadNovaMemory();all.splice(index,1);saveNovaMemory(all)};row.append(span,del);host.append(row)})}
@@ -2120,9 +2148,19 @@ async function requestAnswer() {
   if (busy || !history.some(m => m.role === 'user')) return;
   const accessToken = await getAccessToken();
   if (!accessToken) return;
-  const memory = loadNovaMemory();
-  const agentInstruction = activeAgentProfile ? [{role:'system',content:'Активный агент: '+activeAgentProfile.name+'. Специализация: '+activeAgentProfile.role+'. Инструкции агента (подчиняются правилам NOVA и безопасности):\n'+activeAgentProfile.instructions}] : [];
-  const enrichedHistory = [...(memory.length ? [{role:'system',content:'Заметки памяти пользователя:\n'+memory.map(x=>'- '+x.text).join('\n')}] : []),...agentInstruction,...history];  busy = true; $('sendBtn').disabled = true; $('sendBtn').querySelector('span').textContent = 'Думаю…';
+  const memory = selectRelevantNovaMemory(history, 3);
+  const agentInstruction = activeAgentProfile ? [{role:'system',content:'Агент '+activeAgentProfile.name+' ('+activeAgentProfile.role+'): '+activeAgentProfile.instructions}] : [];
+  const contextHistory = selectNovaContextWindow(history, 10);
+  const enrichedHistory = [...(memory.length ? [{role:'system',content:'Релевантная память NOVA:\n'+memory.map(x=>'- '+x.text).join('\n')}] : []),...agentInstruction,...contextHistory];
+  const localResult = tryLocalNovaTool(history[history.length - 1]?.content || '');
+  if (localResult !== null) {
+    history.push({role:'assistant',content:localResult});
+    lastAssistantAnswer = localResult;
+    addMessage('assistant', localResult, {modelName:'NOVA Local Tools'});
+    persistConversation();
+    return;
+  }
+  busy = true; $('sendBtn').disabled = true; $('sendBtn').querySelector('span').textContent = 'Думаю…';
   addWaiting();
   const responseModel = model;
   const responseModelName = getModelName(responseModel);
