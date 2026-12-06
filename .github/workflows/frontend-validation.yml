@@ -42,6 +42,16 @@ jobs:
           const adminFunction = fs.readFileSync('supabase/functions/nova-admin/index.ts', 'utf8');
           const mainProcess = fs.readFileSync('main.js', 'utf8');
           const preload = fs.readFileSync('preload.js', 'utf8');
+          const chatFunction = fs.readFileSync('supabase/functions/nova-chat/index.ts', 'utf8');
+
+          if (!chatFunction.includes('const NOVA_CORE_PROMPT = [') ||
+              !chatFunction.includes('Проверяй факты, вычисления') ||
+              !chatFunction.includes('Сохраняй существующие функции и совместимость') ||
+              !chatFunction.includes('messages: providerMessages') ||
+              !chatFunction.includes('temperature: selectTaskTemperature(messages)') ||
+              chatFunction.includes('temperature: 0.35')) {
+            throw new Error('NOVA shared intelligence core or task-adaptive model settings are missing.');
+          }
 
           if (js.includes('apa768799-coder.github.io/ii/') ||
               !js.includes('https://nova-neural.github.io/')) {
