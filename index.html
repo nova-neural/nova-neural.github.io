@@ -511,6 +511,15 @@
             <label class="composer-tool" title="Прикрепить текстовый файл"><span class="tool-plus">＋</span> Прикрепить<input id="fileInput" type="file" multiple hidden></label>
             <button id="voiceBtn" class="composer-tool" title="Голосовой ввод"><svg viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5M7.5 17.5h5"/></svg> Голос</button>
             <span class="composer-divider"></span>
+            <label class="reasoning-control" for="reasoningLevel" title="Выбери, насколько глубоко NOVA должна прорабатывать задачу">
+              <span class="reasoning-control-label"><span aria-hidden="true">✧</span> Размышление</span>
+              <select id="reasoningLevel" aria-label="Уровень размышления NOVA">
+                <option value="light">Лёгкий</option>
+                <option value="medium" selected>Средний</option>
+                <option value="hard">Сложный</option>
+                <option value="very-hard">Очень сложный</option>
+              </select>
+            </label>
             
           </div>
           <button id="sendBtn" class="send-button"><span>Отправить</span><b>↑</b></button>
