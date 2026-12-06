@@ -1840,7 +1840,7 @@ async function runCodexWorkspace() {
 
 
 
-function novaTokens(value){return String(value||'').toLocaleLowerCase('ru-RU').match(/[\\p{L}\\p{N}]{3,}/gu)||[];}
+function novaTokens(value){return String(value||'').toLocaleLowerCase('ru-RU').match(/[a-zа-яё0-9]{3,}/gi)||[];}
 function selectRelevantNovaMemory(messages,limit=3){
  const notes=loadNovaMemory();if(!notes.length)return [];
  const latest=[...messages].reverse().find(x=>x.role==='user'),query=new Set(novaTokens(latest?.content||''));
@@ -1853,7 +1853,7 @@ function selectNovaContextWindow(messages,maxMessages=10,maxChars=24000){
  return selected;
 }
 function novaCalculate(expression){
- const src=String(expression).replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/\\s+/g,'');
+ const src=String(expression).replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/\s+/g,'');
  if(!src||src.length>120||!/^[0-9.+*/%()^-]+$/.test(src))return null;let i=0;
  function expr(){let v=term();while(src[i]==='+'||src[i]==='-'){const op=src[i++],b=term();v=op==='+'?v+b:v-b;}return v;}
  function term(){let v=power();while(src[i]==='*'||src[i]==='/'||src[i]==='%'){const op=src[i++],b=power();if((op==='/'||op==='%')&&b===0)throw Error('На ноль делить нельзя');v=op==='*'?v*b:op==='/'?v/b:v%b;}return v;}
@@ -1862,9 +1862,9 @@ function novaCalculate(expression){
  try{const value=expr();return i===src.length&&Number.isFinite(value)?value:null;}catch(e){return e.message==='На ноль делить нельзя'?e.message:null;}
 }
 function tryLocalNovaTool(input){
- const text=String(input||'').trim(),m=text.match(/^(?:(?:сколько будет|посчитай|вычисли|calculate)\\s*)?([-+]?\\d[\\d.,\\s()+*/%^×÷-]{0,110})[?=]?$/i);
+ const text=String(input||'').trim(),m=text.match(/^(?:(?:сколько будет|посчитай|вычисли|calculate)\s*)?([-+]?\d[\d.,\s()+*/%^×÷-]{0,110})[?=]?$/i);
  if(!m)return null;const result=novaCalculate(m[1]);if(result===null)return null;if(typeof result==='string')return result;
- return 'Результат: **'+Number(result.toPrecision(12)).toLocaleString('ru-RU')+'**\\n\\nВычислено локально, без обращения к AI-провайдеру.';
+ return 'Результат: **'+Number(result.toPrecision(12)).toLocaleString('ru-RU')+'**\n\nВычислено локально, без обращения к AI-провайдеру.';
 }
 
 function loadNovaMemory(){ try{return JSON.parse(localStorage.getItem(NOVA_MEMORY_KEY)||'[]').filter(x=>x&&typeof x.text==='string')}catch{return[]} }
