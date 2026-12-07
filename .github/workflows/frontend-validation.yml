@@ -24,6 +24,9 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check renderer.js
+          node --check desktop-tools.js
+          node --check desktop-tools.test.js
+          node --test desktop-tools.test.js
           node --check firebase-client.js
           node --check main.js
           node --check preload.js
@@ -42,6 +45,24 @@ jobs:
           const adminFunction = fs.readFileSync('supabase/functions/nova-admin/index.ts', 'utf8');
           const mainProcess = fs.readFileSync('main.js', 'utf8');
           const preload = fs.readFileSync('preload.js', 'utf8');
+          const desktopTools = fs.readFileSync('desktop-tools.js', 'utf8');
+          const desktopToolsTests = fs.readFileSync('desktop-tools.test.js', 'utf8');
+          if (!mainProcess.includes("ipcMain.handle('auth:open-portal'") ||
+              !mainProcess.includes("ipcMain.handle('project:export-zip'") ||
+              !mainProcess.includes("ipcMain.handle('computer:run-command'") ||
+              !preload.includes('onAuthCallback') ||
+              !preload.includes('saveProjectArchive') ||
+              !preload.includes('runApprovedCommand') ||
+              !js.includes('maybeHandoffDesktopAuth') ||
+              !js.includes('getNovaVerificationContinueUrl') ||
+              !js.includes('NOVA_DESKTOP_TOOLS_PROMPT') ||
+              !js.includes('extractNovaDesktopActions') ||
+              !desktopTools.includes('isSensitiveProjectPath') ||
+              !desktopToolsTests.includes('rejects credentials and private keys')) {
+            throw new Error('NOVA desktop auth handoff, local project tools, or safety checks are missing.');
+          }
+
+
           const chatFunction = fs.readFileSync('supabase/functions/nova-chat/index.ts', 'utf8');
 
           if (!chatFunction.includes('const NOVA_CORE_PROMPT = [') ||
