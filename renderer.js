@@ -508,7 +508,23 @@ function setApiStatus(isSignedIn) {
   $('sidebarKeyState').textContent = isSignedIn ? 'Аккаунт активен' : 'Вход не выполнен';
   $('providerIndicator').classList.toggle('ready', Boolean(isSignedIn));
 }
+async function openDesktopAuthPortal() {
+  if (!window.nova?.isDesktop || typeof window.nova.openAuthPortal !== 'function') {
+    openSettings();
+    return;
+  }
+  try {
+    await window.nova.openAuthPortal();
+    showToast('Открыл сайт NOVA AI для входа или регистрации');
+  } catch (error) {
+    showToast(error?.message || 'Не удалось открыть страницу входа.', 'error');
+  }
+}
 function openSettings() {
+  if (window.nova?.isDesktop && !authSession?.user) {
+    openDesktopAuthPortal();
+    return;
+  }
   $('authSignedOut').hidden = Boolean(authSession?.user);
   $('authSignedIn').hidden = !authSession?.user;
   $('settingsClose').hidden = !authSession?.user;
@@ -536,8 +552,66 @@ async function getAccessToken() {
   }
   return authSession.access_token;
 }
+
+let desktopAuthHandoffStarted = false;
+
+function maybeHandoffDesktopAuth(session) {
+  if (window.nova?.isDesktop || desktopAuthHandoffStarted || !session?.access_token || !session?.refresh_token) return;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('desktop_auth') !== '1') return;
+  const state = params.get('state') || '';
+  const callbackText = params.get('callback') || '';
+  if (!/^[a-f0-9]{64}$/i.test(state)) return;
+  let callback;
+  try { callback = new URL(callbackText); } catch { return; }
+  if (callback.protocol !== 'http:' || callback.hostname !== '127.0.0.1' ||
+      callback.pathname !== '/callback' || !Number(callback.port)) return;
+
+  desktopAuthHandoffStarted = true;
+  const status = $('authStatus');
+  if (status) status.textContent = 'Аккаунт подтверждён. Возвращаю сессию в настольное приложение NOVA AI…';
+  fetch(callback.toString(), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'omit',
+    cache: 'no-store',
+    body: JSON.stringify({
+      state,
+      access_token: session.access_token,
+      refresh_token: session.refresh_token
+    })
+  }).then(response => {
+    if (!response.ok) throw new Error('Локальный канал приложения отклонил вход (' + response.status + ').');
+    if (status) status.textContent = 'Готово! Вернись в приложение NOVA AI — аккаунт уже подключается.';
+    showToast('Сессия передана в NOVA AI Desktop');
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }).catch(error => {
+    desktopAuthHandoffStarted = false;
+    if (status) status.textContent = 'Не удалось вернуть вход в приложение: ' + (error?.message || 'проверь, что NOVA AI запущена.');
+  });
+}
+
+window.nova?.onAuthCallback?.(async payload => {
+  try {
+    if (!supabaseClient || typeof payload?.access_token !== 'string' || typeof payload?.refresh_token !== 'string') {
+      throw new Error('Приложение получило неполные данные входа.');
+    }
+    const { data, error } = await supabaseClient.auth.setSession({
+      access_token: payload.access_token,
+      refresh_token: payload.refresh_token
+    });
+    if (error) throw error;
+    authSession = data.session || null;
+    updateAuthUI(authSession);
+    showToast('Аккаунт подключён через сайт NOVA AI');
+  } catch (error) {
+    showToast(error?.message || 'Не удалось подключить аккаунт из браузера.', 'error');
+  }
+});
+
 function updateAuthUI(session) {
   authSession = session || null;
+  maybeHandoffDesktopAuth(authSession);
   if (authRecoveryMode) {
     $('authSignedOut').hidden = true;
     $('authSignedIn').hidden = true;
@@ -588,7 +662,12 @@ function updateAuthUI(session) {
     $('navAdmin').hidden = true;
     $('sidebarAdminLink').hidden = true;
     updateQuotaDisplay(null);
-    openSettings();
+    if (window.nova?.isDesktop) {
+      $('settingsModal').classList.remove('show');
+      $('settingsModal').setAttribute('aria-hidden', 'true');
+    } else {
+      openSettings();
+    }
   }
 }
 let novaFirebaseUser = null;
@@ -1247,7 +1326,46 @@ function sendChatVoiceTranscript() {
   prompt.focus();
   send();
 }
+
+function extractNovaDesktopActions(source) {
+  let visibleText = String(source ?? '');
+  let project = null;
+  let command = null;
+  const fence = String.fromCharCode(96).repeat(3);
+  const projectMatch = visibleText.match(new RegExp(fence + 'nova-project\\s*\\r?\\n([\\s\\S]*?)' + fence, 'i'));
+  if (projectMatch) {
+    try {
+      const candidate = JSON.parse(projectMatch[1]);
+      if (candidate && typeof candidate.name === 'string' && Array.isArray(candidate.files) &&
+          candidate.files.length > 0 && candidate.files.length <= 50 &&
+          candidate.files.every(file => file && typeof file.path === 'string' && typeof file.content === 'string')) {
+        const total = candidate.files.reduce((sum, file) => sum + file.content.length, 0);
+        const paths = candidate.files.map(file => file.path.replace(/\\/g, '/'));
+        const safePaths = paths.every(path => path && !path.startsWith('/') && !/^[a-z]:/i.test(path) &&
+          !path.split('/').some(part => !part || part === '.' || part === '..'));
+        if (safePaths && total <= 10 * 1024 * 1024) {
+          project = { name: candidate.name, files: candidate.files };
+          visibleText = visibleText.replace(projectMatch[0], '\n\n**Файлы проекта подготовлены.** Нажми «Скачать проект ZIP», чтобы сохранить готовый архив на компьютер.');
+        }
+      }
+    } catch { /* Invalid project blocks remain visible as ordinary text. */ }
+  }
+  const commandMatch = visibleText.match(new RegExp(fence + 'nova-command\\s*\\r?\\n([\\s\\S]*?)' + fence, 'i'));
+  if (commandMatch) {
+    const candidate = commandMatch[1].trim();
+    if (candidate && candidate.length <= 2000) {
+      command = candidate;
+      visibleText = visibleText.replace(commandMatch[0], '\n\n**Подготовлена команда для компьютера.** Она не запустится без твоего подтверждения.');
+    }
+  }
+  return { visibleText: visibleText.trim(), project, command };
+}
+
 function addMessage(role, text, options = {}) {
+  const desktopActions = role === 'assistant' && window.nova?.isDesktop
+    ? extractNovaDesktopActions(text)
+    : { visibleText: String(text ?? ''), project: null, command: null };
+  const displayText = desktopActions.visibleText;
   $('welcome').style.display = 'none';
   const wrap = document.createElement('article');
   wrap.className = `message ${role}${options.error ? ' message-error' : ''}`;
@@ -1260,7 +1378,7 @@ function addMessage(role, text, options = {}) {
     body.appendChild(meta);
   }
   const bubble = document.createElement('div'); bubble.className = 'bubble';
-  const rendered = formatText(text); bubble.innerHTML = rendered.html;
+  const rendered = formatText(displayText); bubble.innerHTML = rendered.html;
   body.appendChild(bubble);
   rendered.codeBlocks.forEach((block, index) => {
     const copyCode = bubble.querySelector(`[data-code-index="${index}"]`);
@@ -1273,17 +1391,80 @@ function addMessage(role, text, options = {}) {
     const actions = document.createElement('div'); actions.className = 'message-actions';
     const copy = document.createElement('button'); copy.className = 'mini-action'; copy.type = 'button'; copy.textContent = '▢  Копировать';
     copy.addEventListener('click', async () => {
-      try { await window.nova.copyText(text); copy.textContent = '✓  Скопировано'; setTimeout(() => copy.textContent = '▢  Копировать', 1400); }
+      try { await window.nova.copyText(displayText); copy.textContent = '✓  Скопировано'; setTimeout(() => copy.textContent = '▢  Копировать', 1400); }
       catch { showToast('Не удалось скопировать ответ', 'error'); }
     });
     const save = document.createElement('button'); save.className = 'mini-action'; save.type = 'button'; save.textContent = '↓  Скачать ответ';
-    save.addEventListener('click', () => window.nova.saveFile({ name: 'nova-answer.md', content: text }));
+    save.addEventListener('click', () => window.nova.saveFile({ name: 'nova-answer.md', content: displayText }));
     actions.append(copy, save);
     rendered.codeBlocks.forEach((match, i) => {
       const btn = document.createElement('button'); btn.className = 'mini-action'; btn.type = 'button'; btn.textContent = `↓  Код ${i + 1}`;
       btn.addEventListener('click', () => window.nova.saveFile({ name: `nova-code-${i + 1}.${extFor(match.lang)}`, content: match.code })); actions.appendChild(btn);
     });
     body.appendChild(actions);
+  }
+  if (desktopActions.project) {
+    const projectCard = document.createElement('section');
+    projectCard.className = 'nova-project-export-card';
+    const projectTitle = document.createElement('strong');
+    projectTitle.textContent = 'Готовый проект · ' + desktopActions.project.name;
+    const projectInfo = document.createElement('span');
+    projectInfo.textContent = desktopActions.project.files.length + ' файлов · архив ZIP';
+    const projectButton = document.createElement('button');
+    projectButton.type = 'button';
+    projectButton.className = 'mini-action nova-project-download';
+    projectButton.textContent = '↓  Скачать проект ZIP';
+    projectButton.addEventListener('click', async () => {
+      projectButton.disabled = true;
+      try {
+        const result = await window.nova.saveProjectArchive(desktopActions.project);
+        if (result?.saved) showToast('Архив сохранён: ' + result.files + ' файлов');
+        else showToast('Сохранение архива отменено');
+      } catch (error) {
+        showToast(error?.message || 'Не удалось сохранить проект.', 'error');
+      } finally { projectButton.disabled = false; }
+    });
+    projectCard.append(projectTitle, projectInfo, projectButton);
+    body.appendChild(projectCard);
+  }
+  if (desktopActions.command) {
+    const commandCard = document.createElement('section');
+    commandCard.className = 'nova-computer-command-card';
+    const commandTitle = document.createElement('strong');
+    commandTitle.textContent = 'Команда для компьютера';
+    const commandCode = document.createElement('pre');
+    commandCode.textContent = desktopActions.command;
+    const commandButton = document.createElement('button');
+    commandButton.type = 'button';
+    commandButton.className = 'mini-action nova-command-run';
+    commandButton.textContent = '▶  Выполнить с подтверждением';
+    commandButton.addEventListener('click', async () => {
+      commandButton.disabled = true;
+      try {
+        const result = await window.nova.runApprovedCommand(desktopActions.command);
+        if (result?.cancelled) {
+          showToast('Команда не запускалась');
+          return;
+        }
+        const output = [
+          '**Результат выполнения команды**',
+          'Код завершения: ' + (result?.code ?? 'неизвестен'),
+          result?.timedOut ? 'Команда остановлена по тайм-ауту.' : '',
+          result?.stdout ? '\nВывод:\n' + result.stdout.slice(0, 10000) : '',
+          result?.stderr ? '\nОшибки:\n' + result.stderr.slice(0, 10000) : '',
+          result?.error ? '\n' + result.error : '',
+          result?.truncated ? '\nВывод сокращён по лимиту размера.' : ''
+        ].filter(Boolean).join('\n');
+        history.push({ role: 'assistant', content: output });
+        lastAssistantAnswer = output;
+        addMessage('assistant', output, { modelName: 'NOVA PC Control' });
+        persistConversation();
+      } catch (error) {
+        showToast(error?.message || 'Команда не выполнена.', 'error');
+      } finally { commandButton.disabled = false; }
+    });
+    commandCard.append(commandTitle, commandCode, commandButton);
+    body.appendChild(commandCard);
   }
   if (options.error) {
     const actions = document.createElement('div'); actions.className = 'message-actions';
@@ -2186,6 +2367,12 @@ function setReasoningLevel(value, persist = true) {
   }
 }
 
+const NOVA_DESKTOP_TOOLS_PROMPT = [
+  'Ты работаешь в настольной версии NOVA AI. У тебя есть локальные инструменты для сохранения проектов и запуска команд по отдельному подтверждению пользователя.',
+  'Когда пользователь просит создать готовый файл или проект, подготовь полное содержимое и добавь в конец один блок ```nova-project с валидным JSON вида {"name":"Имя проекта","files":[{"path":"index.html","content":"полный текст файла"}]}```. Включай все нужные файлы, относительные пути и README. Не включай секреты, пароли или .env.',
+  'Когда для задачи действительно нужна команда в открытой папке проекта, добавь отдельный блок ```nova-command с точной командой```. Команда будет показана пользователю и выполнится только после системного подтверждения. Не заявляй, что команда уже выполнена.',
+  'Не предлагай разрушительные команды, удаление данных, повышение привилегий, отключение защиты или скрытое управление. Не выполняй команды самостоятельно. Если папка проекта не выбрана, сначала попроси пользователя открыть её в CODEX.'
+].join('\\n');
 async function requestAnswer() {
   if (busy || !history.some(m => m.role === 'user')) return;
   const accessToken = await getAccessToken();
@@ -2193,7 +2380,8 @@ async function requestAnswer() {
   const memory = selectRelevantNovaMemory(history, 3);
   const agentInstruction = activeAgentProfile ? [{role:'system',content:'Агент '+activeAgentProfile.name+' ('+activeAgentProfile.role+'): '+activeAgentProfile.instructions}] : [];
   const contextHistory = selectNovaContextWindow(history, 10);
-  const enrichedHistory = [...(memory.length ? [{role:'system',content:'Релевантная память NOVA:\n'+memory.map(x=>'- '+x.text).join('\n')}] : []),...agentInstruction,...contextHistory];
+  const desktopInstructions = window.nova?.isDesktop ? [{role:'system',content:NOVA_DESKTOP_TOOLS_PROMPT}] : [];
+  const enrichedHistory = [...(memory.length ? [{role:'system',content:'Релевантная память NOVA:\n'+memory.map(x=>'- '+x.text).join('\n')}] : []),...desktopInstructions,...agentInstruction,...contextHistory];
   const localResult = tryLocalNovaTool(history[history.length - 1]?.content || '');
   if (localResult !== null) {
     history.push({role:'assistant',content:localResult});
@@ -2274,7 +2462,13 @@ $('navCompare').addEventListener('click',()=>setWorkspace('compare'));
 $('navTools').addEventListener('click',()=>setWorkspace('tools'));
 $('navAgents').addEventListener('click',()=>setWorkspace('agents'));
 $('navPlugins').addEventListener('click',()=>setWorkspace('plugins'));
-$('navPlans').addEventListener('click',()=>setWorkspace('plans'));
+$('navPlans').addEventListener('click',()=>{
+  if (window.nova?.isDesktop) {
+    window.nova.openExternal('https://nova-neural.github.io/plans.html').catch(error => showToast(error?.message || 'Не удалось открыть тарифы на сайте.', 'error'));
+    return;
+  }
+  setWorkspace('plans');
+});
 $('navContacts').addEventListener('click',()=>setWorkspace('contacts'));
 $('navNanoBanana').addEventListener('click',()=>setWorkspace('nanoBanana'));
 $('navAdmin').addEventListener('click',()=>setWorkspace('admin'));
