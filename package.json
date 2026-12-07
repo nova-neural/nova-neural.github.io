@@ -1,12 +1,12 @@
 {
   "name": "nova-ai-desktop",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "NOVA AI — Developer Edition with local IDE, terminal, 24-model lab, research and AI tools",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis --publish never",
-    "check": "node --check main.js && node --check preload.js && node --check renderer.js"
+    "check": "node --check main.js && node --check preload.js && node --check renderer.js && node --check desktop-tools.js && node --test desktop-tools.test.js"
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -21,6 +21,7 @@
     "files": [
       "main.js",
       "preload.js",
+      "desktop-tools.js",
       "index.html",
       "renderer.js",
       "styles.css",
@@ -33,6 +34,7 @@
       "support.css",
       "about.html",
       "download.html",
+      "plans.html",
       "privacy-policy.html",
       "public-offer.html",
       "assets/**/*",
