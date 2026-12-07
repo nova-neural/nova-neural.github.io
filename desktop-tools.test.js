@@ -28,3 +28,13 @@ test('rejects duplicate paths and oversized projects', () => {
   ] }));
   assert.throws(() => buildProjectZip({ name: 'Bad', files: [{ path: 'big.txt', content: 'x'.repeat(2 * 1024 * 1024 + 1) }] }));
 });
+
+test('rejects credentials and private keys but allows env examples', () => {
+  for (const path of ['.env', '.env.production', 'secrets.json', 'credentials.json', 'id_rsa', 'certs/client.pem', 'private/app.key']) {
+    assert.throws(() => buildProjectZip({ name: 'Sensitive', files: [{ path, content: 'secret' }] }));
+  }
+  assert.equal(buildProjectZip({ name: 'Safe', files: [
+    { path: '.env.example', content: 'PUBLIC_VALUE=example' },
+    { path: 'README.md', content: 'Safe demo' }
+  ] }).fileCount, 2);
+});
