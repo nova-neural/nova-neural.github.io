@@ -1053,7 +1053,8 @@ async function initializeFirebaseAuth() {
 async function initializeSupabaseAuth() {
   if (!supabaseClient) {
     $('authStatus').textContent = 'Библиотека Supabase не загрузилась. Проверь интернет и обнови страницу.';
-    openSettings();
+    if (window.nova?.isDesktop) showToast('Не удалось загрузить модуль входа. Проверь интернет и обнови приложение.', 'error');
+    else openSettings();
     setApiStatus(false);
     return;
   }
@@ -2521,6 +2522,19 @@ $('authEntryButton').addEventListener('click', openSettings);
 $('settingsTop').addEventListener('click', openSettings);
 $('settingsClose').addEventListener('click', closeSettings);
 $('settingsModal').addEventListener('click', e => { if (e.target === $('settingsModal')) closeSettings(); });
+function getNovaVerificationContinueUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const state = params.get('state') || '';
+  const callbackText = params.get('callback') || '';
+  let callback = null;
+  try { callback = new URL(callbackText); } catch { /* Standard web registration continues at the site root. */ }
+  if (params.get('desktop_auth') === '1' && /^[a-f0-9]{64}$/i.test(state) &&
+      callback?.protocol === 'http:' && callback.hostname === '127.0.0.1' &&
+      callback.pathname === '/callback' && Number(callback.port)) {
+    return window.location.origin + window.location.pathname + '?' + params.toString();
+  }
+  return 'https://nova-neural.github.io/';
+}
 function authEmailValue() {
   return $('authEmail').value.trim().toLowerCase();
 }
@@ -2612,7 +2626,7 @@ $('authSignUp').addEventListener('click', async () => {
     const result = await auth.createUserWithEmailAndPassword(email, password);
     await result.user.updateProfile({ displayName: nickname });
     await result.user.sendEmailVerification({
-      url: 'https://nova-neural.github.io/',
+      url: getNovaVerificationContinueUrl(),
       handleCodeInApp: false
     });
     const actions = $('authVerificationActions');
