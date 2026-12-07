@@ -7,6 +7,8 @@ on:
       - 'package.json'
       - 'main.js'
       - 'preload.js'
+      - 'desktop-tools.js'
+      - 'desktop-tools.test.js'
       - 'index.html'
       - 'renderer.js'
       - 'styles.css'
@@ -19,6 +21,7 @@ on:
       - 'support.css'
       - 'about.html'
       - 'download.html'
+      - 'plans.html'
       - 'privacy-policy.html'
       - 'public-offer.html'
       - 'nova-icon.ico'
@@ -56,7 +59,7 @@ jobs:
         shell: pwsh
         run: |
           $package = Get-Content package.json -Raw | ConvertFrom-Json
-          $required = @('main.js','preload.js','index.html','renderer.js','styles.css','firebase-client.js','download.html','nova-icon.ico')
+          $required = @('main.js','preload.js','desktop-tools.js','index.html','renderer.js','styles.css','firebase-client.js','download.html','plans.html','nova-icon.ico')
           foreach ($file in $required) {
             if ($package.build.files -notcontains $file) {
               throw "Installer package is missing required file: $file"
