@@ -2465,6 +2465,14 @@ $('navCompare').addEventListener('click',()=>setWorkspace('compare'));
 $('navTools').addEventListener('click',()=>setWorkspace('tools'));
 $('navAgents').addEventListener('click',()=>setWorkspace('agents'));
 $('navPlugins').addEventListener('click',()=>setWorkspace('plugins'));
+document.querySelectorAll('.token-plan-buy').forEach(button => {
+  button.disabled = false;
+  button.textContent = 'Открыть тарифы на сайте';
+  button.addEventListener('click', () => {
+    const result = window.nova.openExternal('https://nova-neural.github.io/plans.html');
+    if (result && typeof result.catch === 'function') result.catch(error => showToast(error?.message || 'Не удалось открыть тарифы.', 'error'));
+  });
+});
 $('navPlans').addEventListener('click',()=>{
   if (window.nova?.isDesktop) {
     window.nova.openExternal('https://nova-neural.github.io/plans.html').catch(error => showToast(error?.message || 'Не удалось открыть тарифы на сайте.', 'error'));
