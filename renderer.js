@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
 const NOVA_SUPABASE_CONFIG = window.NOVA_SUPABASE_CONFIG || {};
+document.documentElement.classList.toggle('nova-desktop', Boolean(window.nova?.isDesktop));
 const supabaseClient = window.supabase?.createClient
   ? window.supabase.createClient(NOVA_SUPABASE_CONFIG.url, NOVA_SUPABASE_CONFIG.publishableKey, {
       auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
@@ -602,6 +603,8 @@ window.nova?.onAuthCallback?.(async payload => {
     });
     if (error) throw error;
     authSession = data.session || null;
+    const profileId = authSession?.user?.user_metadata?.firebase_uid || authSession?.user?.id;
+    if (profileId) activateConversationScope(profileId, authSession?.user?.email || '');
     updateAuthUI(authSession);
     showToast('Аккаунт подключён через сайт NOVA AI');
   } catch (error) {
@@ -2502,6 +2505,9 @@ $('nanoBananaModel').addEventListener('change', updateNanoBananaModelHint);
 $('nanoBananaPrompt').addEventListener('input', () => { $('nanoBananaPromptCount').textContent = $('nanoBananaPrompt').value.length.toLocaleString('ru-RU') + ' / 12 000'; });
 $('automationSave').addEventListener('click',()=>{const name=$('automationName').value.trim(),command=$('automationCommand').value.trim();if(!name||!command)return showToast('Укажи название и команду','error');if(command.length>1000)return showToast('Команда слишком длинная','error');const all=loadAutomations();all.push({id:newId(),name,command});saveAutomations(all);$('automationName').value='';$('automationCommand').value='';showToast('Сценарий сохранён')});
 $('automationRun').addEventListener('click',()=>{const first=loadAutomations()[0];if(!first)return showToast('Сначала сохрани сценарий','error');setWorkspace('developer');if(!devProject)return showToast('Сначала открой папку проекта','error');$('devTerminalCommand').value=first.command;runTerminalCommand()});
+$('pcToolsInfo')?.addEventListener('click', () => {
+  showToast('NOVA может подготовить файлы и ZIP-проекты. Для команд открой папку проекта в CODEX — перед запуском каждой команды появится системное подтверждение.');
+});
 $('settingsOpen').addEventListener('click', openSettings);
 $('authEntryButton').addEventListener('click', openSettings);
 $('settingsTop').addEventListener('click', openSettings);
