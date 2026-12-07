@@ -2645,7 +2645,7 @@ $('authResendVerification').addEventListener('click', async () => {
     const user = getFirebase().auth.currentUser;
     if (!user) throw new Error('Сначала введи email и пароль и нажми «Войти», чтобы запросить письмо повторно.');
     await user.sendEmailVerification({
-      url: 'https://nova-neural.github.io/',
+      url: getNovaVerificationContinueUrl(),
       handleCodeInApp: false
     });
     $('authStatus').textContent = 'Письмо отправлено повторно. Проверь входящие и папку «Спам».';
