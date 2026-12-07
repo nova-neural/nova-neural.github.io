@@ -25,6 +25,20 @@ function cleanArchivePath(value) {
   return parts.join('/');
 }
 
+function isSensitiveProjectPath(relativePath) {
+  const basename = relativePath.split('/').pop().toLowerCase();
+  if (basename === '.env') return true;
+  if (basename.startsWith('.env.') && basename !== '.env.example') return true;
+  if ([
+    '.netrc', '.npmrc', '.pypirc', '.git-credentials',
+    'id_rsa', 'id_ed25519', 'id_ecdsa', 'id_dsa',
+    'credentials.json', 'service-account.json'
+  ].includes(basename)) return true;
+  if (/\\.(?:pem|key|p12|pfx|p7b|p7c|jks|keystore)$/i.test(basename)) return true;
+  if (/^(?:secrets?|credentials?)(?:[._-].*)?$/i.test(basename)) return true;
+  return false;
+}
+
 function crc32(buffer) {
   let crc = 0xffffffff;
   for (let i = 0; i < buffer.length; i++) {
@@ -51,6 +65,7 @@ function buildProjectZip(bundle) {
   let totalBytes = 0;
   const files = bundle.files.map(item => {
     const relativePath = cleanArchivePath(item?.path);
+    if (isSensitiveProjectPath(relativePath)) throw new Error('В ZIP нельзя включать файл с потенциальными секретами: ' + relativePath);
     const key = relativePath.toLocaleLowerCase('en-US');
     if (seen.has(key)) throw new Error('В проекте повторяется путь: ' + relativePath);
     seen.add(key);
