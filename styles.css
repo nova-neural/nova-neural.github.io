@@ -3057,3 +3057,5 @@ html[data-theme="dark"] .nano-option select,html[data-theme="dark"] .nano-option
 .nova-project-download:hover,.nova-command-run:hover{background:#2b5b40!important}
 .nova-computer-command-card pre{max-width:100%;margin:0;padding:9px 10px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #293d37;border-radius:8px;background:#0d1715;color:#d7e8dc;font:9px/1.55 ui-monospace,Consolas,monospace}
 .nova-project-download:disabled,.nova-command-run:disabled{opacity:.55;cursor:wait}
+
+.pc-control-tool{display:none!important}.nova-desktop .pc-control-tool{display:flex!important}
