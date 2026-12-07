@@ -2,7 +2,9 @@ const { app, BrowserWindow, ipcMain, dialog, clipboard, shell } = require('elect
 const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
-const { randomUUID } = require('crypto');
+const http = require('http');
+const { randomUUID, randomBytes, timingSafeEqual } = require('crypto');
+const { buildProjectZip } = require('./desktop-tools');
 
 let projectRoot = null;
 const terminalSessions = new Map();
@@ -54,6 +56,116 @@ function listProjectFiles() {
 
 let win;
 
+let desktopAuthServer = null;
+let desktopAuthState = null;
+let desktopAuthTimeout = null;
+const DESKTOP_AUTH_ORIGIN = 'https://nova-neural.github.io';
+
+function closeDesktopAuthServer() {
+  if (desktopAuthTimeout) clearTimeout(desktopAuthTimeout);
+  desktopAuthTimeout = null;
+  desktopAuthState = null;
+  if (desktopAuthServer) {
+    const server = desktopAuthServer;
+    desktopAuthServer = null;
+    server.close();
+  }
+}
+
+function setDesktopAuthCors(res) {
+  res.setHeader('Access-Control-Allow-Origin', DESKTOP_AUTH_ORIGIN);
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Private-Network', 'true');
+  res.setHeader('Vary', 'Origin');
+}
+
+async function startDesktopAuthPortal() {
+  closeDesktopAuthServer();
+  const state = randomBytes(32).toString('hex');
+  desktopAuthState = state;
+  const server = http.createServer((req, res) => {
+    const origin = req.headers.origin;
+    if (req.method === 'OPTIONS') {
+      if (origin !== DESKTOP_AUTH_ORIGIN) {
+        res.writeHead(403, { 'Cache-Control': 'no-store' });
+        return res.end();
+      }
+      setDesktopAuthCors(res);
+      res.writeHead(204, { 'Cache-Control': 'no-store' });
+      return res.end();
+    }
+    if (req.method !== 'POST' || req.url !== '/callback' || origin !== DESKTOP_AUTH_ORIGIN) {
+      res.writeHead(403, { 'Cache-Control': 'no-store' });
+      return res.end('Forbidden');
+    }
+    let body = '';
+    let tooLarge = false;
+    req.on('data', chunk => {
+      body += chunk.toString('utf8');
+      if (body.length > 16000 && !tooLarge) {
+        tooLarge = true;
+        res.writeHead(413, { 'Cache-Control': 'no-store' });
+        res.end('Payload too large');
+        req.destroy();
+      }
+    });
+    req.on('end', () => {
+      if (tooLarge || res.writableEnded) return;
+      let payload;
+      try { payload = JSON.parse(body); }
+      catch {
+        res.writeHead(400, { 'Cache-Control': 'no-store' });
+        return res.end('Invalid JSON');
+      }
+      const receivedState = Buffer.from(String(payload?.state || ''));
+      const expectedState = Buffer.from(String(desktopAuthState || ''));
+      if (!expectedState.length || receivedState.length !== expectedState.length || !timingSafeEqual(receivedState, expectedState)) {
+        res.writeHead(403, { 'Cache-Control': 'no-store' });
+        return res.end('Invalid state');
+      }
+      const accessToken = payload?.access_token;
+      const refreshToken = payload?.refresh_token;
+      if (typeof accessToken !== 'string' || accessToken.length < 20 || accessToken.length > 6000 ||
+          typeof refreshToken !== 'string' || refreshToken.length < 20 || refreshToken.length > 6000) {
+        res.writeHead(400, { 'Cache-Control': 'no-store' });
+        return res.end('Invalid session');
+      }
+      setDesktopAuthCors(res);
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store');
+      res.writeHead(200);
+      res.end(JSON.stringify({ ok: true }));
+      const sessionPayload = { access_token: accessToken, refresh_token: refreshToken };
+      closeDesktopAuthServer();
+      if (win && !win.isDestroyed()) {
+        const send = () => {
+          if (win && !win.isDestroyed()) win.webContents.send('nova:auth-callback', sessionPayload);
+        };
+        if (win.webContents.isLoading()) win.webContents.once('did-finish-load', send);
+        else send();
+      }
+    });
+  });
+  desktopAuthServer = server;
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  const address = server.address();
+  if (!address || typeof address === 'string') {
+    closeDesktopAuthServer();
+    throw new Error('Не удалось создать защищённый канал входа.');
+  }
+  desktopAuthTimeout = setTimeout(closeDesktopAuthServer, 10 * 60 * 1000);
+  const callback = 'http://127.0.0.1:' + address.port + '/callback';
+  const portal = new URL('/', DESKTOP_AUTH_ORIGIN);
+  portal.searchParams.set('desktop_auth', '1');
+  portal.searchParams.set('state', state);
+  portal.searchParams.set('callback', callback);
+  return portal.toString();
+}
+
 function createWindow() {
   win = new BrowserWindow({
     width: 1440,
@@ -80,7 +192,11 @@ app.whenReady().then(() => {
   });
 });
 
-app.on('before-quit', () => { for (const session of terminalSessions.values()) session.child.kill(); terminalSessions.clear(); });
+app.on('before-quit', () => {
+  closeDesktopAuthServer();
+  for (const session of terminalSessions.values()) session.child.kill();
+  terminalSessions.clear();
+});
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
@@ -193,13 +309,102 @@ ipcMain.handle('clipboard:write', (_, value) => {
   return true;
 });
 
+ipcMain.handle('auth:open-portal', async () => {
+  const portalUrl = await startDesktopAuthPortal();
+  try {
+    await shell.openExternal(portalUrl);
+    return true;
+  } catch (error) {
+    closeDesktopAuthServer();
+    throw error;
+  }
+});
+
 ipcMain.handle('external:open', async (_, url) => {
   const parsed = new URL(String(url));
-  if (parsed.protocol !== 'https:' || !['supabase.com'].includes(parsed.hostname)) {
+  if (parsed.protocol !== 'https:' || !['nova-neural.github.io', 'supabase.com', 'github.com'].includes(parsed.hostname)) {
     throw new Error('Недопустимый внешний адрес.');
   }
   await shell.openExternal(parsed.toString());
   return true;
+});
+
+
+ipcMain.handle('project:export-zip', async (_, bundle) => {
+  const archive = buildProjectZip(bundle);
+  const result = await dialog.showSaveDialog(win, {
+    defaultPath: archive.filename,
+    filters: [{ name: 'ZIP archive', extensions: ['zip'] }]
+  });
+  if (result.canceled || !result.filePath) return { saved: false };
+  fs.writeFileSync(result.filePath, archive.buffer);
+  shell.showItemInFolder(result.filePath);
+  return { saved: true, path: result.filePath, files: archive.fileCount, bytes: archive.buffer.length };
+});
+
+ipcMain.handle('computer:run-command', async (_, rawCommand) => {
+  const cwd = requireProjectRoot();
+  if (typeof rawCommand !== 'string' || !rawCommand.trim() || rawCommand.length > 2000) {
+    throw new Error('Команда пустая или превышает лимит 2 000 символов.');
+  }
+  const command = rawCommand.trim();
+  const forbidden = /(?:\b(?:remove-item|del|erase|rmdir|format|diskpart|shutdown|restart-computer|stop-computer|reg\s+delete|set-executionpolicy|cipher\s+\/w)\b|\brm\s+-rf\b|\bsudo\b|\binvoke-expression\b|\biex\b|\bgit\s+clean\b|\bgit\s+reset\s+--hard\b|\bgit\s+push\s+--force\b|\bstart-process\b[^\n]*\-verb\s+runas)/i;
+  if (forbidden.test(command)) {
+    throw new Error('Эта команда заблокирована защитой NOVA как потенциально разрушительная или требующая повышения прав.');
+  }
+  const confirmation = await dialog.showMessageBox(win, {
+    type: 'warning',
+    title: 'Подтверждение управления компьютером',
+    message: 'NOVA AI запрашивает запуск команды.',
+    detail: 'Рабочая папка:\n' + cwd + '\n\nКоманда:\n' + command + '\n\nКоманда будет запущена от имени твоего пользователя. Просмотри её перед подтверждением.',
+    buttons: ['Отмена', 'Выполнить команду'],
+    defaultId: 0,
+    cancelId: 0,
+    noLink: true
+  });
+  if (confirmation.response !== 1) return { cancelled: true };
+  return await new Promise(resolve => {
+    const shellPath = process.platform === 'win32' ? 'powershell.exe' : '/bin/bash';
+    const args = process.platform === 'win32'
+      ? ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', command]
+      : ['-lc', command];
+    const child = spawn(shellPath, args, { cwd, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    let totalBytes = 0;
+    let truncated = false;
+    let timedOut = false;
+    let settled = false;
+    const maxOutputBytes = 120000;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill();
+    }, 90000);
+    const append = (target, chunk) => {
+      const value = String(chunk);
+      const remaining = maxOutputBytes - totalBytes;
+      totalBytes += Buffer.byteLength(value);
+      if (remaining > 0) {
+        const clipped = value.slice(0, remaining);
+        if (target === 'stdout') stdout += clipped;
+        else stderr += clipped;
+      }
+      if (totalBytes > maxOutputBytes) {
+        truncated = true;
+        child.kill();
+      }
+    };
+    const finish = result => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve({ ...result, stdout, stderr, cwd, truncated, timedOut });
+    };
+    child.stdout.on('data', chunk => append('stdout', chunk));
+    child.stderr.on('data', chunk => append('stderr', chunk));
+    child.on('error', error => finish({ code: null, error: error.message }));
+    child.on('close', (code, signal) => finish({ code, signal: signal || null }));
+  });
 });
 
 ipcMain.handle('file:save', async (_, { name, content }) => {
