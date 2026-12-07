@@ -34,7 +34,7 @@ function isSensitiveProjectPath(relativePath) {
     'id_rsa', 'id_ed25519', 'id_ecdsa', 'id_dsa',
     'credentials.json', 'service-account.json'
   ].includes(basename)) return true;
-  if (/\\.(?:pem|key|p12|pfx|p7b|p7c|jks|keystore)$/i.test(basename)) return true;
+  if (/\.(?:pem|key|p12|pfx|p7b|p7c|jks|keystore)$/i.test(basename)) return true;
   if (/^(?:secrets?|credentials?)(?:[._-].*)?$/i.test(basename)) return true;
   return false;
 }
