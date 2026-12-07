@@ -26,7 +26,8 @@ jobs:
           node --check renderer.js
           node --check desktop-tools.js
           node --check desktop-tools.test.js
-          node --test desktop-tools.test.js
+          node --check desktop-integration.test.js
+          node --test desktop-tools.test.js desktop-integration.test.js
           node --check firebase-client.js
           node --check main.js
           node --check preload.js
