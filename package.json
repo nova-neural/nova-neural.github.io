@@ -1,6 +1,6 @@
 {
   "name": "nova-ai-desktop",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "NOVA AI — Developer Edition with local IDE, terminal, 24-model lab, research and AI tools",
   "main": "main.js",
   "scripts": {
@@ -24,8 +24,21 @@
       "index.html",
       "renderer.js",
       "styles.css",
+      "firebase-client.js",
+      "community.html",
+      "community.js",
+      "community.css",
+      "support.html",
+      "support.js",
+      "support.css",
+      "about.html",
+      "download.html",
+      "privacy-policy.html",
+      "public-offer.html",
+      "assets/**/*",
       "package.json",
-      "nova-icon.ico"
+      "nova-icon.ico",
+      "nova-icon.png"
     ],
     "win": {
       "target": "nsis",
@@ -36,6 +49,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
-    }
+    },
+    "artifactName": "NOVA-AI-Setup.${ext}"
   }
 }
