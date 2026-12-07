@@ -9,6 +9,7 @@ on:
       - 'preload.js'
       - 'desktop-tools.js'
       - 'desktop-tools.test.js'
+      - 'desktop-integration.test.js'
       - 'index.html'
       - 'renderer.js'
       - 'styles.css'
