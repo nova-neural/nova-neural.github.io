@@ -6,7 +6,7 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis --publish never",
-    "check": "node --check main.js && node --check preload.js && node --check renderer.js && node --check desktop-tools.js && node --test desktop-tools.test.js"
+    "check": "node --check main.js && node --check preload.js && node --check renderer.js && node --check desktop-tools.js && node --test desktop-tools.test.js desktop-integration.test.js"
   },
   "devDependencies": {
     "electron": "^35.0.0",
