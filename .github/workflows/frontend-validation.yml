@@ -101,7 +101,7 @@ jobs:
 
           const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
           const packagedFiles = new Set(packageJson.build?.files || []);
-          for (const requiredFile of ['main.js','preload.js','index.html','renderer.js','styles.css','firebase-client.js','download.html','nova-icon.ico']) {
+          for (const requiredFile of ['main.js','preload.js','desktop-tools.js','index.html','renderer.js','styles.css','firebase-client.js','download.html','plans.html','nova-icon.ico']) {
             if (!packagedFiles.has(requiredFile)) throw new Error('Desktop installer omits required app file: ' + requiredFile);
           }
           if (packageJson.build?.artifactName !== 'NOVA-AI-Setup.${ext}') {
@@ -240,6 +240,7 @@ jobs:
           const seoPages = [
             ['index.html', 'https://nova-neural.github.io/'],
             ['download.html', 'https://nova-neural.github.io/download.html'],
+            ['plans.html', 'https://nova-neural.github.io/plans.html'],
             ['about.html', 'https://nova-neural.github.io/about.html'],
             ['community.html', 'https://nova-neural.github.io/community.html'],
             ['support.html', 'https://nova-neural.github.io/support.html'],
@@ -259,10 +260,12 @@ jobs:
             }
           }
           const downloadPage = fs.readFileSync('download.html', 'utf8');
+          const plansPage = fs.readFileSync('plans.html', 'utf8');
           const aboutPage = fs.readFileSync('about.html', 'utf8');
           if (!html.includes('href="download.html"') ||
               !aboutPage.includes('href="download.html"') ||
-              !downloadPage.includes('https://github.com/nova-neural/nova-neural.github.io/releases/latest/download/NOVA-AI-Setup.exe')) {
+              !downloadPage.includes('https://github.com/nova-neural/nova-neural.github.io/releases/latest/download/NOVA-AI-Setup.exe') ||
+              !plansPage.includes('Оплата пока не подключена')) {
             throw new Error('NOVA Windows download page or its download links are missing.');
           }
 
