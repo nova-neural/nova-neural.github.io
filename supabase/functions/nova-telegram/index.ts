@@ -53,7 +53,7 @@ async function hashCode(code) {
 }
 async function createLinkCode(req, origin) {
   const accessToken = (req.headers.get("Authorization") || "").match(/^Bearer\s+(\S+)$/i)?.[1];
-  if (!accessToken) return json({ error: "Сначала войди в аккаунт NOVA AI." }, 401, origin);
+  if (!accessToken) return json({ error: "Сначала войди в аккаунт MAVYREN AI." }, 401, origin);
   const url = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
   const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
@@ -66,7 +66,7 @@ async function createLinkCode(req, origin) {
   }
   const auth = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: authData, error: authError } = await auth.auth.getUser(accessToken);
-  if (authError || !authData.user) return json({ error: "Сессия NOVA AI недействительна. Войди снова." }, 401, origin);
+  if (authError || !authData.user) return json({ error: "Сессия MAVYREN AI недействительна. Войди снова." }, 401, origin);
 
   const admin = adminClient();
   const { data: link, error: lookupError } = await admin.from("nova_telegram_links")
@@ -131,7 +131,7 @@ async function linkedUser(admin, telegramUserId) {
 async function linkAccount(admin, message, args) {
   const code = normalizeLinkCode(args[0]);
   if (!code || args.length !== 1) {
-    await sendMessage(message.chat.id, "Код должен состоять из 10 символов. Создай его на сайте NOVA AI и отправь: /link КОД");
+    await sendMessage(message.chat.id, "Код должен состоять из 10 символов. Создай его на сайте MAVYREN AI и отправь: /link КОД");
     return;
   }
   const { data, error } = await admin.rpc("nova_consume_telegram_link_code", {
@@ -147,11 +147,11 @@ async function linkAccount(admin, message, args) {
   if (!data?.success) {
     const reason = String(data?.error || "invalid_code");
     await sendMessage(message.chat.id, reason === "already_linked"
-      ? "Этот аккаунт NOVA или Telegram уже привязан. Отвяжи текущую связку командой /unlink."
-      : "Код недействителен, истёк или уже использован. Создай новый код в NOVA AI.");
+      ? "Этот аккаунт MAVYREN или Telegram уже привязан. Отвяжи текущую связку командой /unlink."
+      : "Код недействителен, истёк или уже использован. Создай новый код в MAVYREN AI.");
     return;
   }
-  await sendMessage(message.chat.id, "Готово! Telegram связан с твоим аккаунтом NOVA AI. Теперь доступны /balance и /promo КОД.", true);
+  await sendMessage(message.chat.id, "Готово! Telegram связан с твоим аккаунтом MAVYREN AI. Теперь доступны /balance и /promo КОД.", true);
 }
 async function unlinkAccount(admin, message) {
   const id = String(message.from.id);
@@ -159,7 +159,7 @@ async function unlinkAccount(admin, message) {
     .select("user_id").eq("telegram_user_id", id).maybeSingle();
   if (lookupError) throw lookupError;
   if (!current) {
-    await sendMessage(message.chat.id, "Этот Telegram ещё не связан с NOVA AI.");
+    await sendMessage(message.chat.id, "Этот Telegram ещё не связан с MAVYREN AI.");
     return;
   }
   const { error: codeError } = await admin.from("nova_telegram_link_codes")
@@ -167,7 +167,7 @@ async function unlinkAccount(admin, message) {
   if (codeError) throw codeError;
   const { error } = await admin.from("nova_telegram_links").delete().eq("telegram_user_id", id);
   if (error) throw error;
-  await sendMessage(message.chat.id, "Telegram отвязан. Баланс и данные аккаунта NOVA AI не удалены.", true);
+  await sendMessage(message.chat.id, "Telegram отвязан. Баланс и данные аккаунта MAVYREN AI не удалены.", true);
 }
 async function showBalance(admin, message, userId) {
   const now = new Date();
@@ -184,7 +184,7 @@ async function showBalance(admin, message, userId) {
   const { data: row, error } = await admin.from("nova_token_usage")
     .select("period_start,used_tokens,reserved_tokens,promo_tokens,reserved_promo_tokens")
     .eq("user_id", userId).maybeSingle();
-  if (error || !row) throw error || new Error("NOVA balance row missing.");
+  if (error || !row) throw error || new Error("MAVYREN balance row missing.");
   const reset = row.period_start !== period;
   if (reset) {
     const { error: resetError } = await admin.from("nova_token_usage")
@@ -205,7 +205,7 @@ async function showBalance(admin, message, userId) {
   const monthLeft = Math.max(0, limit - used - reserved);
   const promoLeft = Math.max(0, promo - reservedPromo);
   await sendMessage(message.chat.id,
-    "Баланс NOVA AI\nМесячный лимит: " + formatTokenAmount(limit) +
+    "Баланс MAVYREN AI\nМесячный лимит: " + formatTokenAmount(limit) +
     "\nИспользовано: " + formatTokenAmount(used + reserved) +
     "\nОстаток месяца: " + formatTokenAmount(monthLeft) +
     "\nБонусные токены: " + formatTokenAmount(promoLeft) +
@@ -243,33 +243,33 @@ async function handleMessage(admin, message) {
   if (command === "start") {
     const userId = await linkedUser(admin, message.from.id);
     await sendMessage(message.chat.id, userId
-      ? "С возвращением в NOVA AI Store!\nИспользуй /balance, /promo КОД или /help."
-      : "Привет! Это NOVA AI Store.\n\n1. Войди на сайте NOVA AI.\n2. Открой настройки аккаунта и создай код Telegram.\n3. Отправь сюда /link КОД.\n\nКод действует 10 минут и используется один раз.", true);
+      ? "С возвращением в MAVYREN AI Store!\nИспользуй /balance, /promo КОД или /help."
+      : "Привет! Это MAVYREN AI Store.\n\n1. Войди на сайте MAVYREN AI.\n2. Открой настройки аккаунта и создай код Telegram.\n3. Отправь сюда /link КОД.\n\nКод действует 10 минут и используется один раз.", true);
     return;
   }
   if (command === "help") {
     await sendMessage(message.chat.id,
-      "Команды NOVA AI Store:\n/balance — баланс токенов\n/promo КОД — активировать промокод\n/link КОД — связать аккаунт\n/unlink — отвязать Telegram\n/privacy — данные привязки\n/terms — условия\n/support — поддержка\n/store — тарифы", true);
+      "Команды MAVYREN AI Store:\n/balance — баланс токенов\n/promo КОД — активировать промокод\n/link КОД — связать аккаунт\n/unlink — отвязать Telegram\n/privacy — данные привязки\n/terms — условия\n/support — поддержка\n/store — тарифы", true);
     return;
   }
   if (command === "privacy") {
     await sendMessage(message.chat.id,
-      "Для связи хранятся Telegram ID, необязательный username, ID аккаунта NOVA AI и дата привязки. Сообщения, контакты и телефон не сохраняются. Команда /unlink удаляет связку.");
+      "Для связи хранятся Telegram ID, необязательный username, ID аккаунта MAVYREN AI и дата привязки. Сообщения, контакты и телефон не сохраняются. Команда /unlink удаляет связку.");
     return;
   }
   if (command === "terms") {
     await sendMessage(message.chat.id,
-      "Условия использования NOVA AI: https://nova-neural.github.io/public-offer.html\nПолитика конфиденциальности: https://nova-neural.github.io/privacy-policy.html");
+      "Условия использования MAVYREN AI: https://nova-neural.github.io/public-offer.html\nПолитика конфиденциальности: https://nova-neural.github.io/privacy-policy.html");
     return;
   }
   if (command === "support") {
     await sendMessage(message.chat.id,
-      "Поддержка NOVA AI: @s1plyit\nОплата в боте пока отключена. Не отправляй пароли, банковские данные и коды подтверждения.");
+      "Поддержка MAVYREN AI: @s1plyit\nОплата в боте пока отключена. Не отправляй пароли, банковские данные и коды подтверждения.");
     return;
   }
   if (command === "store") {
     await sendMessage(message.chat.id,
-      "NOVA Million\n1 000 000 токенов — 50 ₽\nСтатус: скоро. Приём оплаты пока отключён. Не переводи деньги на личные карты и не отправляй платёжные данные.");
+      "MAVYREN Million\n1 000 000 токенов — 50 ₽\nСтатус: скоро. Приём оплаты пока отключён. Не переводи деньги на личные карты и не отправляй платёжные данные.");
     return;
   }
   if (command === "paysupport") {
@@ -279,7 +279,7 @@ async function handleMessage(admin, message) {
   }
   if (command === "link_help") {
     await sendMessage(message.chat.id,
-      "На сайте NOVA AI войди в аккаунт, открой настройки аккаунта и нажми «Создать код Telegram». Затем отправь сюда /link КОД.");
+      "На сайте MAVYREN AI войди в аккаунт, открой настройки аккаунта и нажми «Создать код Telegram». Затем отправь сюда /link КОД.");
     return;
   }
   if (command === "link") {
@@ -297,7 +297,7 @@ async function handleMessage(admin, message) {
   const userId = await linkedUser(admin, message.from.id);
   if (!userId) {
     await sendMessage(message.chat.id,
-      "Сначала свяжи аккаунт NOVA AI: создай код в настройках сайта и отправь /link КОД.");
+      "Сначала свяжи аккаунт MAVYREN AI: создай код в настройках сайта и отправь /link КОД.");
     return;
   }
   if (command === "balance") {
