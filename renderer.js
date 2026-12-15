@@ -2752,6 +2752,65 @@ $('promoCodeInput').addEventListener('keydown', e => {
     redeemNovaPromo();
   }
 });
+async function createTelegramLinkCode() {
+  const button = $('telegramLinkCreate');
+  const status = $('telegramLinkStatus');
+  const codeBox = $('telegramLinkCodeBox');
+  button.disabled = true;
+  status.textContent = 'Создаю одноразовый код…';
+  codeBox.hidden = true;
+  try {
+    const token = await getAccessToken();
+    if (!token) return;
+    const { data, error } = await supabaseClient.functions.invoke('nova-telegram', {
+      body: { action: 'create_link_code' },
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    if (error) {
+      let detail = error.message || 'Не удалось создать код привязки.';
+      try {
+        if (error.context && typeof error.context.clone === 'function') {
+          const payload = await error.context.clone().json();
+          if (payload?.error) detail = payload.error;
+        }
+      } catch { /* Keep the SDK error message. */ }
+      throw new Error(detail);
+    }
+    if (!data?.success || typeof data.code !== 'string') {
+      throw new Error(data?.error || 'Сервер не вернул код привязки.');
+    }
+    $('telegramLinkCode').textContent = data.code;
+    codeBox.hidden = false;
+    status.textContent = 'Код создан. Открой своего Telegram-бота и отправь ему /link ' + data.code + '. Код сгорит через 10 минут.';
+  } catch (error) {
+    status.textContent = error?.message || 'Не удалось создать код привязки.';
+    showToast(error?.message || 'Ошибка привязки Telegram', 'error');
+  } finally {
+    button.disabled = false;
+  }
+}
+$('telegramLinkCreate').addEventListener('click', createTelegramLinkCode);
+$('telegramLinkCopy').addEventListener('click', async () => {
+  const code = $('telegramLinkCode').textContent.trim();
+  if (!code) return;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(code);
+    } else {
+      const field = document.createElement('textarea');
+      field.value = code;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand('copy');
+      field.remove();
+    }
+    showToast('Код Telegram скопирован');
+  } catch {
+    showToast('Не удалось скопировать. Выдели код вручную.', 'error');
+  }
+});
 $('profileNicknameSave').addEventListener('click', async () => {
   const button = $('profileNicknameSave');
   button.disabled = true;
