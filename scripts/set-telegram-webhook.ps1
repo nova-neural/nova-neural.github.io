@@ -43,7 +43,7 @@ try {
         throw "Telegram не подтвердил регистрацию webhook."
     }
 
-    Write-Host "Webhook NOVA AI Store успешно зарегистрирован." -ForegroundColor Green
+    Write-Host "Webhook MAVYREN AI Store успешно зарегистрирован." -ForegroundColor Green
 }
 finally {
     $botToken = $null
