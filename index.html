@@ -77,6 +77,31 @@
       font-size: 16px;
       line-height: 1.8;
     }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      margin-top: 30px;
+      padding: 0 25px;
+      border: 1px solid rgba(140, 240, 183, .28);
+      border-radius: 15px;
+      color: #06140d;
+      background: linear-gradient(135deg, #9af4bd, #63d992);
+      box-shadow: 0 12px 32px rgba(67, 211, 131, .18);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(67, 211, 131, .25);
+    }
+    .cta:focus-visible {
+      outline: 3px solid #d5ffe2;
+      outline-offset: 4px;
+    }
     .footer {
       margin: 42px 0 0;
       color: #647a6d;
@@ -101,6 +126,7 @@
     <p class="eyebrow">Важное обновление</p>
     <h1>Мы переехали.</h1>
     <p class="message">У нас теперь другой сайт. Этот адрес больше не используется. Пожалуйста, перейдите на новый сайт MAVYREN AI.</p>
+    <a class="cta" href="https://mavyren-ai.github.io/">Перейти на новый сайт ↗</a>
     <p class="footer">MAVYREN AI · OFFICIAL WEBSITE</p>
   </main>
 </body>
