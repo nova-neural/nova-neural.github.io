@@ -10,7 +10,7 @@
 ## 2. Создай репозиторий
 
 1. Открой <https://github.com/new> и войди в аккаунт GitHub.
-2. В поле **Repository name** напиши `nova-ai-desktop` (или выбери другое имя).
+2. В поле **Repository name** напиши `mavyren-ai-desktop` (или выбери другое имя).
 3. Выбери **Private**, если пока не хочешь показывать исходники всем. Для публичного проекта выбери **Public**.
 4. Не ставь галочки добавления README, `.gitignore` или License — они уже входят в подготовленный проект.
 5. Нажми **Create repository**.
@@ -44,7 +44,7 @@ git add .
 git status
 git commit -m "Add MAVYREN AI 1.7 source"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/nova-ai-desktop.git
+git remote add origin https://github.com/YOUR_USERNAME/mavyren-ai-desktop.git
 git push -u origin main
 ```
 
