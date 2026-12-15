@@ -649,6 +649,16 @@
         <div class="promo-redeem-controls"><input id="promoCodeInput" type="text" maxlength="40" placeholder="Введи промокод" autocomplete="off" spellcheck="false"><button id="promoRedeemBtn" type="button">Активировать</button></div>
         <div id="promoRedeemStatus" class="promo-redeem-status" role="status" aria-live="polite">Один промокод можно активировать один раз на аккаунт.</div>
       </section>
+      <section class="telegram-link-card" aria-labelledby="telegramLinkTitle">
+        <div class="telegram-link-heading"><span class="telegram-link-mark">✈</span><div><strong id="telegramLinkTitle">Telegram NOVA AI Store</strong><small>Проверка баланса и активация промокодов в Telegram</small></div></div>
+        <p class="telegram-link-description">Свяжи Telegram с этим аккаунтом NOVA AI одноразовым кодом. Пароль и API-ключи передавать не нужно.</p>
+        <button id="telegramLinkCreate" class="secondary-btn telegram-link-create" type="button">Создать код Telegram</button>
+        <div id="telegramLinkCodeBox" class="telegram-link-code-box" hidden>
+          <div class="telegram-link-code-line"><code id="telegramLinkCode"></code><button id="telegramLinkCopy" type="button">Копировать</button></div>
+          <small>Код действует 10 минут и используется один раз. Отправь боту команду /link КОД.</small>
+        </div>
+        <div id="telegramLinkStatus" class="telegram-link-status" role="status" aria-live="polite">Сначала создай бота и добавь его секреты в Supabase, затем можно будет связать аккаунт.</div>
+      </section>
       <div class="settings-actions"><button id="authSignOut" class="secondary-btn auth-signout" type="button">Выйти из аккаунта</button></div>
       <div class="auth-status" id="authAccountStatus" role="status">Сессия Supabase активна.</div>
     </div>
