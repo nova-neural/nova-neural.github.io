@@ -86,7 +86,7 @@ let stopCodexProgressListener = null;
 
 const systemPrompt = {
   role: 'system',
-  content: 'Ты NOVA. Отвечай на языке пользователя, начинай с сути. Учитывай релевантные историю и память, не проси повторять известное. Веди новичка пошагово. Для кода сохраняй функции и совместимость, называй файлы и команды проверки. Не выдумывай факты или действия. Следуй выбранной глубине разбора; не раскрывай скрытые рассуждения.'
+  content: 'Ты MAVYREN. Отвечай на языке пользователя, начинай с сути. Учитывай релевантные историю и память, не проси повторять известное. Веди новичка пошагово. Для кода сохраняй функции и совместимость, называй файлы и команды проверки. Не выдумывай факты или действия. Следуй выбранной глубине разбора; не раскрывай скрытые рассуждения.'
 };
 
 // Рекомендации по моделям — практические ориентиры по названиям/семействам, не официальный рейтинг моделей.
@@ -151,7 +151,7 @@ const NOVA_AGENT_PRESETS=[
 {id:'mentor',name:'Personal Mentor',role:'Обучение и инструкции',icon:'✳',model:'free/glm-5.3-flashx',instructions:'Ты терпеливый наставник. Объясняй простыми словами, дели сложную работу на короткие шаги и давай одно конкретное следующее действие.'}
 ];
 const NOVA_PLUGIN_CATALOG=[
-{id:'memory',name:'NOVA Memory',icon:'◉',description:'Долговременные заметки.',workspace:'tools',target:'memorySave'},
+{id:'memory',name:'MAVYREN Memory',icon:'◉',description:'Долговременные заметки.',workspace:'tools',target:'memorySave'},
 {id:'files',name:'File Analyst',icon:'▤',description:'Анализ документов и кода.',workspace:'tools',target:'analysisRun'},
 {id:'voice',name:'Voice Assistant',icon:'◖',description:'Диктовка и озвучивание.',workspace:'tools',target:'voiceAssistantStart'},
 {id:'images',name:'Image Studio',icon:'✧',description:'Генерация изображений через совместимую модель.',workspace:'tools',target:'imageGenerate'},
@@ -291,7 +291,7 @@ function activateConversationScope(uid, email = '') {
   if (!scope) return;
   if (activeConversationScope === scope) return;
   if (activeConversationScope) {
-    try { localStorage.setItem(getConversationScopeKey(activeConversationScope), JSON.stringify(conversations)); } catch (error) { console.warn('[NOVA] Could not save previous local chat scope:', error?.message || error); }
+    try { localStorage.setItem(getConversationScopeKey(activeConversationScope), JSON.stringify(conversations)); } catch (error) { console.warn('[MAVYREN] Could not save previous local chat scope:', error?.message || error); }
   }
   const scopeKey = getConversationScopeKey(scope);
   let scoped = safeParse(localStorage.getItem(scopeKey), null);
@@ -307,7 +307,7 @@ function activateConversationScope(uid, email = '') {
         localStorage.setItem(CONVERSATION_LEGACY_OWNER_KEY, scope);
         localStorage.removeItem(STORAGE_KEY);
       }
-    } catch (error) { console.warn('[NOVA] Could not initialise local chat scope:', error?.message || error); }
+    } catch (error) { console.warn('[MAVYREN] Could not initialise local chat scope:', error?.message || error); }
   }
   activeConversationScope = scope;
   conversations = scoped.filter(chat => chat && Array.isArray(chat.messages) && chat.id).sort(sortChats).slice(0, 60);
@@ -323,7 +323,7 @@ function activateConversationScope(uid, email = '') {
 }
 function deactivateConversationScope() {
   if (activeConversationScope) {
-    try { localStorage.setItem(getConversationScopeKey(activeConversationScope), JSON.stringify(conversations)); } catch (error) { console.warn('[NOVA] Could not save local chats on sign-out:', error?.message || error); }
+    try { localStorage.setItem(getConversationScopeKey(activeConversationScope), JSON.stringify(conversations)); } catch (error) { console.warn('[MAVYREN] Could not save local chats on sign-out:', error?.message || error); }
   }
   activeConversationScope = null;
   conversations = [];
@@ -341,7 +341,7 @@ function saveConversations(syncCloud = true) {
   localStorage.setItem(key, JSON.stringify(conversations));
   if (syncCloud && (novaFirebaseUser || window.NOVA_FIREBASE?.auth?.currentUser)) {
     const active = conversations.find(chat => chat.id === activeChatId);
-    if (active) writeFirebaseConversation(active).catch(error => console.warn('[NOVA] Chat cloud sync deferred:', error?.message || error));
+    if (active) writeFirebaseConversation(active).catch(error => console.warn('[MAVYREN] Chat cloud sync deferred:', error?.message || error));
   }
 }
 function persistConversation() {
@@ -377,7 +377,7 @@ function createHistoryButton(chat) {
   pin.textContent = chat.pinned ? '★' : '☆';
   pin.title = chat.pinned ? 'Открепить диалог' : 'Закрепить диалог';
   pin.addEventListener('click', e => {
-    e.stopPropagation(); chat.pinned = !chat.pinned; conversations.sort(sortChats); saveConversations(); if (novaFirebaseUser) writeFirebaseConversation(chat).catch(error => console.warn('[NOVA] Pin sync deferred:', error?.message || error)); renderHistory($('historySearch').value);
+    e.stopPropagation(); chat.pinned = !chat.pinned; conversations.sort(sortChats); saveConversations(); if (novaFirebaseUser) writeFirebaseConversation(chat).catch(error => console.warn('[MAVYREN] Pin sync deferred:', error?.message || error)); renderHistory($('historySearch').value);
     showToast(chat.pinned ? 'Диалог закреплён' : 'Диалог откреплён');
   });
   const remove = document.createElement('button');
@@ -385,7 +385,7 @@ function createHistoryButton(chat) {
   remove.addEventListener('click', e => {
     e.stopPropagation();
     if (!confirm('Удалить этот диалог из истории?')) return;
-    if (novaFirebaseUser) deleteFirebaseConversation(chat.id).catch(error => console.warn('[NOVA] Cloud chat deletion deferred:', error?.message || error));
+    if (novaFirebaseUser) deleteFirebaseConversation(chat.id).catch(error => console.warn('[MAVYREN] Cloud chat deletion deferred:', error?.message || error));
     conversations = conversations.filter(c => c.id !== chat.id); saveConversations();
     if (activeChatId === chat.id) createNewChat(); else renderHistory($('historySearch').value);
     showToast('Диалог удалён');
@@ -498,7 +498,7 @@ async function refreshQuota() {
     }
     updateQuotaDisplay(data?.quota || data);
   } catch (error) {
-    console.warn('NOVA token balance is not available yet:', error?.message || error);
+    console.warn('MAVYREN token balance is not available yet:', error?.message || error);
     updateQuotaDisplay(null);
   }
 }
@@ -516,7 +516,7 @@ async function openDesktopAuthPortal() {
   }
   try {
     await window.nova.openAuthPortal();
-    showToast('Открыл сайт NOVA AI для входа или регистрации');
+    showToast('Открыл сайт MAVYREN AI для входа или регистрации');
   } catch (error) {
     showToast(error?.message || 'Не удалось открыть страницу входа.', 'error');
   }
@@ -532,7 +532,7 @@ function openSettings() {
   $('authAccountEmail').textContent = authSession?.user?.email || '';
   const nicknameInput = $('profileNicknameInput');
   if (nicknameInput) nicknameInput.value = authSession?.user?.user_metadata?.nickname || novaFirebaseUser?.displayName || '';
-  $('settingsHeading').textContent = authSession?.user ? 'Аккаунт подключён' : 'Вход в NOVA AI';
+  $('settingsHeading').textContent = authSession?.user ? 'Аккаунт подключён' : 'Вход в MAVYREN AI';
   $('settingsModal').classList.add('show');
   $('settingsModal').setAttribute('aria-hidden', 'false');
   if (!authSession?.user) $('authEmail').focus();
@@ -570,7 +570,7 @@ function maybeHandoffDesktopAuth(session) {
 
   desktopAuthHandoffStarted = true;
   const status = $('authStatus');
-  if (status) status.textContent = 'Аккаунт подтверждён. Возвращаю сессию в настольное приложение NOVA AI…';
+  if (status) status.textContent = 'Аккаунт подтверждён. Возвращаю сессию в настольное приложение MAVYREN AI…';
   fetch(callback.toString(), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -583,12 +583,12 @@ function maybeHandoffDesktopAuth(session) {
     })
   }).then(response => {
     if (!response.ok) throw new Error('Локальный канал приложения отклонил вход (' + response.status + ').');
-    if (status) status.textContent = 'Готово! Вернись в приложение NOVA AI — аккаунт уже подключается.';
-    showToast('Сессия передана в NOVA AI Desktop');
+    if (status) status.textContent = 'Готово! Вернись в приложение MAVYREN AI — аккаунт уже подключается.';
+    showToast('Сессия передана в MAVYREN AI Desktop');
     window.history.replaceState({}, document.title, window.location.pathname);
   }).catch(error => {
     desktopAuthHandoffStarted = false;
-    if (status) status.textContent = 'Не удалось вернуть вход в приложение: ' + (error?.message || 'проверь, что NOVA AI запущена.');
+    if (status) status.textContent = 'Не удалось вернуть вход в приложение: ' + (error?.message || 'проверь, что MAVYREN AI запущена.');
   });
 }
 
@@ -606,7 +606,7 @@ window.nova?.onAuthCallback?.(async payload => {
     const profileId = authSession?.user?.user_metadata?.firebase_uid || authSession?.user?.id;
     if (profileId) activateConversationScope(profileId, authSession?.user?.email || '');
     updateAuthUI(authSession);
-    showToast('Аккаунт подключён через сайт NOVA AI');
+    showToast('Аккаунт подключён через сайт MAVYREN AI');
   } catch (error) {
     showToast(error?.message || 'Не удалось подключить аккаунт из браузера.', 'error');
   }
@@ -632,12 +632,12 @@ function updateAuthUI(session) {
   $('authSignedIn').hidden = !signedIn;
   $('settingsClose').hidden = !signedIn;
   $('authAccountEmail').textContent = authSession?.user?.email || '';
-  $('settingsHeading').textContent = signedIn ? 'Аккаунт подключён' : 'Вход в NOVA AI';
+  $('settingsHeading').textContent = signedIn ? 'Аккаунт подключён' : 'Вход в MAVYREN AI';
   const authEntry = $('authEntryButton');
   if (authEntry) {
     $('authEntryLabel').textContent = signedIn ? 'Мой аккаунт' : 'Войти / регистрация';
     $('authEntryShortLabel').textContent = signedIn ? 'Аккаунт' : 'Войти';
-    authEntry.setAttribute('aria-label', signedIn ? 'Открыть мой аккаунт NOVA AI' : 'Войти или зарегистрироваться в NOVA AI');
+    authEntry.setAttribute('aria-label', signedIn ? 'Открыть мой аккаунт MAVYREN AI' : 'Войти или зарегистрироваться в MAVYREN AI');
     authEntry.title = signedIn ? 'Мой аккаунт' : 'Войти / регистрация';
     authEntry.classList.toggle('is-signed-in', signedIn);
   }
@@ -646,7 +646,7 @@ function updateAuthUI(session) {
     || (authSession?.user?.email || '').split('@')[0]
     || 'Мой аккаунт';
   $('profileName').textContent = signedIn ? accountNickname : 'Моё пространство';
-  $('profileSubtitle').textContent = signedIn ? (authSession.user.email || 'Аккаунт NOVA AI') : 'Войдите в аккаунт';
+  $('profileSubtitle').textContent = signedIn ? (authSession.user.email || 'Аккаунт MAVYREN AI') : 'Войдите в аккаунт';
   const nicknameInput = $('profileNicknameInput');
   if (nicknameInput && signedIn) nicknameInput.value = accountNickname;
   setApiStatus(signedIn);
@@ -656,7 +656,7 @@ function updateAuthUI(session) {
     const userId = authSession?.user?.id || null;
     if (userId && novaAdminCheckedUser !== userId) {
       novaAdminCheckedUser = userId;
-      checkAdminAccess(userId).catch(error => console.warn('[NOVA] Admin access check failed:', error?.message || error));
+      checkAdminAccess(userId).catch(error => console.warn('[MAVYREN] Admin access check failed:', error?.message || error));
     }
   } else {
     novaAdminCheckedUser = null;
@@ -732,7 +732,7 @@ function requestNovaNickname(user, initialValue = '') {
 }
 
 async function persistNovaNickname(user, rawNickname) {
-  if (!user) throw new Error('Сначала войди в аккаунт NOVA AI.');
+  if (!user) throw new Error('Сначала войди в аккаунт MAVYREN AI.');
   const nickname = normalizeNovaNickname(rawNickname);
   if (typeof user.updateProfile !== 'function') {
     throw new Error('Firebase не позволяет обновить профиль. Перезагрузи страницу и попробуй снова.');
@@ -744,7 +744,7 @@ async function persistNovaNickname(user, rawNickname) {
   try {
     await ensureFirebaseProfile(user);
   } catch (error) {
-    console.warn('[NOVA] Firestore profile nickname sync deferred:', error?.message || error);
+    console.warn('[MAVYREN] Firestore profile nickname sync deferred:', error?.message || error);
   }
 
   if (!supabaseClient) throw new Error('Supabase не загрузился. Повтори сохранение после обновления страницы.');
@@ -804,7 +804,7 @@ async function exchangeFirebaseSession(user, requestedNickname = '') {
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || !payload.token_hash) {
-    throw new Error(payload.error || 'Не удалось подключить аккаунт к серверу NOVA AI.');
+    throw new Error(payload.error || 'Не удалось подключить аккаунт к серверу MAVYREN AI.');
   }
   const { data, error } = await supabaseClient.auth.verifyOtp({
     token_hash: payload.token_hash,
@@ -816,14 +816,14 @@ async function exchangeFirebaseSession(user, requestedNickname = '') {
   novaFirebaseUser = user;
   activateConversationScope(user.uid, user.email || '');
   try { await ensureFirebaseProfile(user); } catch (profileError) {
-    console.warn('[NOVA] Firestore profile write is waiting for published rules:', profileError?.message || profileError);
+    console.warn('[MAVYREN] Firestore profile write is waiting for published rules:', profileError?.message || profileError);
   }
 
   if (requestedNickname) await persistNovaNickname(user, requestedNickname);
   else await ensureNovaNickname(user, authSession);
 
   try { await syncFirebaseConversations(); } catch (syncError) {
-    console.warn('[NOVA] Firestore chat sync is waiting for published rules:', syncError?.message || syncError);
+    console.warn('[MAVYREN] Firestore chat sync is waiting for published rules:', syncError?.message || syncError);
   }
   updateAuthUI(authSession);
   closeSettings();
@@ -865,7 +865,7 @@ async function syncFirebaseConversations() {
   for (const chat of conversations) {
     const cloudChat = cloud.find(item => item.id === chat.id);
     if (!cloudChat || Number(chat.updatedAt || 0) > Number(cloudChat.updatedAt || 0)) {
-      try { await writeFirebaseConversation(chat); } catch (error) { console.warn('[NOVA] Chat upload deferred:', chat.id, error?.message || error); }
+      try { await writeFirebaseConversation(chat); } catch (error) { console.warn('[MAVYREN] Chat upload deferred:', chat.id, error?.message || error); }
     }
   }
 }
@@ -962,7 +962,7 @@ async function restoreFirebaseSession(user) {
     await ensureNovaNickname(user, existingSession);
     updateAuthUI(authSession || existingSession);
     syncFirebaseConversations().catch(error => {
-      console.warn('[NOVA] Background chat restore deferred:', error?.message || error);
+      console.warn('[MAVYREN] Background chat restore deferred:', error?.message || error);
     });
     return authSession || existingSession;
   }
@@ -977,7 +977,7 @@ async function handleFirebaseUser(user) {
     updateAuthUI(null);
     const actions = $('authVerificationActions');
     if (actions) actions.hidden = false;
-    $('authStatus').textContent = 'Почта ещё не подтверждена. Открой письмо от NOVA AI / Firebase и перейди по ссылке. После этого нажми «Я подтвердил почту — проверить».';
+    $('authStatus').textContent = 'Почта ещё не подтверждена. Открой письмо от MAVYREN AI / Firebase и перейди по ссылке. После этого нажми «Я подтвердил почту — проверить».';
     openSettings();
     return;
   }
@@ -993,8 +993,8 @@ async function handleFirebaseUser(user) {
   try {
     await restoreFirebaseSession(user);
   } catch (error) {
-    console.error('[NOVA] Firebase session restore failed:', error);
-    $('authStatus').textContent = error?.message || 'Не удалось восстановить сессию NOVA AI.';
+    console.error('[MAVYREN] Firebase session restore failed:', error);
+    $('authStatus').textContent = error?.message || 'Не удалось восстановить сессию MAVYREN AI.';
 
     // Preserve a matching backend session if token refresh had a transient error.
     try {
@@ -1009,7 +1009,7 @@ async function handleFirebaseUser(user) {
         return;
       }
     } catch (restoreError) {
-      console.warn('[NOVA] Fallback session check failed:', restoreError?.message || restoreError);
+      console.warn('[MAVYREN] Fallback session check failed:', restoreError?.message || restoreError);
     }
     updateAuthUI(null);
   } finally {
@@ -1028,7 +1028,7 @@ async function initializeFirebaseAuth() {
   try {
     await firebase.auth.setPersistence(window.firebase.auth.Auth.Persistence.LOCAL);
   } catch (error) {
-    console.warn('[NOVA] Could not set LOCAL Firebase auth persistence:', error?.message || error);
+    console.warn('[MAVYREN] Could not set LOCAL Firebase auth persistence:', error?.message || error);
   }
 
   // Wait for Firebase to restore its saved session before deciding whether
@@ -1039,7 +1039,7 @@ async function initializeFirebaseAuth() {
       if (unsubscribe) unsubscribe();
       resolve(value || null);
     }, error => {
-      console.error('[NOVA] Firebase auth state restore failed:', error);
+      console.error('[MAVYREN] Firebase auth state restore failed:', error);
       resolve(null);
     });
   });
@@ -1089,12 +1089,12 @@ async function initializeSupabaseAuth() {
 }
 async function invokeNovaModel(modelId, messages) {
   const token = await getAccessToken();
-  if (!token) throw new Error('Сначала войди в аккаунт NOVA AI.');
+  if (!token) throw new Error('Сначала войди в аккаунт MAVYREN AI.');
   const { data, error } = await supabaseClient.functions.invoke('nova-chat', {
     body: { model: modelId, messages }
   });
   if (error) {
-    let detail = error.message || 'Ошибка запроса к NOVA AI.';
+    let detail = error.message || 'Ошибка запроса к MAVYREN AI.';
     try {
       if (error.context && typeof error.context.clone === 'function') {
         const responseBody = await error.context.clone().json();
@@ -1378,7 +1378,7 @@ function addMessage(role, text, options = {}) {
   if (role === 'assistant') {
     const meta = document.createElement('div'); meta.className = 'message-meta';
     const modelTag = options.modelName ? ` · ${options.modelName}` : '';
-    meta.textContent = `NOVA  ·  ${new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}${modelTag}`;
+    meta.textContent = `MAVYREN  ·  ${new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}${modelTag}`;
     body.appendChild(meta);
   }
   const bubble = document.createElement('div'); bubble.className = 'bubble';
@@ -1461,7 +1461,7 @@ function addMessage(role, text, options = {}) {
         ].filter(Boolean).join('\n');
         history.push({ role: 'assistant', content: output });
         lastAssistantAnswer = output;
-        addMessage('assistant', output, { modelName: 'NOVA PC Control' });
+        addMessage('assistant', output, { modelName: 'MAVYREN PC Control' });
         persistConversation();
       } catch (error) {
         showToast(error?.message || 'Команда не выполнена.', 'error');
@@ -1501,7 +1501,7 @@ function updateSiteCodeCount() {
 }
 function setWorkspace(name) {
   if (busy && name !== activeWorkspace) { showToast('Дождись завершения текущей задачи', 'error'); return; }
-  if (name === 'admin' && !window.NOVA_ADMIN_ACCESS) { showToast('Доступно только администратору NOVA AI.', 'error'); return; }
+  if (name === 'admin' && !window.NOVA_ADMIN_ACCESS) { showToast('Доступно только администратору MAVYREN AI.', 'error'); return; }
   const allowed = ['chat','codex','nanoBanana','developer','research','compare','tools','agents','plugins','plans','contacts','admin'];
   activeWorkspace = allowed.includes(name) ? name : 'chat';
   const map = { codex:'codexWorkspace', nanoBanana:'nanoBananaWorkspace', developer:'developerWorkspace', research:'researchWorkspace', compare:'compareWorkspace', tools:'toolsWorkspace', agents:'agentsWorkspace', plugins:'pluginsWorkspace', plans:'plansWorkspace', contacts:'contactsWorkspace', admin:'adminWorkspace' };
@@ -1514,7 +1514,7 @@ function setWorkspace(name) {
   if(nav) $(nav)?.classList.add('active');
   if (activeWorkspace === 'admin') $('sidebarAdminLink')?.classList.add('active');
   $('workspaceEyebrow').textContent = ({chat:'ЧАТ',codex:'КОМАНДНОЕ РАБОЧЕЕ ПРОСТРАНСТВО',nanoBanana:'ГЕНЕРАЦИЯ ИЗОБРАЖЕНИЙ',developer:'DEVELOPER STUDIO',research:'DEEP RESEARCH',compare:'MODEL LAB',tools:'PERSONAL AI SYSTEM',agents:'AGENT STUDIO',plugins:'PLUGIN MARKETPLACE',plans:'ТАРИФЫ И ПОПОЛНЕНИЕ',contacts:'КОНТАКТЫ И ДОКУМЕНТЫ',admin:'ADMIN CONTROL CENTER'})[activeWorkspace];
-  $('chatTitle').textContent = ({chat:activeChatId?(conversations.find(c=>c.id===activeChatId)?.title||'Диалог'):'Новый диалог',codex:'NOVA CODEX',nanoBanana:'NOVA Nano Banana',developer:'NOVA Developer Studio',research:'NOVA Deep Research',compare:'NOVA Model Lab',tools:'NOVA AI Tools',agents:'NOVA Agents',plugins:'NOVA Plugins',plans:'Тарифы NOVA AI',contacts:'Контакты NOVA AI',admin:'NOVA Control Center'})[activeWorkspace];
+  $('chatTitle').textContent = ({chat:activeChatId?(conversations.find(c=>c.id===activeChatId)?.title||'Диалог'):'Новый диалог',codex:'MAVYREN CODEX',nanoBanana:'MAVYREN Nano Banana',developer:'MAVYREN Developer Studio',research:'MAVYREN Deep Research',compare:'MAVYREN Model Lab',tools:'MAVYREN AI Tools',agents:'MAVYREN Agents',plugins:'MAVYREN Plugins',plans:'Тарифы MAVYREN AI',contacts:'Контакты MAVYREN AI',admin:'MAVYREN Control Center'})[activeWorkspace];
   $('renameChat').hidden = !isChat;
   $('exportChat').hidden = !isChat;
   $('modelCurrentHint').textContent = activeWorkspace === 'codex' ? 'Финальная модель синтеза команды' : getModelMeta().tag;
@@ -1548,7 +1548,7 @@ function formatAdminDate(value) {
 }
 async function novaAdminRequest(action = 'overview', extra = {}) {
   const token = await getAccessToken();
-  if (!token) throw new Error('Войди в NOVA AI.');
+  if (!token) throw new Error('Войди в MAVYREN AI.');
   const { data, error } = await supabaseClient.functions.invoke('nova-admin', { body: { action, ...extra } });
   if (error) {
     let message = error.message || 'Ошибка панели администратора.';
@@ -1584,7 +1584,7 @@ async function checkAdminAccess(userId) {
     window.NOVA_ADMIN_ACCESS = false;
     $('navAdmin').hidden = true;
     $('sidebarAdminLink').hidden = true;
-    if (error.status !== 403) console.warn('[NOVA] Control Center is not available:', error.message);
+    if (error.status !== 403) console.warn('[MAVYREN] Control Center is not available:', error.message);
   }
 }
 function renderAdminDashboard(data) {
@@ -1697,7 +1697,7 @@ function renderAdminPrompts(prompts) {
     top.append(who, time);
     const promptLabel = document.createElement('strong'); promptLabel.className = 'admin-prompt-label'; promptLabel.textContent = 'ВОПРОС';
     const prompt = document.createElement('p'); prompt.className = 'admin-prompt-text'; prompt.textContent = item.prompt_text || 'Текст не сохранён';
-    const answerLabel = document.createElement('strong'); answerLabel.className = 'admin-prompt-label'; answerLabel.textContent = 'ОТВЕТ NOVA';
+    const answerLabel = document.createElement('strong'); answerLabel.className = 'admin-prompt-label'; answerLabel.textContent = 'ОТВЕТ MAVYREN';
     const answer = document.createElement('p'); answer.className = 'admin-prompt-answer'; answer.textContent = item.response_text || (item.success ? 'Ответ не был сохранён для этой записи.' : 'Ответ не получен из-за ошибки запроса.');
     const meta = document.createElement('small'); meta.textContent = (getModelName(item.model) || item.model || 'Модель не указана') + ' · ' + (item.success ? 'Успешно' : 'Ошибка') + ' · HTTP ' + (item.status_code || '—');
     row.append(top, promptLabel, prompt, answerLabel, answer, meta); host.append(row);
@@ -1926,7 +1926,7 @@ async function runCodexWithSupabase(messages, synthesisModel) {
       const agent = CODEX_AGENT_GUIDE[index];
       updateCodexProgress({ stage: 'agent-start', completed, total: models.length, model: id, modelName: getModelName(id), agentName: agent.name, agentRole: agent.role });
       const specialistSystem = [
-        'Ты — специализированный эксперт NOVA CODEX. Подготовь независимый и практически полезный анализ строго в рамках своей роли.',
+        'Ты — специализированный эксперт MAVYREN CODEX. Подготовь независимый и практически полезный анализ строго в рамках своей роли.',
         'ТВОЯ РОЛЬ: ' + agent.name + ' (' + agent.role + ').',
         'ФОКУС: ' + CODEX_AGENT_FOCUS[index],
         'Давай конкретные решения, причины, приоритеты и проверяемые рекомендации. Не выдумывай тесты, доступ к файлам или выполненные действия.',
@@ -1960,7 +1960,7 @@ async function runCodexWithSupabase(messages, synthesisModel) {
     {
       role: 'system',
       content: [
-        'Ты — NOVA CODEX Lead, главный координатор и контролёр качества команды.',
+        'Ты — MAVYREN CODEX Lead, главный координатор и контролёр качества команды.',
         'Сопоставь отчёты, найди противоречия, критически проверь спорные решения и собери единый сильный практический ответ.',
         'Не считай мнение модели доказательством. Не выдумывай тестирование или выполненные действия. Если данных недостаточно, обозначь это.',
         'Для кода давай согласованную структуру файлов, полные изменённые файлы и пошаговую инструкцию применения.',
@@ -1995,7 +1995,7 @@ async function runCodexWorkspace() {
   const context = $('codexContext').value.trim();
   if (!task && !context) { showToast('Сначала опиши задачу или добавь контекст', 'error'); $('codexTask').focus(); return; }
   if (context.length > 38000) { showToast('Контекст слишком большой. Для одного запуска CODEX максимум 38 000 символов.', 'error'); return; }
-  const accepted = confirm('Запустить NOVA CODEX?\n\n24 специализированные модели и главный координатор выполнят до 25 запросов. Это расходует квоты моделей. Продолжить?');
+  const accepted = confirm('Запустить MAVYREN CODEX?\n\n24 специализированные модели и главный координатор выполнят до 25 запросов. Это расходует квоты моделей. Продолжить?');
   if (!accepted) return;
   const accessToken = await getAccessToken();
   if (!accessToken) return;
@@ -2023,7 +2023,7 @@ async function runCodexWorkspace() {
     showToast('CODEX завершил задачу · ' + successNames.length + '/' + MODEL_GUIDE.length + ' моделей ответили');
   } catch (error) {
     $('codexResultMeta').textContent = 'Не удалось завершить работу команды';
-    renderCodexResult('## Ошибка запуска CODEX\n\n' + (error?.message || 'Не удалось получить ответ NOVA AI.') + '\n\nПроверь вход в аккаунт, доступность моделей и квоты моделей.');
+    renderCodexResult('## Ошибка запуска CODEX\n\n' + (error?.message || 'Не удалось получить ответ MAVYREN AI.') + '\n\nПроверь вход в аккаунт, доступность моделей и квоты моделей.');
     showToast('CODEX не смог завершить запуск', 'error');
   } finally {
     busy = false;
@@ -2059,7 +2059,7 @@ function tryLocalNovaTool(input){
  const text=String(input||'').trim();
  if(/^(?:что ты помнишь|что помнишь|вспомни|найди в памяти|поищи в памяти|remember)(?:\\s|$|[?!.,])/i.test(text)){
   const found=selectRelevantNovaMemory([{role:'user',content:text}],5);
-  return found.length?'Нашёл в локальной памяти NOVA:\\n'+found.map((x,i)=>(i+1)+'. '+x.text).join('\\n'):'Подходящих заметок в локальной памяти пока нет.';
+  return found.length?'Нашёл в локальной памяти MAVYREN:\\n'+found.map((x,i)=>(i+1)+'. '+x.text).join('\\n'):'Подходящих заметок в локальной памяти пока нет.';
  }
  const conversion=text.match(/^(?:переведи|конвертируй|convert)\\s+(-?\\d+(?:[.,]\\d+)?)\\s*(км|километр(?:а|ов)?|м|метр(?:а|ов)?|см|сантиметр(?:а|ов)?|кг|килограмм(?:а|ов)?|г|грамм(?:а|ов)?|л|литр(?:а|ов)?|мл|миллилитр(?:а|ов)?|мили|миль|фут(?:а|ов)?|дюйм(?:а|ов)?|фунт(?:а|ов)?|унци(?:я|и)|km|m|cm|kg|g|l|ml|mi|ft|in|lb|oz|c|f|°c|°f)\\s+(?:в|to)\\s+(мили|миль|км|километр(?:а|ов)?|метр(?:а|ов)?|м|см|сантиметр(?:а|ов)?|кг|килограмм(?:а|ов)?|грамм(?:а|ов)?|г|литр(?:а|ов)?|л|мл|фут(?:а|ов)?|дюйм(?:а|ов)?|фунт(?:а|ов)?|унци(?:я|и)|km|m|cm|kg|g|l|ml|mi|ft|in|lb|oz|c|f|°c|°f)$/i);
  if(conversion){
@@ -2081,7 +2081,7 @@ function loadAutomations(){try{return JSON.parse(localStorage.getItem(NOVA_AUTOM
 function saveAutomations(items){localStorage.setItem(NOVA_AUTOMATIONS_KEY,JSON.stringify(items.slice(-50)));renderAutomations()}
 function renderAutomations(){const host=$('automationList');if(!host)return;host.innerHTML='';loadAutomations().forEach((item,index)=>{const row=document.createElement('div');row.className='memory-entry';const span=document.createElement('span');span.textContent=item.name+' · '+item.command;const run=document.createElement('button');run.textContent='▶';run.title='Запустить сценарий';run.onclick=()=>{if(!devProject){setWorkspace('developer');showToast('Сначала открой папку проекта','error');return}setWorkspace('developer');$('devTerminalCommand').value=item.command;runTerminalCommand()};const del=document.createElement('button');del.textContent='×';del.onclick=()=>{const all=loadAutomations();all.splice(index,1);saveAutomations(all)};row.append(span,run,del);host.append(row)})}
 function renderDevFiles(){const host=$('devFileTree');host.innerHTML='';$('devFileCount').textContent=String(devFiles.filter(x=>x.type==='file').length);const dirs=devFiles.filter(x=>x.type==='directory');const files=devFiles.filter(x=>x.type==='file');[...dirs,...files].forEach(item=>{const btn=document.createElement('button');btn.className='dev-file-entry '+item.type+(item.path===devActiveFile?' active':'');btn.textContent=(item.type==='directory'?'▸ ':'')+(item.type==='file'?'▤ ':'')+item.path;btn.title=item.path;if(item.type==='file')btn.onclick=()=>openDevFile(item.path);host.append(btn)});if(!devFiles.length)host.innerHTML='<div class="dev-empty">В папке пока нет файлов.</div>'}
-async function openDevProject(){if(!window.nova.isDesktop){showToast('Редактор файлов и терминал доступны в Windows-приложении NOVA AI.','error');return}try{const project=await window.nova.openProject();if(!project)return;devProject=project;devFiles=project.files||[];devActiveFile=null;$('devProjectName').textContent=project.name;$('devProjectPath').textContent=project.path;renderDevFiles();$('devTerminalCommand').disabled=false;$('devTerminalRun').disabled=false;appendTerminal('Проект открыт: '+project.path,'muted')}catch(e){showToast(e.message||'Не удалось открыть проект','error')}}
+async function openDevProject(){if(!window.nova.isDesktop){showToast('Редактор файлов и терминал доступны в Windows-приложении MAVYREN AI.','error');return}try{const project=await window.nova.openProject();if(!project)return;devProject=project;devFiles=project.files||[];devActiveFile=null;$('devProjectName').textContent=project.name;$('devProjectPath').textContent=project.path;renderDevFiles();$('devTerminalCommand').disabled=false;$('devTerminalRun').disabled=false;appendTerminal('Проект открыт: '+project.path,'muted')}catch(e){showToast(e.message||'Не удалось открыть проект','error')}}
 async function refreshDevFiles(){if(!devProject)return;try{devFiles=await window.nova.listProjectFiles();renderDevFiles()}catch(e){showToast(e.message||'Не удалось обновить список','error')}}
 async function openDevFile(relativePath){try{const file=await window.nova.readProjectFile(relativePath);devActiveFile=relativePath;$('devEditor').value=file.content;$('devEditor').disabled=false;$('devSaveFile').disabled=false;$('devEditorTitle').textContent=relativePath;$('devFileStatus').textContent='Загружен · '+file.size.toLocaleString('ru-RU')+' байт';$('devEditorLanguage').textContent=(relativePath.split('.').pop()||'TEXT').toUpperCase();renderDevFiles()}catch(e){showToast(e.message||'Не удалось открыть файл','error')}}
 async function saveDevFile(){if(!devActiveFile)return;try{const result=await window.nova.saveProjectFile({relativePath:devActiveFile,content:$('devEditor').value});$('devFileStatus').textContent='Сохранено · '+result.size.toLocaleString('ru-RU')+' байт';showToast('Файл сохранён');await refreshDevFiles()}catch(e){showToast(e.message||'Не удалось сохранить файл','error')}}
@@ -2187,7 +2187,7 @@ async function generateNanoBananaImage() {
   try {
     const accessToken = await getAccessToken();
     if (!accessToken) {
-      status.textContent = 'Войди в NOVA AI, чтобы использовать генерацию изображений.';
+      status.textContent = 'Войди в MAVYREN AI, чтобы использовать генерацию изображений.';
       status.classList.remove('is-loading');
       status.classList.add('is-error');
       return;
@@ -2348,7 +2348,7 @@ $('fileInput').addEventListener('change', async e => {
 });
 function addWaiting() {
   const waiting = document.createElement('article'); waiting.className = 'message assistant'; waiting.id = 'waiting';
-  waiting.innerHTML = '<div class="bubble-avatar">N</div><div class="bubble-wrap"><div class="message-meta">NOVA · РАБОТАЕТ</div><div class="bubble"><div class="typing-line">Собираю ответ <span class="typing-dots"><i></i><i></i><i></i></span></div></div></div>';
+  waiting.innerHTML = '<div class="bubble-avatar">N</div><div class="bubble-wrap"><div class="message-meta">MAVYREN · РАБОТАЕТ</div><div class="bubble"><div class="typing-line">Собираю ответ <span class="typing-dots"><i></i><i></i><i></i></span></div></div></div>';
   $('messages').appendChild(waiting); scrollToBottom(); currentWaiting = waiting;
 }
 function getReasoningInstruction(level = reasoningLevel) {
@@ -2367,12 +2367,12 @@ function setReasoningLevel(value, persist = true) {
   if (control && control.value !== value) control.value = value;
   if (persist) {
     try { localStorage.setItem(NOVA_REASONING_LEVEL_KEY, value); }
-    catch (error) { console.warn('[NOVA] Could not save reasoning level:', error?.message || error); }
+    catch (error) { console.warn('[MAVYREN] Could not save reasoning level:', error?.message || error); }
   }
 }
 
 const NOVA_DESKTOP_TOOLS_PROMPT = [
-  'Ты работаешь в настольной версии NOVA AI. У тебя есть локальные инструменты для сохранения проектов и запуска команд по отдельному подтверждению пользователя.',
+  'Ты работаешь в настольной версии MAVYREN AI. У тебя есть локальные инструменты для сохранения проектов и запуска команд по отдельному подтверждению пользователя.',
   'Когда пользователь просит создать готовый файл или проект, подготовь полное содержимое и добавь в конец один блок ```nova-project с валидным JSON вида {"name":"Имя проекта","files":[{"path":"index.html","content":"полный текст файла"}]}```. Включай все нужные файлы, относительные пути и README. Не включай секреты, пароли или .env.',
   'Когда для задачи действительно нужна команда в открытой папке проекта, добавь отдельный блок ```nova-command с точной командой```. Команда будет показана пользователю и выполнится только после системного подтверждения. Не заявляй, что команда уже выполнена.',
   'Не предлагай разрушительные команды, удаление данных, повышение привилегий, отключение защиты или скрытое управление. Не выполняй команды самостоятельно. Если папка проекта не выбрана, сначала попроси пользователя открыть её в CODEX.'
@@ -2385,12 +2385,12 @@ async function requestAnswer() {
   const agentInstruction = activeAgentProfile ? [{role:'system',content:'Агент '+activeAgentProfile.name+' ('+activeAgentProfile.role+'): '+activeAgentProfile.instructions}] : [];
   const contextHistory = selectNovaContextWindow(history, 10);
   const desktopInstructions = window.nova?.isDesktop ? [{role:'system',content:NOVA_DESKTOP_TOOLS_PROMPT}] : [];
-  const enrichedHistory = [...(memory.length ? [{role:'system',content:'Релевантная память NOVA:\n'+memory.map(x=>'- '+x.text).join('\n')}] : []),...desktopInstructions,...agentInstruction,...contextHistory];
+  const enrichedHistory = [...(memory.length ? [{role:'system',content:'Релевантная память MAVYREN:\n'+memory.map(x=>'- '+x.text).join('\n')}] : []),...desktopInstructions,...agentInstruction,...contextHistory];
   const localResult = tryLocalNovaTool(history[history.length - 1]?.content || '');
   if (localResult !== null) {
     history.push({role:'assistant',content:localResult});
     lastAssistantAnswer = localResult;
-    addMessage('assistant', localResult, {modelName:'NOVA Local Tools'});
+    addMessage('assistant', localResult, {modelName:'MAVYREN Local Tools'});
     persistConversation();
     return;
   }
@@ -2515,7 +2515,7 @@ $('nanoBananaPrompt').addEventListener('input', () => { $('nanoBananaPromptCount
 $('automationSave').addEventListener('click',()=>{const name=$('automationName').value.trim(),command=$('automationCommand').value.trim();if(!name||!command)return showToast('Укажи название и команду','error');if(command.length>1000)return showToast('Команда слишком длинная','error');const all=loadAutomations();all.push({id:newId(),name,command});saveAutomations(all);$('automationName').value='';$('automationCommand').value='';showToast('Сценарий сохранён')});
 $('automationRun').addEventListener('click',()=>{const first=loadAutomations()[0];if(!first)return showToast('Сначала сохрани сценарий','error');setWorkspace('developer');if(!devProject)return showToast('Сначала открой папку проекта','error');$('devTerminalCommand').value=first.command;runTerminalCommand()});
 $('pcToolsInfo')?.addEventListener('click', () => {
-  showToast('NOVA может подготовить файлы и ZIP-проекты. Для команд открой папку проекта в CODEX — перед запуском каждой команды появится системное подтверждение.');
+  showToast('MAVYREN может подготовить файлы и ZIP-проекты. Для команд открой папку проекта в CODEX — перед запуском каждой команды появится системное подтверждение.');
 });
 $('settingsOpen').addEventListener('click', openSettings);
 $('authEntryButton').addEventListener('click', openSettings);
@@ -2631,7 +2631,7 @@ $('authSignUp').addEventListener('click', async () => {
     });
     const actions = $('authVerificationActions');
     if (actions) actions.hidden = false;
-    $('authStatus').textContent = 'Письмо с подтверждением отправлено на ' + email + '. Открой его и перейди по ссылке. До подтверждения вход в NOVA AI закрыт.';
+    $('authStatus').textContent = 'Письмо с подтверждением отправлено на ' + email + '. Открой его и перейди по ссылке. До подтверждения вход в MAVYREN AI закрыт.';
     openSettings();
   } catch (error) {
     $('authStatus').textContent = authErrorMessage(error, 'Не удалось создать аккаунт.');
@@ -2960,7 +2960,7 @@ $('prompt').addEventListener('input', () => { if ($('prompt').value) stopPromptT
 document.querySelectorAll('.prompt-card').forEach(btn => btn.addEventListener('click', () => { if (btn.dataset.siteMode === 'true') setWebsiteMode(true); $('prompt').value = btn.dataset.prompt; $('prompt').focus(); $('prompt').dispatchEvent(new Event('input')); }));
 $('exportChat').addEventListener('click', async () => {
   if (!history.length) { showToast('В этом диалоге пока нет сообщений', 'error'); return; }
-  const content = `# ${$('chatTitle').textContent}\n\n` + history.map(m => `## ${m.role === 'user' ? 'Я' : 'NOVA'}\n\n${m.content}`).join('\n\n---\n\n');
+  const content = `# ${$('chatTitle').textContent}\n\n` + history.map(m => `## ${m.role === 'user' ? 'Я' : 'MAVYREN'}\n\n${m.content}`).join('\n\n---\n\n');
   await window.nova.saveFile({ name: 'nova-conversation.md', content });
 });
 $('voiceBtn').addEventListener('click', startChatVoiceDictation);
@@ -2984,7 +2984,7 @@ function renderMobileSectionMenu() {
 
   const heading = document.createElement('div');
   heading.className = 'mobile-menu-heading';
-  heading.textContent = 'РАЗДЕЛЫ NOVA AI';
+  heading.textContent = 'РАЗДЕЛЫ MAVYREN AI';
   menu.appendChild(heading);
 
   const modelButton = document.createElement('button');
