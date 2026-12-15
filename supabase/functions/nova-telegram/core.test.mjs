@@ -31,6 +31,8 @@ test("commands accept Telegram bot usernames and arguments", () => {
 test("keyboard labels map to commands", () => {
   assert.equal(parseTelegramCommand("💳 Баланс").command, "balance");
   assert.equal(parseTelegramCommand("🎟 Активировать промокод").command, "promo_prompt");
+  assert.equal(parseTelegramCommand("📄 Условия").command, "terms");
+  assert.equal(parseTelegramCommand("🆘 Поддержка").command, "support");
   assert.equal(parseTelegramCommand("🔓 Отвязать").command, "unlink");
 });
 test("token formatting is safe", () => {
