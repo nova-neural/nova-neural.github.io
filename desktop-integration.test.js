@@ -142,5 +142,5 @@ test('project file resolver rejects paths that leave the selected project folder
 test('installer includes the project tools and tariff page', () => {
   assert.ok(packageJson.build.files.includes('desktop-tools.js'));
   assert.ok(packageJson.build.files.includes('plans.html'));
-  assert.match(packageJson.build.artifactName, /^NOVA-AI-Setup\.\$\{ext\}$/);
+  assert.match(packageJson.build.artifactName, /^MAVYREN-AI-Setup\.\$\{ext\}$/);
 });
