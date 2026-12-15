@@ -1,4 +1,4 @@
-/* NOVA AI — Firebase web client bootstrap.
+/* MAVYREN AI — Firebase web client bootstrap.
  * Public Firebase web configuration only. Never put service-account credentials here.
  * Auth/data migration is intentionally staged; current Supabase-backed features remain active.
  */
@@ -32,10 +32,10 @@
       ready: true
     };
 
-    console.info('[NOVA] Firebase client initialized:', config.projectId);
+    console.info('[MAVYREN] Firebase client initialized:', config.projectId);
     window.dispatchEvent(new CustomEvent('nova-firebase-ready'));
   } catch (error) {
     window.NOVA_FIREBASE = { ready: false, error };
-    console.error('[NOVA] Firebase initialization failed:', error);
+    console.error('[MAVYREN] Firebase initialization failed:', error);
   }
 })();
