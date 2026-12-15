@@ -22,13 +22,13 @@ Deno.serve(async (req: Request) => {
 
   const authHeader = req.headers.get("Authorization") || "";
   const token = authHeader.match(/^Bearer\s+(\S+)$/i)?.[1];
-  if (!token) return json({ error: "Требуется вход в аккаунт NOVA AI." }, 401);
+  if (!token) return json({ error: "Требуется вход в аккаунт MAVYREN AI." }, 401);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !anonKey || !serviceRoleKey) {
-    console.error("NOVA balance function secrets are incomplete.");
+    console.error("MAVYREN balance function secrets are incomplete.");
     return json({ error: "Сервер баланса не настроен." }, 500);
   }
 
@@ -49,7 +49,7 @@ Deno.serve(async (req: Request) => {
     .eq("user_id", authData.user.id)
     .maybeSingle();
   if (roleLookupError) {
-    console.error("NOVA role lookup failed:", roleLookupError.message);
+    console.error("MAVYREN role lookup failed:", roleLookupError.message);
     return json({ error: "Не удалось определить лимит токенов аккаунта." }, 500);
   }
   const monthlyLimit = roleRow?.role === "senior" ? SENIOR_MONTHLY_LIMIT : DEFAULT_MONTHLY_LIMIT;
@@ -72,7 +72,7 @@ Deno.serve(async (req: Request) => {
       { onConflict: "user_id", ignoreDuplicates: true },
     );
   if (insertError) {
-    console.error("Could not initialize NOVA token balance:", insertError.message);
+    console.error("Could not initialize MAVYREN token balance:", insertError.message);
     return json({ error: "Не удалось загрузить баланс токенов." }, 500);
   }
 
@@ -83,7 +83,7 @@ Deno.serve(async (req: Request) => {
     .maybeSingle();
 
   if (readError || !row) {
-    console.error("Could not read NOVA token balance:", readError?.message);
+    console.error("Could not read MAVYREN token balance:", readError?.message);
     return json({ error: "Не удалось прочитать баланс токенов." }, 500);
   }
 
@@ -103,7 +103,7 @@ Deno.serve(async (req: Request) => {
       })
       .eq("user_id", authData.user.id);
     if (resetError) {
-      console.error("Could not reset NOVA monthly balance:", resetError.message);
+      console.error("Could not reset MAVYREN monthly balance:", resetError.message);
       return json({ error: "Не удалось обновить месячный баланс." }, 500);
     }
     used = 0;
