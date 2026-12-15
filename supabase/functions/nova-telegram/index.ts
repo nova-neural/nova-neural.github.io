@@ -15,6 +15,7 @@ const KEYBOARD = {
   keyboard: [
     [{ text: "💳 Баланс" }, { text: "🎟 Активировать промокод" }],
     [{ text: "🛍 Тарифы" }, { text: "🔗 Инструкция" }],
+    [{ text: "📄 Условия" }, { text: "🆘 Поддержка" }],
     [{ text: "ℹ️ Помощь" }, { text: "🔓 Отвязать" }],
   ],
   resize_keyboard: true,
@@ -248,7 +249,7 @@ async function handleMessage(admin, message) {
   }
   if (command === "help") {
     await sendMessage(message.chat.id,
-      "Команды NOVA AI Store:\n/balance — баланс токенов\n/promo КОД — активировать промокод\n/link КОД — связать аккаунт\n/unlink — отвязать Telegram\n/privacy — данные привязки\n/store — статус покупок", true);
+      "Команды NOVA AI Store:\n/balance — баланс токенов\n/promo КОД — активировать промокод\n/link КОД — связать аккаунт\n/unlink — отвязать Telegram\n/privacy — данные привязки\n/terms — условия\n/support — поддержка\n/store — тарифы", true);
     return;
   }
   if (command === "privacy") {
@@ -256,9 +257,24 @@ async function handleMessage(admin, message) {
       "Для связи хранятся Telegram ID, необязательный username, ID аккаунта NOVA AI и дата привязки. Сообщения, контакты и телефон не сохраняются. Команда /unlink удаляет связку.");
     return;
   }
-  if (command === "store" || command === "paysupport") {
+  if (command === "terms") {
     await sendMessage(message.chat.id,
-      "Покупки пока отключены. Не переводи деньги на личные карты и не отправляй платёжные данные в чат. Магазин включат после настройки законной оплаты.");
+      "Условия использования NOVA AI: https://nova-neural.github.io/public-offer.html\nПолитика конфиденциальности: https://nova-neural.github.io/privacy-policy.html");
+    return;
+  }
+  if (command === "support") {
+    await sendMessage(message.chat.id,
+      "Поддержка NOVA AI: @s1plyit\nОплата в боте пока отключена. Не отправляй пароли, банковские данные и коды подтверждения.");
+    return;
+  }
+  if (command === "store") {
+    await sendMessage(message.chat.id,
+      "NOVA Million\n1 000 000 токенов — 50 ₽\nСтатус: скоро. Приём оплаты пока отключён. Не переводи деньги на личные карты и не отправляй платёжные данные.");
+    return;
+  }
+  if (command === "paysupport") {
+    await sendMessage(message.chat.id,
+      "Покупки пока отключены. За информацией об оплате можно обратиться в @s1plyit. Не отправляй банковские данные или коды подтверждения.");
     return;
   }
   if (command === "link_help") {
@@ -293,7 +309,7 @@ async function handleMessage(admin, message) {
     return;
   }
   await sendMessage(message.chat.id,
-    "Я понимаю команды /balance, /promo КОД, /link КОД, /unlink и /help. Нажми «Помощь» для списка команд.", true);
+    "Я понимаю команды /balance, /promo КОД, /link КОД, /unlink, /terms, /support и /help. Нажми «Помощь» для списка команд.", true);
 }
 
 async function handleWebhook(req) {
