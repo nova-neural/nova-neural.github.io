@@ -3059,3 +3059,20 @@ html[data-theme="dark"] .nano-option select,html[data-theme="dark"] .nano-option
 .nova-project-download:disabled,.nova-command-run:disabled{opacity:.55;cursor:wait}
 
 .pc-control-tool{display:none!important}.nova-desktop .pc-control-tool{display:flex!important}
+
+
+/* NOVA AI Telegram Store account link */
+.telegram-link-card{margin-top:14px;padding:16px;border:1px solid #29483d;border-radius:14px;background:linear-gradient(145deg,#14251f,#151e26 72%);display:flex;flex-direction:column;gap:10px}
+.telegram-link-heading{display:flex;align-items:center;gap:11px}
+.telegram-link-mark{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;background:#1e4638;color:#a8efd0;font-size:18px}
+.telegram-link-heading strong{display:block;font-size:13px;font-weight:700;color:var(--text)}
+.telegram-link-heading small{display:block;margin-top:3px;color:var(--muted);font-size:10px;line-height:1.45}
+.telegram-link-description{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+.telegram-link-create{width:100%;min-height:39px}
+.telegram-link-code-box{padding:10px;border:1px dashed #5f9b7f;border-radius:10px;background:#0f1b17;display:flex;flex-direction:column;gap:8px}
+.telegram-link-code-box[hidden]{display:none}
+.telegram-link-code-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.telegram-link-code-line code{font:700 19px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:2px;color:#b9f1d6;overflow-wrap:anywhere}
+.telegram-link-code-line button{border:1px solid #426b59;border-radius:8px;background:#1b342a;padding:7px 10px;color:#d9f9e9;font-size:10px;cursor:pointer}
+.telegram-link-code-box small,.telegram-link-status{color:var(--muted);font-size:10px;line-height:1.55}
+.telegram-link-status{margin:0}
