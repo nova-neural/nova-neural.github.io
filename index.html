@@ -1,942 +1,107 @@
 <!doctype html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
 <head>
-  <meta name="google-site-verification" content="T-ZUaeAlcqS6LkgFHysw5jYx_ElyZy617ImmARfDnLI" />
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f9f7">
-  <link rel="icon" type="image/png" href="nova-icon.png">
-  
-  <meta name="description" content="Общайся с ИИ онлайн в MAVYREN AI: 24 AI-модели, помощь с программированием, анализ файлов, исследование информации и генерация изображений в одном веб-приложении.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://nova-neural.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="MAVYREN AI">
-  <meta property="og:title" content="MAVYREN AI — онлайн ИИ-чат, нейросети для кода и генерации изображений">
-  <meta property="og:description" content="Общайся с ИИ онлайн в MAVYREN AI: 24 AI-модели, помощь с программированием, анализ файлов, исследование информации и генерация изображений в одном веб-приложении.">
-  <meta property="og:url" content="https://nova-neural.github.io/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MAVYREN AI — онлайн ИИ-чат, нейросети для кода и генерации изображений">
-  <meta name="twitter:description" content="Общайся с ИИ онлайн в MAVYREN AI: 24 AI-модели, помощь с программированием, анализ файлов, исследование информации и генерация изображений в одном веб-приложении.">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "MAVYREN AI",
-    "alternateName": "MAVYREN AI 2.0",
-    "url": "https://nova-neural.github.io/",
-    "description": "Общайся с ИИ онлайн в MAVYREN AI: 24 AI-модели, помощь с программированием, анализ файлов, исследование информации и генерация изображений в одном веб-приложении.",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web",
-    "inLanguage": "ru",
-    "featureList": [
-      "ИИ-чат для повседневных задач",
-      "Выбор из 24 моделей искусственного интеллекта",
-      "Инструменты для разработки и работы с кодом",
-      "Исследование информации",
-      "Генерация изображений",
-      "ИИ-агенты",
-      "Анализ файлов",
-      "Голосовой помощник"
-    ],
-    "creator": {
-      "@type": "Organization",
-      "name": "MAVYREN AI"
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Мы переехали — MAVYREN AI</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #07130f;
+      color: #f3f8f5;
     }
-  }
-  </script>
-<title>MAVYREN AI — онлайн ИИ-чат, нейросети для кода и генерации изображений</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261205-mobile-1">
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(35, 155, 106, .20), transparent 48%),
+        radial-gradient(ellipse at 85% 85%, rgba(99, 72, 160, .13), transparent 40%),
+        #07130f;
+    }
+    .card {
+      width: min(100%, 620px);
+      padding: clamp(32px, 7vw, 66px);
+      text-align: center;
+      border: 1px solid rgba(164, 220, 190, .16);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(20, 39, 31, .94), rgba(11, 25, 20, .92));
+      box-shadow: 0 28px 100px rgba(0, 0, 0, .38), inset 0 1px rgba(255,255,255,.035);
+    }
+    .mark {
+      width: 66px;
+      height: 66px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 28px;
+      border: 1px solid rgba(111, 226, 164, .35);
+      border-radius: 21px;
+      color: #8cf0b7;
+      background: linear-gradient(145deg, rgba(38, 125, 86, .32), rgba(32, 63, 51, .28));
+      box-shadow: 0 0 42px rgba(61, 207, 135, .12);
+    }
+    .mark svg { width: 38px; height: 38px; }
+    .brand {
+      margin: 0 0 34px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .22em;
+      color: #d7eee1;
+    }
+    .brand span { color: #83e9ad; }
+    .eyebrow {
+      margin: 0 0 13px;
+      color: #91dcb0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 7vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+    .message {
+      max-width: 430px;
+      margin: 22px auto 0;
+      color: #aabbb1;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .footer {
+      margin: 42px 0 0;
+      color: #647a6d;
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+    @media (max-width: 480px) {
+      body { padding: 16px; }
+      .card { border-radius: 24px; }
+      .message { font-size: 14px; }
+    }
+  </style>
 </head>
 <body>
-<div class="nova-startup-screen" id="novaStartupScreen" aria-hidden="true">
-  <div class="nova-startup-backdrop"></div>
-  <div class="nova-startup-content">
-    <div class="nova-startup-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 48V16l20 17 20-17v32" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div class="nova-startup-wordmark">MAVYREN <span>AI</span></div>
-    <div class="nova-startup-caption">INTELLIGENCE IN MOTION</div>
-    <div class="nova-startup-progress"><i></i></div>
-  </div>
-</div>
-<div class="app-shell" id="appShell">
-  <aside class="sidebar" id="sidebar">
-    <a id="brandHomeLink" class="brand-row brand-home-link" href="./" aria-label="На главную MAVYREN AI">
-      <div class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 30V10l13 13 13-13v20"/></svg></div>
-      <div class="brand-copy"><strong>MAVYREN<span>AI</span></strong></div>
-      <span class="version-tag">2.0</span>
-    </a>
-
-    <button id="newChat" class="new-chat-btn"><span class="plus-icon">＋</span><span>Новый диалог</span></button>
-
-    <div class="sidebar-section">
-      <label class="search-box"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7"/><path d="m13 13 4 4"/></svg><input id="historySearch" type="search" placeholder="Поиск по перепискам"></label>
-      <div class="history-label" id="pinnedHeading">ЗАКРЕПЛЁННЫЕ</div>
-      <div id="pinnedList" class="history-list compact-list"><div class="history-empty">Закрепи важные диалоги</div></div>
-      <div class="history-label recent-label">НЕДАВНИЕ</div>
-      <div id="historyList" class="history-list"><div class="history-empty">Новая история начнётся здесь</div></div>
+  <main class="card">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M7 37V11L24 26L41 11V37" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </div>
-
-    <div class="sidebar-spacer"></div>
-    <div class="sidebar-footer">
-      <div class="provider-row"><span class="provider-mark">M</span><span class="provider-copy"><strong>MAVYREN AI</strong><small id="sidebarKeyState">Вход не выполнен</small></span><span class="provider-indicator" id="providerIndicator"></span></div>
-      <button class="nova-quota-card" id="novaQuotaCard" type="button" hidden aria-expanded="false" aria-controls="novaQuotaDetails">
-        <span class="nova-quota-top"><span>ТВОЙ БАЛАНС</span><strong id="novaQuotaRemaining">—</strong></span>
-        <span class="nova-quota-rail"><span id="novaQuotaFill"></span></span>
-        <span class="nova-quota-bottom"><span id="novaQuotaCaption">Токены на месяц</span><span id="novaQuotaUsed">—</span></span>
-        <span class="nova-quota-expand-label" id="novaQuotaExpandLabel">Подробнее о балансе <b>⌄</b></span>
-        <span class="nova-quota-details" id="novaQuotaDetails" hidden>
-          <span><span>Месячный лимит</span><strong id="novaQuotaLimitDetail">—</strong></span>
-          <span><span>Использовано</span><strong id="novaQuotaSpentDetail">—</strong></span>
-          <span><span>Зарезервировано</span><strong id="novaQuotaReservedDetail">—</strong></span>
-          <span><span>Остаток месяца</span><strong id="novaQuotaMonthlyDetail">—</strong></span>
-          <span><span>Бонусные токены</span><strong id="novaQuotaBonusDetail">—</strong></span>
-          <span><span>Всего доступно</span><strong id="novaQuotaTotalDetail">—</strong></span>
-        </span>
-      </button>
-      <button id="sidebarAdminLink" class="sidebar-settings sidebar-admin-link" type="button" hidden><span class="settings-glyph">▦</span> Панель администратора <span class="arrow">↗</span></button>
-      <button id="settingsOpen" class="sidebar-settings"><span class="settings-glyph">☷</span> Настройки подключения <span class="arrow">↗</span></button>
-      <a class="sidebar-settings sidebar-telegram-link" href="https://t.me/NOVAI_AI" target="_blank" rel="noopener noreferrer" aria-label="Открыть официальный Telegram-канал проекта"><span class="settings-glyph">◈</span> Telegram-канал MAVYREN AI <span class="arrow">↗</span></a>
-      <a class="sidebar-settings sidebar-discord-link" href="https://discord.gg/vHhBpwv9X" target="_blank" rel="noopener noreferrer" aria-label="Открыть официальный Discord-сервер сообщества"><span class="settings-glyph">◉</span> Discord-сервер MAVYREN AI <span class="arrow">↗</span></a>
-      <a class="sidebar-settings sidebar-download-link" href="download.html" aria-label="Скачать MAVYREN AI для Windows"><span class="settings-glyph">↓</span> Скачать MAVYREN AI для Windows <span class="arrow">↗</span></a>
-      <div class="profile-row"><div class="profile-avatar">N</div><div class="profile-info"><strong id="profileName">Моё пространство</strong><small id="profileSubtitle">Войдите в аккаунт</small></div></div>
-    </div>
-  </aside>
-  <button id="mobileDrawerBackdrop" class="mobile-drawer-backdrop" type="button" aria-label="Закрыть историю"></button>
-
-  <main class="main-area">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="icon-button sidebar-toggle" id="sidebarToggle" title="Свернуть боковую панель" aria-label="Свернуть боковую панель"><svg viewBox="0 0 20 20"><rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M7 3v14"/></svg></button>
-        <div class="topbar-title"><span class="tiny-label" id="workspaceEyebrow">ЛИЧНАЯ МАСТЕРСКАЯ</span><div class="title-line"><strong id="chatTitle">Новый диалог</strong><button id="renameChat" class="rename-button" title="Переименовать диалог" aria-label="Переименовать диалог">✎</button></div></div>
-        <div class="mobile-quick-actions" aria-label="Быстрая навигация">
-          <button id="mobileHistoryButton" class="mobile-quick-button" type="button" aria-expanded="false" aria-controls="sidebar">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h9"/><circle cx="15.5" cy="14.5" r="2.2"/></svg><span>История</span>
-          </button>
-          <button id="mobileSectionsButton" class="mobile-quick-button mobile-sections-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="mobileSectionsMenu">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.7" y="2.7" width="6" height="6" rx="1.2"/><rect x="11.3" y="2.7" width="6" height="6" rx="1.2"/><rect x="2.7" y="11.3" width="6" height="6" rx="1.2"/><rect x="11.3" y="11.3" width="6" height="6" rx="1.2"/></svg><span>Разделы</span>
-          </button>
-        </div>
-        <nav class="workspace-switcher" aria-label="Разделы MAVYREN">
-          <button id="navChat" class="workspace-tab active" type="button" aria-current="page"><span class="workspace-tab-icon">◉</span> Чат</button>
-          <button id="navAdmin" class="workspace-tab admin-tab" type="button" hidden>▦ ADMIN</button>
-          <button id="navCodex" class="workspace-tab codex-tab" type="button"><span class="workspace-tab-icon">⌘</span> CODEX <span class="workspace-tab-count">24</span></button><button id="navNanoBanana" class="workspace-tab nano-banana-tab" type="button"><span class="workspace-tab-icon">🍌</span> NANO BANANA</button>
-          <button id="navDeveloper" class="workspace-tab developer-tab" type="button" hidden><span class="workspace-tab-icon">⌘</span> DEV</button>
-          <button id="navResearch" class="workspace-tab" type="button" hidden><span class="workspace-tab-icon">⌕</span> RESEARCH</button>
-          <button id="navCompare" class="workspace-tab" type="button" hidden><span class="workspace-tab-icon">⇄</span> LAB</button>
-          <button id="navTools" class="workspace-tab" type="button" hidden><span class="workspace-tab-icon">✳</span> TOOLS</button><button id="navAgents" class="workspace-tab" type="button">♙ AGENTS</button><button id="navPlugins" class="workspace-tab" type="button">⌘ PLUGINS</button><button id="navPlans" class="workspace-tab" type="button"><span class="workspace-tab-icon">✦</span> ТАРИФЫ</button><button id="navContacts" class="workspace-tab" type="button"><span class="workspace-tab-icon">◎</span> КОНТАКТЫ</button>
-        </nav>
-      </div>
-      <div class="topbar-actions">
-        <div class="connection-pill" id="apiStatus"><span class="status-dot"></span><span id="apiStatusText">Нужен вход</span></div>
-        <button id="authEntryButton" class="auth-entry-button" type="button" aria-label="Войти или зарегистрироваться" title="Войти или зарегистрироваться"><span class="auth-entry-icon" aria-hidden="true">♙</span><span id="authEntryLabel" class="auth-entry-label">Войти / регистрация</span><span id="authEntryShortLabel" class="auth-entry-short-label">Войти</span></button>
-        <div class="model-picker-wrap" title="Выбрать ИИ под задачу">
-          <button id="modelPickerButton" class="model-picker-button" type="button" aria-haspopup="dialog" aria-expanded="false">
-            <span class="model-icon">✳</span><span class="model-picker-copy"><strong id="modelCurrentName">GLM 5.3 FlashX</strong><small id="modelCurrentHint">Универсальные задачи и быстрые правки</small></span><span class="select-chevron">⌄</span>
-          </button>
-          <select id="modelSelect" class="model-select-source" aria-hidden="true" tabindex="-1">
-            <option value="free/glm-5.3-flashx">GLM 5.3 FlashX</option>
-            <option value="free/hy4-flash">HY4 Flash</option>
-            <option value="free/gemini-4-hydrogen">Gemini 4 Hydrogen</option>
-            <option value="free/mimo-v2.6-pro">Mimo V2.6 Pro</option>
-            <option value="free/qwen-3.8-max">Qwen 3.8 MAX</option>
-            <option value="free/kimi-k3">Kimi K3</option>
-            <option value="free/deepseek-v4.1-flash">Deepseek V4.1 Flash 1017</option>
-            <option value="free/gemini-3.8-flash">Gemini 3.8 Flash</option>
-            <option value="free/glm-5.3-flash">GLM-5.3 Flash</option>
-            <option value="free/deepseek-v4-pro-0813">Deepseek V4 Pro</option>
-            <option value="free/muse-spark-1.3">Muse Spark 1.3</option>
-            <option value="free/hy4">HY 4</option>
-            <option value="free/minimax-m3.1-flash">MiniMax M3.1 Flash</option>
-            <option value="free/gpt-6-luna">GPT 6 Luna</option>
-<option value="free/glm-5.3">GLM 5.3</option>
-            <option value="free/mimo-v2.6-flash">Mimo V2.6 Flash</option>
-            <option value="free/minimax-m3">MiniMax M3</option>
-            <option value="free/claude-sonnet-4.6">Claude 4.6 Sonnet</option>
-            <option value="free/claude-opus-4.6">Claude 4.6 Opus</option>
-            <option value="free/gemini-3.1-pro">Gemini 3.1 Pro</option>
-            <option value="free/kimi-k2.8">Kimi K2.8</option>
-            <option value="free/drex-v2.0">Drex 2.0</option>
-            <option value="free/jev-1.13">Jev 1.13</option>
-            <option value="free/deepseek-v4-flash-0731">Deepseek V4 Flash</option>
-          </select>
-        </div>
-        <button id="exportChat" class="icon-button" title="Экспортировать переписку" aria-label="Экспортировать переписку"><svg viewBox="0 0 20 20"><path d="M10 2.5v10m-4-4 4 4 4-4M3 14.5v2.2c0 .5.4.8.9.8h12.2c.5 0 .9-.3.9-.8v-2.2"/></svg></button>
-        <button id="themeToggle" class="icon-button theme-toggle" type="button" title="Включить тёмную тему" aria-label="Включить тёмную тему"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.8A7 7 0 0 1 7.2 3.4a7.1 7.1 0 1 0 9.4 9.4Z"/></svg></button>
-        <button id="settingsTop" class="icon-button" title="Настройки" aria-label="Настройки"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3"/><path d="m10 2 .8 1.8 2 .8 1.8-.8 1.2 1.2-.8 1.8.8 2L17.6 10v1.7l-1.8.8-.8 2 .8 1.8-1.2 1.2-1.8-.8-2 .8L10 19l-.8-1.8-2-.8-1.8.8-1.2-1.2.8-1.8-.8-2-1.8-.8v-1.7l1.8-.8.8-2-.8-1.8 1.2-1.2 1.8.8 2-.8z"/></svg></button>
-      </div>
-          <div id="mobileSectionsMenu" class="mobile-sections-menu" role="menu" aria-label="Выбор раздела" hidden></div>
-</header>
-
-    <section class="contacts-workspace" id="contactsWorkspace" hidden>
-      <div class="contacts-page-scroll">
-        <header class="contacts-heading">
-          <span class="contacts-eyebrow"><i></i> MAVYREN AI / CONNECTIONS</span>
-          <h1>Всегда <em>на связи.</em></h1>
-          <p>Официальные сообщества, поддержка и документы MAVYREN AI — всё в одном месте.</p>
-        </header>
-        <div class="contacts-grid">
-          <a class="contact-card contact-discord" href="https://discord.gg/vHhBpwv9X" target="_blank" rel="noopener noreferrer">
-            <span class="contact-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15.5 14.5c5.4-2.5 11.6-2.5 17 0 3.2 4.5 4.7 9.2 4.8 14.1-3.1 3.5-6.1 5.3-9.2 6.1l-1.6-2.6c1-.3 2-.8 2.8-1.4-3.4 1.6-6.9 1.6-10.3 0 .9.6 1.8 1.1 2.8 1.4l-1.6 2.6c-3.1-.8-6.1-2.6-9.2-6.1.1-4.9 1.6-9.6 4.5-14.1Z" fill="currentColor"/><circle cx="19" cy="24" r="2" fill="#fff"/><circle cx="29" cy="24" r="2" fill="#fff"/></svg></span>
-            <span class="contact-copy"><small>СООБЩЕСТВО</small><strong>Discord сообщества</strong><span>Общение, новости, поддержка и идеи участников</span><b>Открыть сервер <i>↗</i></b></span>
-            <span class="contact-arrow">↗</span>
-          </a>
-          <a class="contact-card contact-telegram" href="https://t.me/NOVAI_AI" target="_blank" rel="noopener noreferrer">
-            <span class="contact-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m8 22 29-11c1.8-.7 3.2.4 2.6 2.8l-5 24c-.4 1.8-1.5 2.3-3 1.4l-8.5-6.3-4.1 4c-.5.5-.9.9-1.8.9l.7-9 16.3-14.8c.7-.6-.1-.9-1-.3L13 26.2l-8.3-2.6C2.9 23 3 22.7 8 22Z" fill="currentColor"/></svg></span>
-            <span class="contact-copy"><small>ОФИЦИАЛЬНЫЙ КАНАЛ</small><strong>Telegram-канал проекта</strong><span>Обновления проекта, анонсы и важные сообщения</span><b>Открыть канал <i>↗</i></b></span>
-            <span class="contact-arrow">↗</span>
-          </a>
-          <a class="contact-card contact-support" href="support.html" target="_blank" rel="noopener noreferrer">
-            <span class="contact-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7a16 16 0 0 0-16 16v9a5 5 0 0 0 5 5h4V24h-8m31 0h-8v13h4a5 5 0 0 0 5-5v-9A16 16 0 0 0 24 7Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 38c-2 2-4.8 3-8 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
-            <span class="contact-copy"><small>ПОМОЩЬ И ОБРАЩЕНИЯ</small><strong>Центр поддержки</strong><span>Сообщи о проблеме и получи помощь команды</span><b>Перейти в поддержку <i>↗</i></b></span>
-            <span class="contact-arrow">↗</span>
-          </a>
-          <a class="contact-card contact-offer" href="public-offer.html" target="_blank" rel="noopener noreferrer">
-            <span class="contact-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 7h15l8 8v26H13z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M28 7v9h8M19 25h11M19 31h11M19 37h7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span>
-            <span class="contact-copy"><small>ЮРИДИЧЕСКАЯ ИНФОРМАЦИЯ</small><strong>Публичная оферта</strong><span>Условия использования и предоставления услуг</span><b>Читать документ <i>↗</i></b></span>
-            <span class="contact-arrow">↗</span>
-          </a>
-          <a class="contact-card contact-privacy" href="privacy-policy.html" target="_blank" rel="noopener noreferrer">
-            <span class="contact-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 38 12v11c0 9-5.8 15.1-14 19-8.2-3.9-14-10-14-19V12z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="m17 24 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="contact-copy"><small>ВАШИ ДАННЫЕ</small><strong>Политика конфиденциальности</strong><span>Какие данные обрабатываются и как они защищаются</span><b>Читать документ <i>↗</i></b></span>
-            <span class="contact-arrow">↗</span>
-          </a>
-        </div>
-        <div class="contacts-footer"><span>MAVYREN AI · OFFICIAL LINKS</span><span>Используй только официальные ссылки сообщества</span></div>
-      </div>
-    </section>
-
-    <section class="nano-banana-workspace" id="nanoBananaWorkspace" hidden>
-      <div class="nano-banana-scroll">
-        <header class="nano-banana-heading">
-          <div>
-            <span class="nano-banana-eyebrow"><i></i> MAVYREN AI / IMAGE STUDIO</span>
-            <h1>Идеи становятся <em>изображениями.</em></h1>
-            <p>Создавай иллюстрации, постеры, концепт-арты и реалистичные изображения с семейством моделей Nano Banana.</p>
-          </div>
-          <div class="nano-banana-brand-orb" aria-hidden="true"><span>🍌</span><i></i><b></b></div>
-        </header>
-
-        <div class="nano-banana-layout">
-          <section class="nano-banana-create-card">
-            <div class="nano-card-heading">
-              <span class="nano-card-step">01</span>
-              <div><h2>Опиши изображение</h2><p>Чем точнее описание, тем ближе результат к твоей задумке.</p></div>
-            </div>
-            <label class="nano-field-label" for="nanoBananaPrompt">ТВОЙ ПРОМПТ</label>
-            <textarea id="nanoBananaPrompt" maxlength="12000" rows="7" placeholder="Например: кинематографичный кадр футуристического города на берегу моря на закате, реалистичная архитектура, мягкий золотой свет, детализированные отражения, профессиональная фотография..."></textarea>
-            <div class="nano-prompt-footer"><span>Подробно опиши объект, окружение, стиль, освещение и композицию</span><span id="nanoBananaPromptCount">0 / 12 000</span></div>
-
-            <div class="nano-options-grid">
-              <div class="nano-option">
-                <label class="nano-field-label" for="nanoBananaModel">ID IMAGE-МОДЕЛИ APINEX</label>
-                <input id="nanoBananaModel" type="text" maxlength="160" autocomplete="off" spellcheck="false" placeholder="Например, точный ID из каталога твоего API-ключа">
-                <small id="nanoBananaModelHint">Укажи действительный ID image-модели, доступной твоему API-ключу. ID чат-моделей не подходят.</small>
-              </div>
-              <div class="nano-option">
-                <label class="nano-field-label" for="nanoBananaSize">ФОРМАТ</label>
-                <select id="nanoBananaSize">
-                  <option value="1024x1024">Квадрат · 1:1</option>
-                  <option value="1536x1024">Альбомный · 3:2</option>
-                  <option value="1024x1536">Портрет · 2:3</option>
-                </select>
-                <small>Подходит для постов, обложек и фото</small>
-              </div>
-            </div>
-
-            <div class="nano-model-note">
-              <span>✦</span>
-              <div><strong>Проверка модели у провайдера</strong><small>Старые демонстрационные ID удалены: APInex ранее отвечал на них HTTP 404. Используй только реальный ID image-модели, доступной твоему API-ключу. Генерация расходует квоту MAVYREN AI и может учитываться провайдером отдельно.</small></div>
-            </div>
-            <button id="nanoBananaGenerate" class="nano-generate-button" type="button"><span class="nano-generate-icon">✧</span><span>Создать изображение</span><b>↗</b></button>
-            <div id="nanoBananaStatus" class="nano-banana-status" role="status" aria-live="polite">Готов к созданию изображения.</div>
-          </section>
-
-          <section class="nano-banana-preview-card">
-            <div class="nano-preview-header"><div><span class="nano-card-step">02</span><div><h2>Твоя работа</h2><p>Здесь появится готовое изображение.</p></div></div><span class="nano-preview-live"><i></i> IMAGE PREVIEW</span></div>
-            <div class="nano-preview-stage" id="nanoBananaResult">
-              <div class="nano-preview-placeholder" id="nanoBananaPlaceholder">
-                <div class="nano-preview-art"><span>✧</span><i></i><b></b></div>
-                <strong>Пространство для твоей идеи</strong>
-                <p>Выбери модель, напиши описание и нажми «Создать изображение».</p>
-              </div>
-            </div>
-            <div class="nano-preview-bottom"><span>PNG / JPG / WEBP</span><span>Создано с помощью AI</span></div>
-          </section>
-        </div>
-        <div class="nano-banana-foot"><span>MAVYREN AI · NANO BANANA STUDIO</span><span>Не отправляй конфиденциальные данные в промптах.</span></div>
-      </div>
-    </section>
-
-    <section class="codex-workspace" id="codexWorkspace" hidden>
-      <div class="codex-atmosphere" aria-hidden="true"><i class="codex-aurora aurora-a"></i><i class="codex-aurora aurora-b"></i><i class="codex-orbit orbit-one"></i><i class="codex-orbit orbit-two"></i><i class="codex-orbit orbit-three"></i></div>
-      <div class="codex-page-scroll">
-        <div class="codex-page-heading">
-          <div>
-            <div class="codex-page-eyebrow"><span class="codex-live-dot"></span> КОМАНДНОЕ РАБОЧЕЕ ПРОСТРАНСТВО</div>
-            <h1>MAVYREN <em>CODEX</em></h1>
-            <p>24 специализированных агента работают каждый в своей роли. Главный координатор проверяет идеи и собирает единое решение.</p>
-          </div>
-          <div class="codex-heading-mark" aria-hidden="true"><span>⌘</span><i></i><b></b><u></u></div>
-        </div>
-
-        <div class="codex-pipeline" id="codexPipeline" aria-label="Этапы работы CODEX">
-          <div class="codex-pipeline-step is-active" data-codex-phase="brief"><span>01</span><b>Задача</b></div><i></i>
-          <div class="codex-pipeline-step" data-codex-phase="agents"><span>02</span><b>24 агента</b></div><i></i>
-          <div class="codex-pipeline-step" data-codex-phase="review"><span>03</span><b>Проверка и синтез</b></div><i></i>
-          <div class="codex-pipeline-step" data-codex-phase="result"><span>04</span><b>Результат</b></div>
-        </div>
-
-        <div class="codex-workbench-grid">
-          <section class="codex-task-card">
-            <div class="codex-card-topline"><div><span class="codex-card-kicker">01 / ЗАДАЧА</span><h2>Что нужно сделать?</h2></div><span class="codex-private-tag">ЛОКАЛЬНОЕ РАБОЧЕЕ МЕСТО</span></div>
-            <textarea id="codexTask" class="codex-task-input" rows="5" placeholder="Опиши задачу подробно. Например: создай сайт-портфолио с адаптивным дизайном, анимациями и формой обратной связи…"></textarea>
-            <div class="codex-prompt-presets">
-              <span>БЫСТРЫЙ СТАРТ</span>
-              <button type="button" data-codex-prompt="Разработай полноценный сайт с современным дизайном, адаптивной версткой и рабочими интерактивными элементами. Сначала продумай структуру, затем выдай полные файлы проекта.">Сайт</button>
-              <button type="button" data-codex-prompt="Помоги разработать игру с нуля: предложи архитектуру, игровые системы, интерфейс и пошаговый план реализации. Дай готовый код и структуру файлов.">Игра</button>
-              <button type="button" data-codex-prompt="Проведи глубокую отладку моего проекта: найди вероятные причины ошибок, предложи исправления и верни полные исправленные файлы.">Отладка</button>
-              <button type="button" data-codex-prompt="Проанализируй мою идею как команда специалистов. Найди слабые места, сравни возможные решения и предложи лучший практический план.">Анализ</button>
-            </div>
-            <div class="codex-context-block">
-              <div class="codex-context-heading"><label for="codexContext">ДОПОЛНИТЕЛЬНЫЙ КОНТЕКСТ <small>Необязательно</small></label><span id="codexContextCount">0 символов</span></div>
-              <textarea id="codexContext" rows="5" maxlength="300000" spellcheck="false" placeholder="Вставь сюда исходный код сайта, текст задания, требования или дополнительные материалы…"></textarea>
-              <div class="codex-context-foot"><span>До 300 000 символов</span><span>Текст передаётся моделям как данные; код не запускается автоматически.</span></div>
-            </div>
-            <div class="codex-run-footer">
-              <div class="codex-run-explain"><span class="codex-run-shield">ⓘ</span><span><strong>До 25 запросов API</strong><small>24 профильных агента + один главный координатор. Расходуются квоты запросов.</small></span></div>
-              <button id="codexRunBtn" class="codex-run-button" type="button"><span>Запустить команду агентов</span><b>↗</b></button>
-            </div>
-          </section>
-
-          <aside class="codex-team-card">
-            <div class="codex-card-topline"><div><span class="codex-card-kicker">02 / КОМАНДА</span><h2>Специализированные агенты</h2></div><span class="codex-team-total"><b>24</b> АГЕНТА</span></div>
-            <p class="codex-team-intro">Каждому агенту назначена отдельная специализация. Они параллельно разбирают задачу со своей стороны, а не повторяют один и тот же запрос.</p>
-            <div class="codex-team-grid" id="codexTeamGrid"></div>
-            <div class="codex-synthesis-choice"><span class="synthesis-symbol">✳</span><span><strong>Финальный синтез</strong><small>Сейчас выбрана: <b id="codexSynthesisName">GLM 5.3 FlashX</b></small></span><button id="codexChooseSynthesis" type="button">Изменить ↗</button></div>
-            <div class="codex-team-note">Финальная модель сопоставит ответы, проверит противоречия и сформирует единое решение.</div>
-          </aside>
-        </div>
-
-        <section class="codex-progress-panel" id="codexProgressPanel" hidden>
-          <div class="codex-progress-heading"><div><span class="codex-card-kicker">03 / ВЫПОЛНЕНИЕ</span><h2>Агенты в работе</h2></div><span class="codex-progress-counter" id="codexProgressCounter">0 / 24</span></div>
-          <div class="codex-progress-overview"><div class="codex-progress-rail"><span id="codexProgressFill"></span></div><p id="codexProgressStatus">Подготовка команды…</p></div>
-        </section>
-
-        <section class="codex-result-panel" id="codexResultPanel" hidden>
-          <header class="codex-result-header"><div><span class="codex-card-kicker">04 / РЕЗУЛЬТАТ</span><h2>Итоговый ответ CODEX</h2><p id="codexResultMeta">Ответы команды собраны и объединены.</p></div><div class="codex-result-actions"><button id="codexCopyResult" type="button">▢ Копировать</button><button id="codexSaveResult" type="button">↓ Скачать</button></div></header>
-          <article class="codex-result-content" id="codexResultContent"></article>
-        </section>
-        <div class="codex-page-foot"><span>MAVYREN CODEX / SPECIALIST AGENT SYSTEM</span><span>Работа моделей зависит от доступности и квот провайдера</span></div>
-      </div>
-    </section>
-
-    <section class="developer-workspace" id="developerWorkspace" hidden>
-      <div class="dev-page-scroll">
-        <header class="dev-heading"><div><span class="dev-eyebrow">MAVYREN / DEVELOPER EDITION</span><h1>Build <em>anything.</em></h1><p>Проект, файлы и терминал — в одном локальном рабочем пространстве.</p></div><button id="devOpenProject" class="dev-primary">＋ Открыть папку проекта</button></header>
-        <div class="dev-project-bar"><span class="dev-live"></span><strong id="devProjectName">Проект не открыт</strong><small id="devProjectPath">Выбери папку на компьютере</small><button id="devRefreshFiles">↻ Обновить</button></div>
-        <div class="dev-grid">
-          <aside class="dev-files-panel"><div class="dev-panel-head"><strong>ПРОВОДНИК</strong><span id="devFileCount">0</span></div><div id="devFileTree" class="dev-file-tree"><div class="dev-empty">Открой папку, чтобы увидеть файлы</div></div></aside>
-          <section class="dev-editor-panel"><div class="dev-panel-head"><strong id="devEditorTitle">РЕДАКТОР</strong><div><button id="devSaveFile" disabled>Сохранить · Ctrl S</button></div></div><div class="dev-editor-meta"><span id="devFileStatus">Файл не выбран</span><span id="devEditorLanguage">TEXT</span></div><textarea id="devEditor" spellcheck="false" disabled placeholder="Выбери файл в проводнике. Редактор открывает текстовые файлы проекта до 2 МБ."></textarea></section>
-        </div>
-        <section class="dev-terminal-panel"><div class="dev-panel-head"><strong>ТЕРМИНАЛ</strong><span class="dev-terminal-note">Команды выполняются только после нажатия Enter</span><button id="devClearTerminal">Очистить</button></div><div id="devTerminalOutput" class="dev-terminal-output"><div class="dev-terminal-line muted">MAVYREN Terminal · Открой проект и запусти команду</div></div><div class="dev-terminal-input-row"><span>›</span><input id="devTerminalCommand" placeholder="npm install  ·  npm run dev  ·  git status" disabled><button id="devTerminalRun" disabled>Выполнить</button><button id="devTerminalStop" disabled>Стоп</button></div></section>
-        <div class="dev-disclaimer">Терминал запускает команды с правами текущего пользователя Windows. Выполняй только команды, которым доверяешь. MAVYREN не запускает команды автоматически.</div>
-      </div>
-    </section>
-
-    <section class="research-workspace" id="researchWorkspace" hidden>
-      <div class="tool-page-scroll"><header class="tool-heading"><span class="dev-eyebrow">MAVYREN / DEEP RESEARCH</span><h1>Research <em>with evidence.</em></h1><p>Глубокое исследование с проверяемыми источниками и ссылками.</p></header>
-        <div class="tool-card"><label for="researchPrompt">ТЕМА ИССЛЕДОВАНИЯ</label><textarea id="researchPrompt" rows="4" placeholder="Например: сравни актуальные движки для создания мультиплеерного хоррора на ПК..."></textarea><div class="tool-actions"><select id="researchEffort"><option value="lite">Быстрое</option><option value="standard" selected>Стандартное</option><option value="deep">Глубокое</option></select><button id="researchRun" class="dev-primary">Начать исследование ↗</button></div></div>
-        <div id="researchResult" class="tool-result" hidden></div>
-      </div>
-    </section>
-
-    <section class="compare-workspace" id="compareWorkspace" hidden>
-      <div class="tool-page-scroll"><header class="tool-heading"><span class="dev-eyebrow">MAVYREN / MODEL LAB</span><h1>24 models. <em>One benchmark.</em></h1><p>Один тестовый запрос для всех моделей. Результаты показывают фактическое время, доступность и ответы, а не выдуманный рейтинг.</p></header>
-        <div class="tool-card"><label for="comparePrompt">ТЕСТОВОЕ ЗАДАНИЕ</label><textarea id="comparePrompt" rows="4" placeholder="Например: напиши функцию на JavaScript для поиска дубликатов в массиве, объясни сложность и добавь тесты."></textarea><div class="tool-actions"><span id="compareProgress">24 модели · до 24 запросов API</span><button id="compareRun" class="dev-primary">Запустить сравнение ↗</button></div></div>
-        <div id="compareResults" class="compare-results"><div class="dev-empty">Здесь появятся ответы всех 24 моделей.</div></div>
-      </div>
-    </section>
-
-    <section class="tools-workspace" id="toolsWorkspace" hidden>
-      <div class="tool-page-scroll"><header class="tool-heading"><span class="dev-eyebrow">MAVYREN / PERSONAL SYSTEM</span><h1>Your <em>AI toolkit.</em></h1><p>Память, файлы, голос, изображения и автоматизация.</p></header>
-        <div class="tools-grid">
-          <section class="tool-card"><h2>Долговременная память</h2><p>Локальные заметки, которые MAVYREN сможет использовать в будущих запросах. Данные остаются в профиле приложения.</p><textarea id="memoryInput" rows="3" placeholder="Например: работаю над игрой на Godot 4, проект называется..."></textarea><div class="tool-actions"><button id="memorySave" class="dev-primary">Сохранить заметку</button><button id="memoryClear">Очистить память</button></div><div id="memoryList" class="memory-list"></div></section>
-          <section class="tool-card"><h2>Анализ файлов</h2><p>PDF, DOCX, TXT, Markdown, код и изображения. Файл передаётся выбранной модели как вложение.</p><label class="file-drop">＋ Выбрать файлы<input id="analysisFiles" type="file" multiple accept=".pdf,.docx,.txt,.md,.json,.csv,.js,.ts,.py,.html,.css,.xml,.sql,.gd,.log,image/png,image/jpeg,image/webp" hidden></label><div id="analysisFileList" class="memory-list"></div><textarea id="analysisQuestion" rows="2" placeholder="Что нужно найти или объяснить в файлах?"></textarea><button id="analysisRun" class="dev-primary">Анализировать файлы ↗</button></section>
-          <section class="tool-card"><h2>Голосовой помощник</h2><p>Распознавание речи и озвучивание ответов средствами браузера / Windows.</p><textarea id="voiceAssistantInput" rows="3" placeholder="Нажми «Начать диктовку» или напиши запрос голосовому помощнику..."></textarea><div class="tool-actions"><button id="voiceAssistantStart" class="dev-primary">🎙 Начать диктовку</button><button id="voiceAssistantAsk">Отправить в MAVYREN</button><button id="voiceAssistantSpeak">Озвучить последний ответ</button><button id="voiceAssistantStop">Остановить речь</button></div><div id="voiceAssistantStatus" class="tool-status">Готов к работе</div></section>
-          <section class="tool-card"><h2>Генерация изображений</h2><p>Укажи ID модели генерации изображений. Доступность проверяется реальным запросом.</p><label for="imageModelId">ID МОДЕЛИ</label><input id="imageModelId" placeholder="Например, image model ID из каталога"><label for="imagePrompt">ОПИСАНИЕ ИЗОБРАЖЕНИЯ</label><textarea id="imagePrompt" rows="3" placeholder="Опиши сцену, стиль, композицию и детали..."></textarea><div class="tool-actions"><select id="imageSize"><option>1024x1024</option><option>1536x1024</option><option>1024x1536</option></select><button id="imageGenerate" class="dev-primary">Создать изображение ↗</button></div><div id="imageResult" class="image-result"></div></section>
-          <section class="tool-card"><h2>MAVYREN COMMUNITY</h2><p>Публикуй идеи, делись промптами, показывай проекты и обсуждай работы других пользователей.</p><a class="dev-primary" href="community.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Открыть сообщество ↗</a></section>
-          <section class="tool-card"><h2>MAVYREN SUPPORT</h2><p>Создавай заявки, получай ответы команды и храни историю обращений в своём аккаунте.</p><a class="dev-primary" href="support.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Открыть центр поддержки ↗</a></section>
-          <section class="tool-card"><h2>Автоматизация задач</h2><p>Локальные сценарии, которые можно запускать вручную. Не выполняются в фоне и не обходят подтверждения.</p><label for="automationName">НАЗВАНИЕ СЦЕНАРИЯ</label><input id="automationName" placeholder="Например: проверить проект перед сборкой"><label for="automationCommand">КОМАНДА</label><input id="automationCommand" placeholder="npm run check"><div class="tool-actions"><button id="automationSave" class="dev-primary">Сохранить сценарий</button><button id="automationRun">Запустить выбранный</button></div><div id="automationList" class="memory-list"></div></section>
-        </div>
-      </div>
-    </section>
-
-<section id="agentsWorkspace" class="agents-workspace" hidden><div class="extension-page"><header class="extension-heading"><span class="dev-eyebrow">MAVYREN / AGENT STUDIO</span><h1>Your <em>AI team.</em></h1><p>24 специализированных агентов уже доступны в CODEX. Здесь создавай персональных помощников с собственными инструкциями и моделью.</p><button id="agentCreateOpen" class="dev-primary">＋ Создать агента</button></header><h2>Готовые агенты</h2><div id="agentPresetGrid" class="agent-grid"></div><h2>Мои агенты</h2><div id="customAgentGrid" class="agent-grid"></div></div></section>
-<section id="pluginsWorkspace" class="plugins-workspace" hidden><div class="extension-page"><header class="extension-heading"><span class="dev-eyebrow">MAVYREN / PLUGIN MARKETPLACE</span><h1>Extend your <em>workspace.</em></h1><p>Включай встроенные инструменты MAVYREN. Внешние интеграции показаны отдельно и не считаются подключёнными без серверной настройки.</p><span id="pluginEnabledCount" class="extension-chip">0 активных</span></header><div class="plugin-filter-row"><button class="plugin-filter active" data-plugin-filter="all">Все</button><button class="plugin-filter" data-plugin-filter="builtin">Встроенные</button><button class="plugin-filter" data-plugin-filter="external">Внешние</button></div><div id="pluginGrid" class="plugin-grid"></div><p class="plugin-security-note">Для GitHub, Google Drive, Telegram, Calendar и Web Search потребуются отдельная авторизация и безопасная серверная интеграция. Не вставляй секретные ключи сюда.</p></div></section><section id="plansWorkspace" class="plans-workspace" hidden>
-  <div class="extension-page plans-page">
-    <header class="extension-heading"><span class="dev-eyebrow">MAVYREN / ТОКЕНЫ И ПОКУПКИ</span><h1>Выбери <em>тариф.</em></h1><p>Разовое пополнение баланса MAVYREN AI. Без подписки и автоматических списаний.</p></header>
-    <div class="plans-grid">
-      <section class="token-plan-card plans-token-card" aria-labelledby="plansTokenTitle">
-        <div class="token-plan-topline"><span class="token-plan-mark">✦</span><span class="token-plan-label">РАЗОВОЕ ПОПОЛНЕНИЕ</span><span class="token-plan-status">СКОРО</span></div>
-        <div class="token-plan-main"><div><h3 id="plansTokenTitle">MAVYREN Million</h3><p>1 000 000 токенов на баланс</p></div><div class="token-plan-price">50 ₽</div></div>
-        <ul class="token-plan-benefits"><li>Единоразовая покупка</li><li>Без подписки и автосписаний</li><li>Токены начисляются после подтверждения оплаты</li></ul>
-        <button class="token-plan-buy" type="button" disabled aria-describedby="plansTokenNotice">Оплата скоро будет доступна</button>
-        <p class="token-plan-notice" id="plansTokenNotice">Платёжная система ещё не подключена. Тариф уже добавлен, покупка станет доступна после настройки оплаты.</p>
-      </section>
-    </div>
-    <p class="plugin-security-note">Покупка пока недоступна: платёжная система ещё не подключена. Когда подключишь оплату, кнопку можно будет активировать и настроить безопасное начисление токенов после подтверждения платежа.</p>
-  </div>
-</section>
-<section id="adminWorkspace" class="admin-workspace" hidden>
-      <div class="extension-page admin-page">
-        <header class="admin-heading">
-          <div><span class="dev-eyebrow">MAVYREN / CONTROL CENTER</span><h1>Control <em>everything.</em></h1><p>Закрытая панель управления проектом: пользователи, квоты, промокоды, модели и события backend.</p></div>
-          <div class="admin-heading-actions"><span class="admin-secure-label">▣ SERVER-VERIFIED ADMIN</span><button id="adminRefresh" class="dev-primary" type="button">↻ Обновить данные</button></div>
-        </header>
-        <div id="adminStatus" class="admin-status" role="status">Проверяю права доступа…</div>
-        <div id="adminStats" class="admin-stat-grid">
-          <article class="admin-stat-card"><span>ПОЛЬЗОВАТЕЛИ</span><strong id="adminUsersTotal">—</strong><small id="adminUsersActive">Активны за 30 дней: —</small></article>
-          <article class="admin-stat-card"><span>ИСПОЛЬЗОВАНО ТОКЕНОВ</span><strong id="adminTokensTotal">—</strong><small id="adminUsageAccounts">Аккаунтов с балансом: —</small></article>
-          <article class="admin-stat-card"><span>ЗАПРОСЫ · 24 ЧАСА</span><strong id="adminRequests24h">—</strong><small id="adminSuccess24h">Успешно: —</small></article>
-          <article class="admin-stat-card"><span>ОШИБКИ · 24 ЧАСА</span><strong id="adminErrors24h">—</strong><small id="adminLatency24h">Среднее время: —</small></article>
-        </div>
-          <section class="admin-panel admin-roles-panel" id="adminRolesPanel" hidden>
-            <header><div><span class="admin-panel-kicker">УПРАВЛЕНИЕ ДОСТУПОМ</span><h2>Выдача ролей администратора</h2></div><span class="admin-count">Только главный администратор</span></header>
-            <div class="admin-role-controls"><label>ПОЛЬЗОВАТЕЛЬ<select id="adminRoleUser"><option value="">Выбери зарегистрированный аккаунт</option></select></label><div class="admin-role-actions"><button id="adminGrantJunior" class="dev-primary" type="button">Выдать младшего админа</button><button id="adminGrantSenior" class="dev-primary" type="button">Выдать старшего админа</button><button id="adminRevokeJunior" type="button">Снять роль</button></div><div id="adminRoleStatus" class="admin-inline-status" role="status"></div></div>
-            <div id="adminRolesList" class="admin-roles-list"><div class="admin-empty">Назначенные администраторы появятся здесь.</div></div>
-            <small class="admin-footnote">Младший администратор видит регистрации, вопросы и ответы MAVYREN. Старший администратор получает рабочую панель со статистикой, пользователями, историей, моделями, ошибками и промокодами; его месячная квота — 1 000 000 токенов, максимальный бонус одного создаваемого им промокода — 1 000 000 токенов. Управление ролями и владельцем остаётся только у владельца.</small>
-          </section>
-        <div class="admin-content-grid">
-          <section class="admin-panel admin-users-panel" id="adminUsersPanel">
-            <header><div><span class="admin-panel-kicker">01 / АККАУНТЫ</span><h2>Пользователи</h2></div><input id="adminUserSearch" type="search" placeholder="Поиск по email"></header>
-            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>EMAIL</th><th>РЕГИСТРАЦИЯ</th><th>ИСПОЛЬЗОВАНО</th><th>СТАТУС</th></tr></thead><tbody id="adminUsersBody"><tr><td colspan="4">Загрузка…</td></tr></tbody></table></div>
-            <small class="admin-footnote">Показаны до 500 аккаунтов. Действия блокировки пока не включены.</small>
-          </section>
-
-          <section class="admin-panel admin-models-panel" id="adminModelsPanel">
-            <header><div><span class="admin-panel-kicker">02 / AI ROUTING</span><h2>Доступность моделей</h2></div><div class="admin-heading-actions"><span class="admin-count" id="adminModelCount">24 модели</span><button id="adminTestModels" class="dev-primary" type="button">Проверить модели</button></div></header>
-            <div id="adminModelsList" class="admin-model-list"><div class="admin-empty">Ожидаю данные…</div></div>
-            <small class="admin-footnote">Проверка отправляет короткий запрос каждой модели. Временные сбои и ограничения провайдера не считаются подтверждённой поломкой.</small>
-          </section>
-          <section class="admin-panel admin-promos-panel" id="adminPromosPanel">
-            <header><div><span class="admin-panel-kicker">03 / REWARDS</span><h2>Промокоды</h2></div><span class="admin-count" id="adminPromoCount">—</span></header>
-            <form id="adminPromoForm" class="admin-promo-form">
-              <label>КОД<input id="adminPromoCode" maxlength="32" placeholder="MAVYREN-START" required></label>
-              <div class="admin-promo-fields"><label>БОНУС ТОКЕНОВ<input id="adminPromoBonus" type="number" min="1" max="1000000000" value="10000" required></label><label>ЛИМИТ АКТИВАЦИЙ<input id="adminPromoMax" type="number" min="1" max="1000000" value="100" required></label></div>
-              <button class="dev-primary" id="adminPromoCreate" type="submit">＋ Создать промокод</button>
-              <div id="adminPromoStatus" class="admin-inline-status" role="status"></div>
-            </form>
-            <div id="adminPromosList" class="admin-promo-list"><div class="admin-empty">Промокодов пока нет</div></div>
-          </section>
-          <section class="admin-panel admin-prompts-panel" id="adminPromptsPanel">
-            <header><div><span class="admin-panel-kicker">05 / USER ACTIVITY</span><h2>История запросов</h2></div><div class="admin-heading-actions"><span class="admin-count">30 дней · до 500</span><input id="adminPromptSearch" type="search" placeholder="Поиск по email или тексту"></div></header>
-            <div id="adminPromptsList" class="admin-prompts-list"><div class="admin-empty">История запросов появится после новых сообщений.</div></div>
-            <small class="admin-footnote">Показываются вопрос и ответ ИИ для каждого запроса. Содержимое доступно только администратору; изображения не сохраняются.</small>
-          </section>
-          <section class="admin-panel admin-errors-panel" id="adminErrorsPanel">
-            <header><div><span class="admin-panel-kicker">04 / OBSERVABILITY</span><h2>Ошибки и события</h2></div><span class="admin-count" id="adminEventCount">24 часа</span></header>
-            <div id="adminErrorsList" class="admin-errors-list"><div class="admin-empty">Пока нет событий</div></div>
-          </section>
-        </div>
-        <div class="admin-page-foot"><span>MAVYREN CONTROL CENTER</span><span>Изменения критичных данных выполняются только сервером после проверки роли администратора.</span></div>
-      </div>
-    </section>
-    <section class="conversation" id="conversation">
-      <div id="welcome" class="welcome-screen">
-        <div class="hero-layout">
-          <div class="hero-copy">
-            <div class="hero-kicker">ДУМАЙ ШИРЕ. СОЗДАВАЙ СМЕЛЕЕ.</div>
-            <h1>От первой мысли<br>до <em>готового дела.</em></h1>
-            <p class="welcome-subtitle">Идеи, код, сложные вопросы и новые проекты — соберём всё в одном месте. Начни с того, что сейчас важнее всего.</p>
-            <div class="hero-actions"><button class="hero-primary" id="heroStart"><span>＋</span> Начать диалог <b>↗</b></button><a class="hero-about-link" href="about.html">О платформе MAVYREN AI ↗</a></div>
-          </div>
-          <div class="hero-art nova-orb-stage" id="novaOrbStage">
-            <span class="nova-orb-ring nova-orb-ring-a" aria-hidden="true"></span>
-            <span class="nova-orb-ring nova-orb-ring-b" aria-hidden="true"></span>
-            <span class="nova-orb-ring nova-orb-ring-c" aria-hidden="true"></span>
-            <button class="nova-orb-button" id="novaOrbButton" type="button" aria-label="Поздороваться с помощником MAVYREN">
-              <span class="nova-orb-fallback" aria-hidden="true"></span>
-              <canvas class="nova-orb-canvas" id="novaOrbCanvas" aria-hidden="true"></canvas>
-            </button>
-            <span class="nova-orb-cube" aria-hidden="true">
-              <span class="nova-cube-face nova-cube-front">N</span>
-              <span class="nova-cube-face nova-cube-back">✦</span>
-              <span class="nova-cube-face nova-cube-left"></span>
-              <span class="nova-cube-face nova-cube-right"></span>
-              <span class="nova-cube-face nova-cube-top"></span>
-              <span class="nova-cube-face nova-cube-bottom"></span>
-            </span>
-            <span class="nova-orb-crystal" aria-hidden="true"></span>
-            <span class="nova-orb-mini nova-orb-mini-a" aria-hidden="true"></span>
-            <span class="nova-orb-mini nova-orb-mini-b" aria-hidden="true"></span>
-            <span class="nova-orb-mini nova-orb-mini-c" aria-hidden="true"></span>
-            
-            
-            
-            <span class="nova-orb-particle nova-orb-particle-a" aria-hidden="true"></span>
-            <span class="nova-orb-particle nova-orb-particle-b" aria-hidden="true"></span>
-            <span class="nova-orb-particle nova-orb-particle-c" aria-hidden="true"></span>
-            <span class="nova-orb-gyro" aria-hidden="true"><i></i><b></b></span>
-            <span class="nova-orb-prism" aria-hidden="true"></span>
-            <span class="nova-orb-satellite-ring" aria-hidden="true"></span>
-            <div class="nova-orb-status" aria-live="polite"><span class="nova-orb-status-dot"></span><span id="novaOrbGreeting">ИИ-ПОМОЩНИК · ГОТОВ</span></div>
-            <div class="nova-orb-hint">Нажми на сферу, чтобы поздороваться</div>
-          </div>
-        </div>
-        <div class="home-footer"><span>POWERED BY MAVYREN AI</span><span class="footer-sep"></span><span>ТВОИ ИНСТРУМЕНТЫ. ТВОИ ПРАВИЛА.</span><span class="home-footer-right">MAVYREN AI / YOUR SPACE</span><a class="privacy-footer-link" href="privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a> <a class="privacy-footer-link" href="public-offer.html" target="_blank" rel="noopener">Публичная оферта</a> <a class="privacy-footer-link support-footer-link" href="support.html" target="_blank" rel="noopener">Центр обращений</a> <a class="privacy-footer-link" href="community.html" target="_blank" rel="noopener">Сообщество MAVYREN</a> <a class="privacy-footer-link telegram-channel-link" href="https://t.me/NOVAI_AI" target="_blank" rel="noopener noreferrer">Канал проекта</a> <a class="privacy-footer-link discord-community-link" href="https://discord.gg/vHhBpwv9X" target="_blank" rel="noopener noreferrer">Discord MAVYREN AI</a></div>
-      </div>
-      <div id="messages" class="messages"></div>
-    </section>
-
-    <div class="composer-area" id="composerArea">
-      <div id="attachmentTray" class="attachment-tray"></div>
-      <div class="composer-card">
-        <section id="siteCodePanel" class="site-code-panel" hidden>
-          <div class="site-code-head">
-            <div class="site-code-title"><span class="site-code-icon">&lt;/&gt;</span><span><strong>Код твоего сайта</strong><small>Вставь сюда HTML, CSS или JavaScript</small></span></div>
-            <div class="site-code-controls"><span id="siteCodeCount">0 символов</span><button id="clearSiteCode" type="button">Очистить</button></div>
-          </div>
-          <textarea id="siteCode" spellcheck="false" wrap="off" maxlength="300000" placeholder="Вставь полный код сайта сюда…&#10;&#10;Можно вставить HTML, CSS и JavaScript вместе. Ниже напиши, что нужно изменить."></textarea>
-          <div class="site-code-foot"><span>Поддерживается до 300 000 символов</span><span>Код отправляется модели как текст — он не запускается автоматически.</span></div>
-        </section>
-        <textarea id="prompt" rows="1" placeholder="Напиши, что нужно сделать…" aria-label="Сообщение"></textarea>
-        <div class="composer-bottom">
-          <div class="composer-tools">
-            <button id="websiteModeBtn" class="composer-tool website-mode-button" type="button" aria-pressed="false" title="Вставить код сайта"><span class="website-tool-icon">&lt;/&gt;</span> Код сайта</button>
-            <label class="composer-tool" title="Прикрепить текстовый файл"><span class="tool-plus">＋</span> Прикрепить<input id="fileInput" type="file" multiple hidden></label>
-            <button id="voiceBtn" class="composer-tool" title="Голосовой ввод"><svg viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5M7.5 17.5h5"/></svg> Голос</button>
-            <button id="pcToolsInfo" class="composer-tool pc-control-tool" type="button" title="Что MAVYREN умеет делать на компьютере" aria-label="Инструменты управления компьютером"><span aria-hidden="true">⌘</span> ПК</button>
-            <span class="composer-divider"></span>
-            <div class="reasoning-picker" id="reasoningPicker">
-              <button class="reasoning-trigger" id="reasoningTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="reasoningMenu" title="Изменить глубину размышления">
-                <span class="reasoning-trigger-icon" aria-hidden="true">✧</span>
-                <span class="reasoning-trigger-copy"><small>РЕЖИМ</small><strong id="reasoningCurrentLabel">Средний</strong></span>
-                <svg class="reasoning-trigger-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-              </button>
-              <div class="reasoning-menu" id="reasoningMenu" hidden role="group" aria-label="Уровень размышления MAVYREN">
-                <div class="reasoning-menu-head"><strong>Глубина размышления</strong><span>Выбери, насколько тщательно прорабатывать задачу</span></div>
-                <button class="reasoning-option" type="button" data-reasoning-level="light" aria-pressed="false">
-                  <span class="reasoning-option-icon">↯</span><span class="reasoning-option-copy"><strong>Лёгкий</strong><small>Быстрые ответы на простые вопросы</small></span><span class="reasoning-option-check">✓</span>
-                </button>
-                <button class="reasoning-option" type="button" data-reasoning-level="medium" aria-pressed="true">
-                  <span class="reasoning-option-icon">◈</span><span class="reasoning-option-copy"><strong>Средний</strong><small>Баланс скорости и анализа</small></span><span class="reasoning-option-check">✓</span>
-                </button>
-                <button class="reasoning-option" type="button" data-reasoning-level="hard" aria-pressed="false">
-                  <span class="reasoning-option-icon">⌘</span><span class="reasoning-option-copy"><strong>Сложный</strong><small>Шаги, причины и альтернативы</small></span><span class="reasoning-option-check">✓</span>
-                </button>
-                <button class="reasoning-option" type="button" data-reasoning-level="very-hard" aria-pressed="false">
-                  <span class="reasoning-option-icon">✧</span><span class="reasoning-option-copy"><strong>Очень сложный</strong><small>Глубокая проверка деталей и крайних случаев</small></span><span class="reasoning-option-check">✓</span>
-                </button>
-              </div>
-              <select id="reasoningLevel" class="reasoning-native-select" tabindex="-1" aria-hidden="true">
-                <option value="light">Лёгкий</option>
-                <option value="medium" selected>Средний</option>
-                <option value="hard">Сложный</option>
-                <option value="very-hard">Очень сложный</option>
-              </select>
-            </div>
-            
-          </div>
-          <button id="sendBtn" class="send-button"><span>Отправить</span><b>↑</b></button>
-        </div>
-      </div>
-      <div class="composer-disclaimer"><span>✳</span> MAVYREN может ошибаться. Проверяй важные факты и решения.</div>
-      <div class="composer-data-note">Последнее текстовое сообщение каждого запроса сохраняется в журнале MAVYREN и доступно администратору. <a href="privacy-policy.html" target="_blank" rel="noopener">Подробнее о данных</a>.</div>
-    </div>
+    <p class="brand">MAVYREN <span>AI</span></p>
+    <p class="eyebrow">Важное обновление</p>
+    <h1>Мы переехали.</h1>
+    <p class="message">У нас теперь другой сайт. Этот адрес больше не используется. Пожалуйста, перейдите на новый сайт MAVYREN AI.</p>
+    <p class="footer">MAVYREN AI · OFFICIAL WEBSITE</p>
   </main>
-</div>
-
-<div class="nickname-setup-backdrop" id="nicknameSetupModal" aria-hidden="true">
-  <section class="nickname-setup-dialog" role="dialog" aria-modal="true" aria-labelledby="nicknameSetupTitle">
-    <div class="nickname-setup-mark">N</div>
-    <span class="nickname-setup-eyebrow">MAVYREN AI / PROFILE</span>
-    <h2 id="nicknameSetupTitle">Как тебя называть?</h2>
-    <p>Выбери никнейм, который будет отображаться в твоём профиле и рядом с диалогами.</p>
-    <label class="settings-label" for="nicknameSetupInput">ТВОЙ НИКНЕЙМ</label>
-    <input id="nicknameSetupInput" type="text" maxlength="24" placeholder="Например, NovaPilot" autocomplete="nickname" spellcheck="false">
-    <div class="nickname-setup-hint">3–24 символа · буквы, цифры, _ и -</div>
-    <div id="nicknameSetupStatus" class="nickname-setup-status" role="status" aria-live="polite"></div>
-    <button id="nicknameSetupSave" type="button">Сохранить никнейм <b>↗</b></button>
-  </section>
-</div>
-
-<div class="voice-dictation-backdrop" id="voiceDictationModal" aria-hidden="true">
-  <section class="voice-dictation-dialog" role="dialog" aria-modal="true" aria-labelledby="voiceDictationTitle" aria-describedby="voiceDictationDescription">
-    <button class="voice-dialog-close" id="voiceClose" type="button" aria-label="Закрыть голосовой ввод">×</button>
-    <div class="voice-dialog-symbol"><span></span><i></i></div>
-    <span class="voice-dialog-eyebrow">MAVYREN VOICE INPUT</span>
-    <h2 id="voiceDictationTitle">Можете говорить</h2>
-    <p id="voiceDictationDescription">Скажите запрос обычным голосом. Я превращу речь в текст, который можно отправить в чат.</p>
-    <div class="voice-wave" id="voiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="voice-dictation-status" id="voiceDictationStatus" role="status" aria-live="polite">Подключаем микрофон…</div>
-    <div class="voice-transcript" id="voiceTranscript" aria-live="polite">Распознанный текст появится здесь</div>
-    <div class="voice-modal-actions">
-      <button class="voice-cancel-button" id="voiceCancel" type="button">Отмена</button>
-      <button class="voice-send-button" id="voiceSend" type="button" disabled><span>Отправить</span><b>↑</b></button>
-    </div>
-    <p class="voice-dialog-footnote">Проверьте распознанный текст перед отправкой.</p>
-  </section>
-</div>
-
-<div class="model-modal-backdrop" id="modelPickerModal" aria-hidden="true">
-  <section class="model-dialog" role="dialog" aria-modal="true" aria-labelledby="modelDialogHeading">
-    <header class="model-dialog-header"><div><span class="model-dialog-eyebrow">MAVYREN MODEL SELECTOR</span><h2 id="modelDialogHeading">Какой ИИ подойдёт для задачи?</h2><p>Выбирай по назначению, а не только по названию.</p></div><button class="model-dialog-close" id="modelPickerClose" type="button" aria-label="Закрыть">×</button></header>
-    <label class="model-search"><span>⌕</span><input id="modelSearch" type="search" placeholder="Найти модель или задачу…"><kbd>24 модели</kbd></label>
-    <div class="model-filter-row" id="modelFilters">
-      <button type="button" class="active" data-model-filter="all">Все</button><button type="button" data-model-filter="code">Код и разработка</button><button type="button" data-model-filter="reasoning">Сложные задачи</button><button type="button" data-model-filter="writing">Текст и идеи</button><button type="button" data-model-filter="speed">Быстрые ответы</button>
-    </div>
-    <div class="model-list" id="modelList"></div>
-    <footer class="model-dialog-footer"><span class="model-footer-mark">✳</span><p><strong>Небольшая подсказка.</strong> Описания — ориентиры для выбора, а не независимый рейтинг. Реальное качество, доступность и лимиты зависят от провайдера моделей. Для важной задачи можно сравнить ответы двух моделей.</p></footer>
-  </section>
-</div>
-
-<div class="modal-backdrop" id="agentCreateModal" aria-hidden="true"><section class="settings-dialog extension-dialog" role="dialog" aria-modal="true"><button class="modal-close" id="agentCreateClose">×</button><h2>Создать агента</h2><label class="settings-label" for="agentName">Имя</label><input id="agentName" maxlength="48" placeholder="Например, Архитектор игр"><label class="settings-label" for="agentRole">Специализация</label><input id="agentRole" maxlength="90" placeholder="Разработка multiplayer-игр"><label class="settings-label" for="agentModel">Модель</label><select id="agentModel"></select><label class="settings-label" for="agentInstructions">Инструкции</label><textarea id="agentInstructions" rows="5" maxlength="6000" placeholder="Как агент должен работать?"></textarea><button id="agentCreateSave" class="primary-btn" type="button">Сохранить агента</button><p id="agentCreateStatus" class="settings-status"></p></section></div><div class="modal-backdrop" id="settingsModal" aria-hidden="true">
-  <section class="settings-dialog auth-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
-    <button class="modal-close" id="settingsClose" aria-label="Закрыть">×</button>
-    <div class="settings-topline"><div class="settings-symbol">M</div><span class="settings-eyebrow">АККАУНТ MAVYREN AI</span></div>
-    <div id="authSignedOut">
-      <h2 id="settingsHeading">Вход в MAVYREN AI</h2>
-      <p class="settings-description">Войди через Google или зарегистрируйся по email. Для нового email-аккаунта потребуется подтверждение почты.</p>
-      <button id="authGoogle" class="google-auth-btn" type="button"><span class="google-auth-mark">G</span> Продолжить с Google</button>
-      <div class="auth-divider"><span>или через email</span></div>
-      <label class="settings-label" for="authNickname">НИКНЕЙМ</label>
-      <div class="key-input-wrap auth-input-wrap"><input id="authNickname" type="text" maxlength="24" placeholder="Например, NovaPilot" autocomplete="nickname" spellcheck="false"></div>
-      <label class="settings-label" for="authEmail">EMAIL</label>
-      <div class="key-input-wrap auth-input-wrap"><input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email"></div>
-      <label class="settings-label auth-password-label" for="authPassword">ПАРОЛЬ</label>
-      <div class="key-input-wrap auth-input-wrap"><input id="authPassword" type="password" placeholder="12+ символов: A–Z, a–z, цифра и знак" autocomplete="current-password"></div>
-      <div class="settings-actions auth-actions">
-        <button id="authSignIn" class="primary-btn" type="button">Войти</button>
-        <button id="authSignUp" class="secondary-btn" type="button">Создать аккаунт</button>
-      </div>
-      <div class="settings-actions auth-help-actions">
-        <button id="authForgotPassword" class="text-btn" type="button">Забыли пароль?</button>
-      </div>
-      <div class="auth-status" id="authStatus" role="status" aria-live="polite">Для регистрации используй действующий email — мы отправим код подтверждения.</div>
-      <div class="settings-actions auth-help-actions" id="authVerificationActions" hidden>
-        <button id="authResendVerification" class="text-btn" type="button">Отправить письмо повторно</button>
-        <button id="authCheckVerification" class="text-btn" type="button">Я подтвердил почту — проверить</button>
-      </div>
-    </div>
-    <div id="authRecoveryPanel" hidden>
-      <h2 id="authRecoveryHeading">Задай новый пароль</h2>
-      <p class="settings-description">Новый пароль: минимум 12 символов, строчная и заглавная латинские буквы, цифра и специальный символ.</p>
-      <label class="settings-label" for="authNewPassword">НОВЫЙ ПАРОЛЬ</label>
-      <div class="key-input-wrap auth-input-wrap"><input id="authNewPassword" type="password" placeholder="12+ символов: A–Z, a–z, цифра и знак" autocomplete="new-password"></div>
-      <div class="settings-actions auth-actions"><button id="authSaveNewPassword" class="primary-btn" type="button">Сохранить новый пароль</button></div>
-      <div class="auth-status" id="authRecoveryStatus" role="status" aria-live="polite"></div>
-    </div>
-    <div id="authSignedIn" hidden>
-      <h2 id="signedInHeading">Аккаунт подключён</h2>
-      <p class="settings-description">Ты вошёл в MAVYREN AI. Запросы отправляются через защищённую серверную функцию.</p>
-      <div class="auth-account-card"><span class="auth-account-mark">✓</span><div><small>ТЕКУЩИЙ АККАУНТ</small><strong id="authAccountEmail"></strong></div></div>
-      <div class="account-nickname-edit"><label class="settings-label" for="profileNicknameInput">ТВОЙ НИКНЕЙМ</label><div class="account-nickname-controls"><input id="profileNicknameInput" type="text" maxlength="24" placeholder="Твой никнейм" autocomplete="nickname"><button id="profileNicknameSave" type="button">Сохранить</button></div><small>Никнейм показывается в профиле вместо адреса почты.</small></div>
-      <section class="token-plan-card" aria-labelledby="tokenPlanTitle">
-        <div class="token-plan-topline"><span class="token-plan-mark">✦</span><span class="token-plan-label">РАЗОВОЕ ПОПОЛНЕНИЕ</span><span class="token-plan-status">СКОРО</span></div>
-        <div class="token-plan-main"><div><h3 id="tokenPlanTitle">MAVYREN Million</h3><p>1 000 000 токенов на баланс</p></div><div class="token-plan-price">50 ₽</div></div>
-        <ul class="token-plan-benefits"><li>Единоразовая покупка</li><li>Без подписки и автосписаний</li><li>Токены начисляются после подтверждения оплаты</li></ul>
-        <button class="token-plan-buy" type="button" disabled aria-describedby="tokenPlanNotice">Оплата скоро будет доступна</button>
-        <p class="token-plan-notice" id="tokenPlanNotice">Платёжная система ещё не подключена. Тариф уже добавлен, покупка станет доступна после настройки оплаты.</p>
-      </section>
-      <section class="promo-redeem-card" aria-labelledby="promoRedeemTitle">
-        <div class="promo-redeem-heading"><span class="promo-redeem-icon">✳</span><div><strong id="promoRedeemTitle">Промокод</strong><small>Добавь бонусные токены к своему балансу</small></div></div>
-        <div class="promo-redeem-controls"><input id="promoCodeInput" type="text" maxlength="40" placeholder="Введи промокод" autocomplete="off" spellcheck="false"><button id="promoRedeemBtn" type="button">Активировать</button></div>
-        <div id="promoRedeemStatus" class="promo-redeem-status" role="status" aria-live="polite">Один промокод можно активировать один раз на аккаунт.</div>
-      </section>
-      <section class="telegram-link-card" aria-labelledby="telegramLinkTitle">
-        <div class="telegram-link-heading"><span class="telegram-link-mark">✈</span><div><strong id="telegramLinkTitle">Telegram MAVYREN AI Store</strong><small>Проверка баланса и активация промокодов в Telegram</small></div></div>
-        <p class="telegram-link-description">Свяжи Telegram с этим аккаунтом MAVYREN AI одноразовым кодом. Пароль и API-ключи передавать не нужно.</p>
-        <button id="telegramLinkCreate" class="secondary-btn telegram-link-create" type="button">Создать код Telegram</button>
-        <div id="telegramLinkCodeBox" class="telegram-link-code-box" hidden>
-          <div class="telegram-link-code-line"><code id="telegramLinkCode"></code><button id="telegramLinkCopy" type="button">Копировать</button></div>
-          <small>Код действует 10 минут и используется один раз. Отправь боту команду /link КОД.</small>
-        </div>
-        <div id="telegramLinkStatus" class="telegram-link-status" role="status" aria-live="polite">Сначала создай бота и добавь его секреты в Supabase, затем можно будет связать аккаунт.</div>
-      </section>
-      <div class="settings-actions"><button id="authSignOut" class="secondary-btn auth-signout" type="button">Выйти из аккаунта</button></div>
-      <div class="auth-status" id="authAccountStatus" role="status">Сессия Supabase активна.</div>
-    </div>
-    <div class="privacy-line"><span>●</span> Секретные ключи хранятся только на сервере</div>
-  </section>
-</div>
-
-
-<div class="privacy-consent-backdrop" id="privacyConsentBackdrop" hidden>
-  <aside class="privacy-consent-panel" role="dialog" aria-modal="true" aria-labelledby="privacyConsentTitle" aria-describedby="privacyConsentDescription">
-    <div class="privacy-consent-topline">
-      <div class="privacy-consent-brand"><span class="privacy-consent-mark">M</span><span>MAVYREN<strong>AI</strong></span></div>
-      <span class="privacy-consent-step"><i></i> ПЕРВОЕ ПОСЕЩЕНИЕ</span>
-    </div>
-    <div class="privacy-consent-heading">
-      <span class="privacy-consent-eyebrow">ВАША КОНФИДЕНЦИАЛЬНОСТЬ</span>
-      <h2 id="privacyConsentTitle">Политика конфиденциальности</h2>
-      <p id="privacyConsentDescription">Перед началом работы ознакомьтесь с правилами обработки и защиты ваших персональных данных.</p>
-    </div>
-    <a class="privacy-consent-open" href="privacy-policy.html" target="_blank" rel="noopener"><span>↗</span> Прочитать политику полностью</a>
-    <label class="privacy-consent-check">
-      <input id="privacyConsentCheckbox" type="checkbox">
-      <span class="privacy-consent-checkmark" aria-hidden="true"></span>
-      <span>Я ознакомился(ась) с Политикой конфиденциальности и принимаю её условия.</span>
-    </label>
-    <div class="privacy-consent-footer">
-      <button class="privacy-consent-accept" id="privacyConsentAccept" type="button" disabled>Подтвердить</button>
-      <p>Подтверждение сохранится в этом браузере. При изменении политики согласие потребуется повторно.</p>
-    </div>
-  </aside>
-</div>
-<script>
-(function () {
-  const VERSION = "2026-11-29-v4";
-  const STORAGE_KEY = "nova-privacy-consent";
-  const backdrop = document.getElementById("privacyConsentBackdrop");
-  const checkbox = document.getElementById("privacyConsentCheckbox");
-  const acceptButton = document.getElementById("privacyConsentAccept");
-  if (!backdrop || !checkbox || !acceptButton) return;
-
-  let accepted = false;
-  try {
-    accepted = localStorage.getItem(STORAGE_KEY) === VERSION;
-  } catch (error) {
-    accepted = false;
-  }
-
-  if (!accepted) {
-    backdrop.hidden = false;
-    document.body.classList.add("privacy-consent-open");
-    checkbox.focus();
-  }
-
-  checkbox.addEventListener("change", function () {
-    acceptButton.disabled = !checkbox.checked;
-  });
-
-  acceptButton.addEventListener("click", function () {
-    if (!checkbox.checked) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, VERSION);
-    } catch (error) {
-      acceptButton.textContent = "Разрешите сохранение данных браузером";
-      return;
-    }
-    backdrop.hidden = true;
-    document.body.classList.remove("privacy-consent-open");
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (backdrop.hidden) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      event.stopPropagation();
-      checkbox.focus();
-    }
-  }, true);
-})();
-</script>
-<div class="toast-region" id="toastRegion" aria-live="polite"></div>
-<script>
-window.NOVA_SUPABASE_CONFIG = {
-  url: "https://nagsldislvndtloinxfy.supabase.co",
-  publishableKey: "sb_publishable_w9iXVY8BZI6oCqx2SUHQJA_LQSzNxji"
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
-<script defer src="firebase-client.js"></script>
-
-
-<script defer src="renderer.js?v=20261205-mobile-1"></script>
-<script>
-/* MAVYREN AI Orb: lightweight interactive WebGL sphere, no external library required. */
-(function initNovaOrb(){
-  const stage=document.getElementById('novaOrbStage');
-  const canvas=document.getElementById('novaOrbCanvas');
-  const button=document.getElementById('novaOrbButton');
-  const greeting=document.getElementById('novaOrbGreeting');
-  if(!stage||!canvas||!button||!greeting)return;
-
-  let renderOrb=()=>{};
-  let resetTimer=0;
-  let active=false;
-  let px=0,py=0;
-  const reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-  button.addEventListener('click',()=>{
-    active=true;
-    stage.classList.add('nova-orb-speaking');
-    greeting.textContent='Привет! Я MAVYREN. Чем займёмся сегодня?';
-    button.setAttribute('aria-label','MAVYREN приветствует тебя');
-    window.clearTimeout(resetTimer);
-    resetTimer=window.setTimeout(()=>{
-      active=false;
-      stage.classList.remove('nova-orb-speaking');
-      greeting.textContent='ИИ-ПОМОЩНИК · ГОТОВ';
-      button.setAttribute('aria-label','Поздороваться с помощником MAVYREN');
-      renderOrb();
-    },5200);
-    renderOrb();
-  });
-
-  button.addEventListener('pointermove',event=>{
-    const rect=button.getBoundingClientRect();
-    px=Math.max(-1,Math.min(1,((event.clientX-rect.left)/rect.width-.5)*2));
-    py=Math.max(-1,Math.min(1,(.5-(event.clientY-rect.top)/rect.height)*2));
-    button.style.setProperty('--orb-tilt-x',(py*4).toFixed(2)+'deg');
-    stage.style.setProperty('--scene-tilt-x',(py*1.7).toFixed(2)+'deg');
-    button.style.setProperty('--orb-tilt-y',(px*5).toFixed(2)+'deg');
-    stage.style.setProperty('--scene-tilt-y',(px*2.2).toFixed(2)+'deg');
-    renderOrb();
-  },{passive:true});
-  button.addEventListener('pointerleave',()=>{
-    px=0;py=0;
-    button.style.setProperty('--orb-tilt-x','0deg');
-    stage.style.setProperty('--scene-tilt-x','0deg');
-    button.style.setProperty('--orb-tilt-y','0deg');
-    stage.style.setProperty('--scene-tilt-y','0deg');
-    renderOrb();
-  },{passive:true});
-
-  let gl=null;
-  try{
-    gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
-    if(!gl)return;
-
-    const vs=`
-      attribute vec2 aPosition;
-      varying vec2 vUv;
-      void main(){vUv=aPosition*.5+.5;gl_Position=vec4(aPosition,0.0,1.0);}
-    `;
-    const fs=`
-      precision mediump float;
-      uniform vec2 uResolution;
-      uniform vec2 uPointer;
-      uniform float uTime;
-      uniform float uActive;
-      varying vec2 vUv;
-
-      float hash3(vec3 p){
-        p=fract(p*.1031);p+=dot(p,p.yzx+33.33);
-        return fract((p.x+p.y)*p.z);
-      }
-      float noise3(vec3 p){
-        vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
-        float a=hash3(i),b=hash3(i+vec3(1.,0.,0.));
-        float c=hash3(i+vec3(0.,1.,0.)),d=hash3(i+vec3(1.,1.,0.));
-        float e=hash3(i+vec3(0.,0.,1.)),f1=hash3(i+vec3(1.,0.,1.));
-        float g=hash3(i+vec3(0.,1.,1.)),h=hash3(i+vec3(1.,1.,1.));
-        return mix(mix(mix(a,b,f.x),mix(c,d,f.x),f.y),
-                   mix(mix(e,f1,f.x),mix(g,h,f.x),f.y),f.z);
-      }
-      float fbm(vec3 p){
-        float v=0.,amp=.5;
-        for(int i=0;i<4;i++){v+=amp*noise3(p);p=p*2.03+vec3(1.7,9.2,3.4);amp*=.5;}
-        return v;
-      }
-      vec3 rotX(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);}
-      vec3 rotY(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
-
-      void main(){
-        vec2 p=(vUv-.5)*2.;
-        p.x*=uResolution.x/max(1.,uResolution.y);
-        p*=.84;
-        vec3 ro=vec3(0.,0.,2.8),rd=normalize(vec3(p,-2.5));
-        float radius=.72,b=dot(ro,rd),c=dot(ro,ro)-radius*radius,h=b*b-c;
-        float d=length(p);
-        float halo=exp(-pow((d-.73)*10.,2.))*.17+exp(-d*3.6)*.025;
-        vec3 col=vec3(.08,.42,.30)*halo;
-        float alpha=halo;
-
-        if(h>0.){
-          float t=-b-sqrt(h);
-          if(t>0.){
-            vec3 hit=ro+rd*t,n=normalize(hit);
-            n=rotX(n,uPointer.y*.13+sin(uTime*.19)*.025);
-            n=rotY(n,uTime*.12+uPointer.x*.20);
-            vec3 viewDir=normalize(ro-hit);
-            vec3 lightDir=normalize(vec3(-.48+uPointer.x*.08,.68-uPointer.y*.06,.82));
-            float diffuse=max(dot(n,lightDir),0.);
-            vec3 halfDir=normalize(lightDir+viewDir);
-            float spec=pow(max(dot(n,halfDir),0.),54.);
-            float softSpec=pow(max(dot(n,halfDir),0.),13.);
-            float fresnel=pow(1.-max(dot(n,viewDir),0.),3.);
-            float cloud=fbm(n*5.3+vec3(0.,uTime*.055,uTime*.035));
-            float lon=atan(n.z,n.x),lat=asin(clamp(n.y,-1.,1.));
-            float wave=sin(lon*4.+lat*7.+uTime*(.22+uActive*.16)+cloud*4.);
-            float veins=pow(max(0.,1.-abs(wave)),12.);
-            float purple=smoothstep(.68,.94,fbm(n*8.+vec3(3.,-uTime*.035,1.)));
-            vec3 base=mix(vec3(.006,.035,.030),vec3(.018,.22,.135),smoothstep(.22,.82,cloud));
-            base+=veins*vec3(.055,.42,.27);
-            base=mix(base,vec3(.15,.045,.29),purple*.34);
-            col=base*(.24+diffuse*.92);
-            col+=vec3(.34,.82,.58)*spec*.88+vec3(.11,.34,.26)*softSpec*.23;
-            col+=vec3(.08,.62,.43)*fresnel*(.42+uActive*.22);
-            col+=vec3(.20,.08,.36)*pow(max(n.x,0.),2.)*.22;
-            col+=vec3(.88,1.,.94)*pow(max(dot(n,normalize(vec3(-.55,.78,1.))),0.),190.)*.78;
-            col=pow(max(col,vec3(0.)),vec3(.88));
-            alpha=1.;
-          }
-        }
-        gl_FragColor=vec4(col,clamp(alpha,0.,1.));
-      }
-    `;
-
-    function shader(type,source){
-      const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
-      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn('MAVYREN orb shader:',gl.getShaderInfoLog(s));gl.deleteShader(s);return null;}
-      return s;
-    }
-    const v=shader(gl.VERTEX_SHADER,vs),f=shader(gl.FRAGMENT_SHADER,fs);
-    if(!v||!f)return;
-    const program=gl.createProgram();gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);
-    if(!gl.getProgramParameter(program,gl.LINK_STATUS)){console.warn('MAVYREN orb:',gl.getProgramInfoLog(program));return;}
-    gl.useProgram(program);
-    const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-    const loc=gl.getAttribLocation(program,'aPosition');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    const uRes=gl.getUniformLocation(program,'uResolution'),uPtr=gl.getUniformLocation(program,'uPointer');
-    const uTime=gl.getUniformLocation(program,'uTime'),uActive=gl.getUniformLocation(program,'uActive');
-    gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
-    stage.classList.add('nova-orb-webgl-ready');
-
-    let raf=0,visible=true;
-    function frame(now){
-      raf=0;if(!visible||document.hidden)return;
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(uRes,canvas.width,canvas.height);gl.uniform2f(uPtr,px,py);
-      gl.uniform1f(uTime,reduced?0:now*.001);gl.uniform1f(uActive,active?1:0);
-      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-      if(!reduced)raf=requestAnimationFrame(frame);
-    }
-    renderOrb=()=>{if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(frame);};
-    function resize(){
-      const r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.5);
-      const w=Math.max(2,Math.round(r.width*dpr)),h=Math.max(2,Math.round(r.height*dpr));
-      if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
-      renderOrb();
-    }
-    if('ResizeObserver'in window){const ro=new ResizeObserver(resize);ro.observe(canvas);}
-    else window.addEventListener('resize',resize,{passive:true});
-    if('IntersectionObserver'in window){
-      const io=new IntersectionObserver(entries=>{
-        visible=!!entries[0].isIntersecting;
-        if(visible)renderOrb();else if(raf){cancelAnimationFrame(raf);raf=0;}
-      });
-      io.observe(stage);
-    }
-    document.addEventListener('visibilitychange',()=>{
-      if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}
-      else renderOrb();
-    });
-    resize();
-  }catch(error){console.warn('MAVYREN orb fallback enabled:',error);}
-})();
-</script>
 </body>
 </html>
