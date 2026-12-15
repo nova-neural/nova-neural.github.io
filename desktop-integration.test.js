@@ -121,7 +121,7 @@ test('computer command prompt discourages destructive and elevated operations', 
 test('tariff buttons lead to the official website and do not claim payment is active', () => {
   assert.match(renderer, /https:\/\/nova-neural\.github\.io\/plans\.html/);
   assert.match(plans, /Оплата пока не подключена/);
-  assert.match(plans, /сейчас списаний и приёма платежей через NOVA AI нет/i);
+  assert.match(plans, /сейчас списаний и приёма платежей через MAVYREN AI нет/i);
 });
 
 test('ZIP builder blocks common credential files and private-key extensions', () => {
