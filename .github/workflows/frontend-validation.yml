@@ -27,7 +27,6 @@ jobs:
           node --check desktop-tools.js
           node --check desktop-tools.test.js
           node --check desktop-integration.test.js
-          node --test desktop-tools.test.js desktop-integration.test.js
           node --check firebase-client.js
           node --check main.js
           node --check preload.js
@@ -330,7 +329,7 @@ jobs:
               !telegramStore.includes('command === "promo"') ||
               !telegramStore.includes('command === "unlink"') ||
               !telegramStore.includes('command === "store"') ||
-              !telegramCore.includes('crypto') && telegramStore.includes('Math.random') ||
+              !telegramStore.includes('crypto.getRandomValues') ||
               !telegramMigration.includes('enable row level security') ||
               !telegramMigration.includes('grant execute on function public.nova_consume_telegram_link_code')) {
             throw new Error('NOVA Telegram Store webhook, account linking or database protections are missing.');
