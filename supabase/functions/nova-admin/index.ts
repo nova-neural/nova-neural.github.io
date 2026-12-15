@@ -111,7 +111,7 @@ async function testAllModels(admin: ReturnType<typeof createClient>, actorUserId
       duration_ms: item.duration_ms,
       error_code: item.error_code,
     });
-    if (error) console.error("NOVA model test event write failed:", error.message);
+    if (error) console.error("MAVYREN model test event write failed:", error.message);
   }
   const removalCandidates = globalFailure ? [] : results.filter((item) => item.removable).map((item) => item.id);
   return {
@@ -268,7 +268,7 @@ Deno.serve(async (req: Request) => {
   if (origin && !ALLOWED_ORIGINS.has(origin)) return respond({ error: "Origin not allowed" }, 403);
   const authHeader = req.headers.get("Authorization") || "";
   const token = authHeader.match(/^Bearer\s+(\S+)$/i)?.[1];
-  if (!token) return respond({ error: "Войди в NOVA AI." }, 401);
+  if (!token) return respond({ error: "Войди в MAVYREN AI." }, 401);
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -279,7 +279,7 @@ Deno.serve(async (req: Request) => {
   const admin = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: adminRow, error: roleError } = await admin.from("nova_admin_users").select("user_id,role").eq("user_id", authData.user.id).maybeSingle();
   if (roleError) {
-    console.error("NOVA admin role lookup failed:", roleError.message);
+    console.error("MAVYREN admin role lookup failed:", roleError.message);
     return respond({ error: "Не удалось проверить права администратора." }, 500);
   }
   if (!adminRow || !["owner", "senior", "junior"].includes(adminRow.role)) return respond({ error: "Доступ запрещён: у аккаунта нет прав администратора." }, 403);
@@ -356,7 +356,7 @@ Deno.serve(async (req: Request) => {
     }
     return respond({ error: "Неизвестное действие панели." }, 400);
   } catch (error) {
-    console.error("NOVA admin action failed:", error);
+    console.error("MAVYREN admin action failed:", error);
     return respond({ error: "Не удалось выполнить действие панели." }, 500);
   }
 });
