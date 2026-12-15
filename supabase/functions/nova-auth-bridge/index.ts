@@ -56,7 +56,7 @@ async function verifyFirebaseToken(idToken: string, firebaseApiKey: string) {
   if (!response.ok) {
     const details = await response.json().catch(() => ({}));
     const reason = details?.error?.message || `HTTP ${response.status}`;
-    console.error("[NOVA] Firebase accounts:lookup failed:", reason);
+    console.error("[MAVYREN] Firebase accounts:lookup failed:", reason);
     throw new Error(`Firebase account lookup failed: ${reason}`);
   }
   const payload = await response.json();
@@ -99,7 +99,7 @@ Deno.serve(async (req: Request) => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceRoleKey) {
-    console.error("NOVA auth bridge is missing Supabase server credentials.");
+    console.error("MAVYREN auth bridge is missing Supabase server credentials.");
     return respond({ error: "Сервер авторизации временно недоступен." }, 500);
   }
 
@@ -112,7 +112,7 @@ Deno.serve(async (req: Request) => {
   }
   if (!firebaseUser) return respond({ error: "Firebase-сессия недействительна или аккаунт отключён. Войди снова." }, 401);
   if (!firebaseUser.emailVerified) {
-    return respond({ error: "Подтверди email по ссылке из письма, прежде чем входить в NOVA AI." }, 403);
+    return respond({ error: "Подтверди email по ссылке из письма, прежде чем входить в MAVYREN AI." }, 403);
   }
 
   const admin = createClient(supabaseUrl, serviceRoleKey, {
@@ -194,7 +194,7 @@ Deno.serve(async (req: Request) => {
       firebase_project: FIREBASE_PROJECT_ID,
     });
   } catch (error) {
-    console.error("NOVA Firebase-to-backend account bridge failed:", error);
-    return respond({ error: "Не удалось связать Firebase-аккаунт с сервером NOVA AI." }, 500);
+    console.error("MAVYREN Firebase-to-backend account bridge failed:", error);
+    return respond({ error: "Не удалось связать Firebase-аккаунт с сервером MAVYREN AI." }, 500);
   }
 });
