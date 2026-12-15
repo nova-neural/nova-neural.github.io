@@ -1,6 +1,6 @@
-# NOVA AI 2.0 — Developer Edition for Windows
+# MAVYREN AI 2.0 — Developer Edition for Windows
 
-NOVA AI is an Electron desktop application for Windows with a regular AI chat and a separate **NOVA CODEX** workspace. It connects to the configured OpenAI-compatible Chat Completions API.
+MAVYREN AI is an Electron desktop application for Windows with a regular AI chat and a separate **MAVYREN CODEX** workspace. It connects to the configured OpenAI-compatible Chat Completions API.
 
 > Project language: Russian. See [`README_RU.md`](README_RU.md) for the full Russian guide and feature details.
 
@@ -36,7 +36,7 @@ NOVA AI is an Electron desktop application for Windows with a regular AI chat an
    npm run check
    ```
 
-5. Start NOVA AI:
+5. Start MAVYREN AI:
 
    ```cmd
    npm start
@@ -74,7 +74,7 @@ See [`SECURITY.md`](SECURITY.md) for reporting guidance.
 No open-source license is included in this repository. Unless a license is added, others should not assume they have permission to reuse, modify, or distribute the source.
 
 
-## NOVA AI 2.0 — Developer Edition
+## MAVYREN AI 2.0 — Developer Edition
 
 - **Developer Studio:** open a local project folder, browse and edit supported text files, save with Ctrl+S, and run commands in an integrated PowerShell/Bash terminal. File operations are confined to the selected project folder. Terminal commands execute with the current Windows user permissions and require explicit user action.
 - **Deep Research:** Web Research integration with lite, standard and deep effort; returns the report and source links.
@@ -85,6 +85,6 @@ No open-source license is included in this repository. Unless a license is added
 - **Image generation:** server-side image endpoint; enter an exact image model ID enabled for your provider account. Chat model routes are not automatically image models.
 - **Task automation:** save named local command shortcuts and run them manually from an opened project. No background execution.
 
-The research and image tools use the server-side `nova-tools` Edge Function and the provider secret is never sent to the renderer. Tool requests reserve usage against the same per-account monthly NOVA quota. The configured provider may apply its own separate balance and rate limits. The image model ID must be verified with your provider before use.
+The research and image tools use the server-side `nova-tools` Edge Function and the provider secret is never sent to the renderer. Tool requests reserve usage against the same per-account monthly MAVYREN quota. The configured provider may apply its own separate balance and rate limits. The image model ID must be verified with your provider before use.
 
-The integrated terminal is a real command shell. Only open trusted project folders and run commands you understand. NOVA does not execute generated code or automation scripts without an explicit user action.
+The integrated terminal is a real command shell. Only open trusted project folders and run commands you understand. MAVYREN does not execute generated code or automation scripts without an explicit user action.
