@@ -1,7 +1,7 @@
 {
-  "name": "nova-ai-desktop",
+  "name": "mavyren-ai-desktop",
   "version": "2.0.2",
-  "description": "NOVA AI — Developer Edition with local IDE, terminal, 24-model lab, research and AI tools",
+  "description": "MAVYREN AI — Developer Edition with local IDE, terminal, 24-model lab, research and AI tools",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -14,7 +14,7 @@
   },
   "build": {
     "appId": "com.novaai.desktop",
-    "productName": "NOVA AI",
+    "productName": "MAVYREN AI",
     "directories": {
       "output": "release"
     },
@@ -52,6 +52,6 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     },
-    "artifactName": "NOVA-AI-Setup.${ext}"
+    "artifactName": "MAVYREN-AI-Setup.${ext}"
   }
 }
