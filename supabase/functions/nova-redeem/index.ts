@@ -19,13 +19,13 @@ Deno.serve(async (req: Request) => {
 
   const authHeader = req.headers.get("Authorization") || "";
   const token = authHeader.match(/^Bearer\s+(\S+)$/i)?.[1];
-  if (!token) return json({ error: "Войди в аккаунт NOVA AI, чтобы активировать промокод." }, 401);
+  if (!token) return json({ error: "Войди в аккаунт MAVYREN AI, чтобы активировать промокод." }, 401);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !anonKey || !serviceRoleKey) {
-    console.error("NOVA promo function secrets are incomplete.");
+    console.error("MAVYREN promo function secrets are incomplete.");
     return json({ error: "Сервер промокодов не настроен." }, 500);
   }
 
@@ -58,7 +58,7 @@ Deno.serve(async (req: Request) => {
   });
 
   if (error) {
-    console.error("NOVA promo redemption failed:", error.message);
+    console.error("MAVYREN promo redemption failed:", error.message);
     return json({ error: "Не удалось активировать промокод. Попробуй позже." }, 500);
   }
 
@@ -67,7 +67,7 @@ Deno.serve(async (req: Request) => {
       invalid_code: "Такого промокода нет или он отключён.",
       promo_limit_reached: "Лимит активаций этого промокода уже исчерпан.",
       already_redeemed: "Ты уже активировал этот промокод.",
-      not_authenticated: "Войди в аккаунт NOVA AI.",
+      not_authenticated: "Войди в аккаунт MAVYREN AI.",
     };
     const reason = String(data?.error || "invalid_code");
     const status = reason === "already_redeemed" ? 409 : reason === "promo_limit_reached" ? 410 : 400;
