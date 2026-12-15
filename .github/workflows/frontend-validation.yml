@@ -33,6 +33,9 @@ jobs:
           node --check preload.js
           node --check community.js
           node --check support.js
+          node --check supabase/functions/nova-telegram/core.mjs
+          node --check supabase/functions/nova-telegram/core.test.mjs
+          node --test desktop-tools.test.js desktop-integration.test.js supabase/functions/nova-telegram/core.test.mjs
 
       - name: Check NOVA UI, contacts, auth and DOM references
         run: |
@@ -48,6 +51,9 @@ jobs:
           const preload = fs.readFileSync('preload.js', 'utf8');
           const desktopTools = fs.readFileSync('desktop-tools.js', 'utf8');
           const desktopToolsTests = fs.readFileSync('desktop-tools.test.js', 'utf8');
+          const telegramStore = fs.readFileSync('supabase/functions/nova-telegram/index.ts', 'utf8');
+          const telegramCore = fs.readFileSync('supabase/functions/nova-telegram/core.mjs', 'utf8');
+          const telegramMigration = fs.readFileSync('supabase/migrations/20261215131500_nova_telegram_store.sql', 'utf8');
           if (!mainProcess.includes("ipcMain.handle('auth:open-portal'") ||
               !mainProcess.includes("ipcMain.handle('project:export-zip'") ||
               !mainProcess.includes("ipcMain.handle('computer:run-command'") ||
@@ -153,6 +159,7 @@ jobs:
             'novaQuotaBonusDetail','novaQuotaTotalDetail',
             'authNickname','authVerificationActions','authResendVerification','authCheckVerification','nicknameSetupModal','nicknameSetupInput',
             'nicknameSetupSave','profileNicknameInput','profileNicknameSave',
+            'telegramLinkCreate','telegramLinkCopy','telegramLinkCode','telegramLinkStatus','telegramLinkCodeBox',
             'navNanoBanana','nanoBananaWorkspace','nanoBananaPrompt','nanoBananaPromptCount',
             'nanoBananaModel','nanoBananaModelHint','nanoBananaSize','nanoBananaGenerate',
             'nanoBananaStatus','nanoBananaResult'
@@ -315,5 +322,21 @@ jobs:
             throw new Error('robots.txt crawler rules or sitemap reference are missing');
           }
 
-          console.log('NOVA UI and SEO checks passed: DOM, auth, 24 models, metadata, structured data and sitemap');
+          if (!telegramStore.includes('X-Telegram-Bot-Api-Secret-Token') ||
+              !telegramStore.includes('nova_consume_telegram_link_code') ||
+              !telegramStore.includes('nova_redeem_promo') ||
+              !telegramStore.includes('create_link_code') ||
+              !telegramStore.includes('command === "balance"') ||
+              !telegramStore.includes('command === "promo"') ||
+              !telegramStore.includes('command === "unlink"') ||
+              !telegramStore.includes('command === "store"') ||
+              !telegramCore.includes('crypto') && telegramStore.includes('Math.random') ||
+              !telegramMigration.includes('enable row level security') ||
+              !telegramMigration.includes('grant execute on function public.nova_consume_telegram_link_code')) {
+            throw new Error('NOVA Telegram Store webhook, account linking or database protections are missing.');
+          }
+          if (telegramStore.includes('sendInvoice') || telegramStore.includes('createInvoiceLink')) {
+            throw new Error('Telegram payments must remain disabled until a lawful merchant setup is ready.');
+          }
+          console.log('NOVA UI, SEO and Telegram Store checks passed: DOM, auth, 24 models, security and account linking');
           NODE
