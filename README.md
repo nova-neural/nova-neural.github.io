@@ -42,7 +42,7 @@ MAVYREN AI is an Electron desktop application for Windows with a regular AI chat
    npm start
    ```
 
-   On Windows, `NOVA_START.bat` is also provided. It installs dependencies on first launch and attempts to repair a missing Electron binary from the local Electron cache or installer.
+   On Windows, `MAVYREN_START.bat` is also provided; старый `NOVA_START.bat` оставлен как совместимый ярлык. It installs dependencies on first launch and attempts to repair a missing Electron binary from the local Electron cache or installer.
 
 6. Open connection settings in the app and enter your own model provider API key. Never paste the key into source files or commit it to GitHub.
 
