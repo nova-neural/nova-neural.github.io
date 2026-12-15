@@ -173,7 +173,7 @@ function createWindow() {
     minWidth: 900,
     minHeight: 650,
     backgroundColor: '#f6f9f7',
-    title: 'NOVA AI',
+    title: 'MAVYREN AI',
     icon: path.join(__dirname, 'nova-icon.ico'),
     autoHideMenuBar: true,
     webPreferences: {
@@ -350,12 +350,12 @@ ipcMain.handle('computer:run-command', async (_, rawCommand) => {
   const command = rawCommand.trim();
   const forbidden = /(?:\b(?:remove-item|del|erase|rmdir|format|diskpart|shutdown|restart-computer|stop-computer|reg\s+delete|set-executionpolicy|cipher\s+\/w)\b|\brm\s+-rf\b|\bsudo\b|\binvoke-expression\b|\biex\b|\bgit\s+clean\b|\bgit\s+reset\s+--hard\b|\bgit\s+push\s+--force\b|\bstart-process\b[^\n]*\-verb\s+runas)/i;
   if (forbidden.test(command)) {
-    throw new Error('Эта команда заблокирована защитой NOVA как потенциально разрушительная или требующая повышения прав.');
+    throw new Error('Эта команда заблокирована защитой MAVYREN как потенциально разрушительная или требующая повышения прав.');
   }
   const confirmation = await dialog.showMessageBox(win, {
     type: 'warning',
     title: 'Подтверждение управления компьютером',
-    message: 'NOVA AI запрашивает запуск команды.',
+    message: 'MAVYREN AI запрашивает запуск команды.',
     detail: 'Рабочая папка:\n' + cwd + '\n\nКоманда:\n' + command + '\n\nКоманда будет запущена от имени твоего пользователя. Просмотри её перед подтверждением.',
     buttons: ['Отмена', 'Выполнить команду'],
     defaultId: 0,
