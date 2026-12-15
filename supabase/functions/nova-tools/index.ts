@@ -21,7 +21,7 @@ async function settleUsage(admin: ReturnType<typeof createClient>, userId: strin
     p_promo_reserved_tokens: Number(reservation.promo_reserved_tokens) || 0,
     p_actual_tokens: actualTokens,
   });
-  if (error) console.error("NOVA tools usage settlement failed:", error.message);
+  if (error) console.error("MAVYREN tools usage settlement failed:", error.message);
   return data || null;
 }
 async function recordAdminEvent(
@@ -44,9 +44,9 @@ async function recordAdminEvent(
       duration_ms: Math.max(0, Math.round(durationMs)),
       error_code: errorCode,
     });
-    if (error) console.error("NOVA admin event write failed:", error.message);
+    if (error) console.error("MAVYREN admin event write failed:", error.message);
   } catch (error) {
-    console.error("NOVA admin event write failed:", error);
+    console.error("MAVYREN admin event write failed:", error);
   }
 }
 
@@ -62,15 +62,15 @@ Deno.serve(async (req: Request) => {
 
   const authHeader = req.headers.get("Authorization") || "";
   const token = authHeader.match(/^Bearer\s+(\S+)$/i)?.[1];
-  if (!token) return json({ error: "Войди в NOVA AI." }, 401);
+  if (!token) return json({ error: "Войди в MAVYREN AI." }, 401);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const apiKey = Deno.env.get("APINEX_API_KEY");
   if (!supabaseUrl || !anonKey || !serviceRoleKey || !apiKey) {
-    console.error("NOVA tools secrets are incomplete.");
-    return json({ error: "Сервер NOVA AI не настроен." }, 500);
+    console.error("MAVYREN tools secrets are incomplete.");
+    return json({ error: "Сервер MAVYREN AI не настроен." }, 500);
   }
 
   const auth = createClient(supabaseUrl, anonKey, {
@@ -117,11 +117,11 @@ Deno.serve(async (req: Request) => {
     p_reserved_tokens: reserveTokens,
   });
   if (reserveError || !reservation) {
-    console.error("NOVA tools quota reservation failed:", reserveError?.message);
+    console.error("MAVYREN tools quota reservation failed:", reserveError?.message);
     return json({ error: "Не удалось проверить месячный лимит. Попробуй позже." }, 500);
   }
   if (!reservation.allowed) return json({
-    error: "Месячный лимит NOVA AI исчерпан. Баланс обновится в начале следующего месяца.",
+    error: "Месячный лимит MAVYREN AI исчерпан. Баланс обновится в начале следующего месяца.",
     quota: reservation,
   }, 429);
 
