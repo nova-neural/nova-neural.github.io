@@ -1,4 +1,4 @@
-name: NOVA frontend validation
+name: MAVYREN AI frontend validation
 
 on:
   push:
@@ -132,7 +132,7 @@ jobs:
           for (const requiredFile of ['main.js','preload.js','desktop-tools.js','index.html','renderer.js','styles.css','firebase-client.js','download.html','plans.html','nova-icon.ico']) {
             if (!packagedFiles.has(requiredFile)) throw new Error('Desktop installer omits required app file: ' + requiredFile);
           }
-          if (packageJson.build?.artifactName !== 'NOVA-AI-Setup.${ext}') {
+          if (packageJson.build?.artifactName !== 'MAVYREN-AI-Setup.${ext}') {
             throw new Error('Windows installer filename does not match the website download link.');
           }
 
@@ -293,15 +293,15 @@ jobs:
           const aboutPage = fs.readFileSync('about.html', 'utf8');
           if (!html.includes('href="download.html"') ||
               !aboutPage.includes('href="download.html"') ||
-              !downloadPage.includes('https://github.com/nova-neural/nova-neural.github.io/releases/latest/download/NOVA-AI-Setup.exe') ||
+              !downloadPage.includes('https://github.com/nova-neural/nova-neural.github.io/releases/latest/download/MAVYREN-AI-Setup.exe') ||
               !plansPage.includes('Оплата пока не подключена')) {
-            throw new Error('NOVA Windows download page or its download links are missing.');
+            throw new Error('MAVYREN AI Windows download page or its download links are missing.');
           }
 
           if (!html.includes('application/ld+json') ||
               !html.includes('"@type": "WebApplication"') ||
-              !html.includes('"name": "NOVA AI"')) {
-            throw new Error('NOVA AI structured data is missing');
+              !html.includes('"name": "MAVYREN AI"')) {
+            throw new Error('MAVYREN AI structured data is missing');
           }
 
           const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
