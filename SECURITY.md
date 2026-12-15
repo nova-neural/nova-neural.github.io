@@ -2,7 +2,7 @@
 
 ## Protect your API key
 
-NOVA AI needs an APInex API key for model requests. Enter the key only in the application's connection settings. Do not hard-code it in JavaScript, HTML, JSON, README files, screenshots, Git commits, or GitHub Issues.
+MAVYREN AI needs an APInex API key for model requests. Enter the key only in the application's connection settings. Do not hard-code it in JavaScript, HTML, JSON, README files, screenshots, Git commits, or GitHub Issues.
 
 The Electron main process stores the key using `safeStorage` when the operating system supports encryption. This does not make it safe to publish the key or share local application data.
 
