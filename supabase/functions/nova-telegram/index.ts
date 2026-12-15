@@ -185,6 +185,18 @@ async function showBalance(admin, message, userId) {
     .eq("user_id", userId).maybeSingle();
   if (error || !row) throw error || new Error("NOVA balance row missing.");
   const reset = row.period_start !== period;
+  if (reset) {
+    const { error: resetError } = await admin.from("nova_token_usage")
+      .update({
+        period_start: period,
+        used_tokens: 0,
+        reserved_tokens: 0,
+        reserved_promo_tokens: 0,
+        updated_at: now.toISOString(),
+      })
+      .eq("user_id", userId);
+    if (resetError) throw resetError;
+  }
   const used = reset ? 0 : Number(row.used_tokens) || 0;
   const reserved = reset ? 0 : Number(row.reserved_tokens) || 0;
   const promo = Number(row.promo_tokens) || 0;
