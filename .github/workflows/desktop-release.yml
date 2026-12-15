@@ -1,111 +1,22 @@
-name: MAVYREN AI Windows installer
+name: Legacy Windows installer workflow (retired)
 
 on:
   push:
     branches: [main]
     paths:
-      - 'package.json'
-      - 'main.js'
-      - 'preload.js'
-      - 'desktop-tools.js'
-      - 'desktop-tools.test.js'
-      - 'desktop-integration.test.js'
-      - 'index.html'
-      - 'renderer.js'
-      - 'styles.css'
-      - 'firebase-client.js'
-      - 'community.html'
-      - 'community.js'
-      - 'community.css'
-      - 'support.html'
-      - 'support.js'
-      - 'support.css'
-      - 'about.html'
-      - 'download.html'
-      - 'plans.html'
-      - 'privacy-policy.html'
-      - 'public-offer.html'
-      - 'nova-icon.ico'
-      - 'nova-icon.png'
-      - 'assets/**'
-      - '.github/workflows/desktop-release.yml'
+      - ".github/workflows/desktop-release.yml"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: mavyren-ai-windows-installer-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build-windows:
-    runs-on: windows-latest
+  retired:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Check desktop source
-        run: npm run check
-
-      - name: Verify packaged application files
-        shell: pwsh
-        run: |
-          $package = Get-Content package.json -Raw | ConvertFrom-Json
-          $required = @('main.js','preload.js','desktop-tools.js','index.html','renderer.js','styles.css','firebase-client.js','download.html','plans.html','nova-icon.ico')
-          foreach ($file in $required) {
-            if ($package.build.files -notcontains $file) {
-              throw "Installer package is missing required file: $file"
-            }
-            if (-not (Test-Path $file)) {
-              throw "Required application file does not exist: $file"
-            }
-          }
-          if ($package.build.artifactName -ne 'MAVYREN-AI-Setup.${ext}') {
-            throw 'Installer name does not match the website download URL.'
-          }
-
-      - name: Build Windows installer
-        run: npm run dist
-
-      - name: Verify installer output
-        shell: pwsh
-        run: |
-          $installer = 'release/MAVYREN-AI-Setup.exe'
-          if (-not (Test-Path $installer)) {
-            Get-ChildItem release -ErrorAction SilentlyContinue | Format-Table Name,Length
-            throw 'MAVYREN-AI-Setup.exe was not created.'
-          }
-          Get-Item $installer | Format-List Name,Length
-
-      - name: Read application version
-        id: app
-        shell: pwsh
-        run: |
-          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-
-      - name: Publish Windows release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v${{ steps.app.outputs.version }}
-          target_commitish: ${{ github.sha }}
-          name: MAVYREN AI v${{ steps.app.outputs.version }} — Windows
-          body: |
-            Установщик MAVYREN AI для Windows 10/11 x64.
-
-            Файл: MAVYREN-AI-Setup.exe
-            Для входа в аккаунт и работы AI-моделей требуется интернет.
-          files: release/MAVYREN-AI-Setup.exe
-          overwrite_files: true
-          make_latest: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Installer builds moved to the new repository
+        run: echo "Windows installer builds are maintained in https://github.com/mavyren-ai/mavyren-ai.github.io"
