@@ -31,6 +31,8 @@ export function parseTelegramCommand(text) {
     ["🎟 активировать промокод", "promo_prompt"], ["промокод", "promo_prompt"],
     ["🛍 тарифы", "store"], ["тарифы", "store"],
     ["🔗 инструкция", "link_help"], ["привязать аккаунт", "link_help"],
+    ["📄 условия", "terms"], ["условия", "terms"],
+    ["🆘 поддержка", "support"], ["поддержка", "support"],
     ["ℹ️ помощь", "help"], ["помощь", "help"],
     ["🔓 отвязать", "unlink"], ["отвязать telegram", "unlink"],
   ]);
