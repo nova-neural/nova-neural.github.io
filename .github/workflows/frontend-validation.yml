@@ -44,6 +44,7 @@ jobs:
           const js = fs.readFileSync('renderer.js', 'utf8');
           const css = fs.readFileSync('styles.css', 'utf8');
           const supportJs = fs.readFileSync('support.js', 'utf8');
+          const privacyPolicy = fs.readFileSync('privacy-policy.html', 'utf8');
           const authBridge = fs.readFileSync('supabase/functions/nova-auth-bridge/index.ts', 'utf8');
           const adminFunction = fs.readFileSync('supabase/functions/nova-admin/index.ts', 'utf8');
           const mainProcess = fs.readFileSync('main.js', 'utf8');
@@ -333,6 +334,11 @@ jobs:
               !telegramMigration.includes('enable row level security') ||
               !telegramMigration.includes('grant execute on function public.nova_consume_telegram_link_code')) {
             throw new Error('NOVA Telegram Store webhook, account linking or database protections are missing.');
+          }
+          if (!privacyPolicy.includes('Telegram') ||
+              !privacyPolicy.includes('идентификатор Telegram') ||
+              !privacyPolicy.includes('командой /unlink')) {
+            throw new Error('NOVA privacy policy does not disclose Telegram Store data handling.');
           }
           if (telegramStore.includes('sendInvoice') || telegramStore.includes('createInvoiceLink')) {
             throw new Error('Telegram payments must remain disabled until a lawful merchant setup is ready.');
