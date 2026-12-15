@@ -1,10 +1,10 @@
-# Как выложить NOVA AI 1.7 на GitHub (Windows)
+# Как выложить MAVYREN AI 1.7 на GitHub (Windows)
 
 ## 1. Подготовь архив
 
-1. Скачай `NOVA_AI_GitHub_Ready_1.7.zip`.
-2. Распакуй его, например, в `C:\Users\YOUR_NAME\Desktop\NOVA-AI-GitHub`.
-3. Открой распакованную папку. В корне должны находиться `package.json`, `main.js`, `preload.js`, `index.html`, `renderer.js`, `styles.css`, `README.md`, `README_RU.md` и `NOVA_START.bat`.
+1. Скачай `MAVYREN_AI_GitHub_Ready_1.7.zip`.
+2. Распакуй его, например, в `C:\Users\YOUR_NAME\Desktop\MAVYREN-AI-GitHub`.
+3. Открой распакованную папку. В корне должны находиться `package.json`, `main.js`, `preload.js`, `index.html`, `renderer.js`, `styles.css`, `README.md`, `README_RU.md` и `MAVYREN_START.bat`.
 4. Не загружай `node_modules`, папку `release` или персональные файлы. Они исключены через `.gitignore`.
 
 ## 2. Создай репозиторий
@@ -20,7 +20,7 @@
 1. На странице нового пустого репозитория нажми **Add file → Upload files**.
 2. Перетащи в область загрузки ВСЕ файлы и папки из распакованной папки проекта. Загружай содержимое папки, а не сам ZIP.
 3. Убедись, что добавлены скрытые элементы `.gitignore`, `.gitattributes` и папка `.github`. В Проводнике Windows включи **Вид → Показать → Скрытые элементы**, если они не видны.
-4. В поле сообщения коммита напиши `Add NOVA AI 1.7 source`.
+4. В поле сообщения коммита напиши `Add MAVYREN AI 1.7 source`.
 5. Нажми **Commit changes**.
 
 После загрузки на главной странице репозитория должны отображаться файлы `package.json`, `main.js`, `index.html` и `README.md` прямо на верхнем уровне. Если видишь только ZIP-файл или вложенную папку, значит архив не был распакован перед загрузкой.
@@ -29,9 +29,9 @@
 
 1. Установи GitHub Desktop: <https://desktop.github.com/>.
 2. В GitHub Desktop выбери **File → Add local repository** или создай новый репозиторий.
-3. Укажи распакованную папку NOVA AI. Если Git-репозитория там ещё нет, выбери создание репозитория в этой папке.
+3. Укажи распакованную папку MAVYREN AI. Если Git-репозитория там ещё нет, выбери создание репозитория в этой папке.
 4. В списке изменений проверь, что нет `node_modules`, API-ключей или личных файлов.
-5. Введи сообщение `Add NOVA AI 1.7 source`, нажми **Commit to main**, затем **Publish repository**.
+5. Введи сообщение `Add MAVYREN AI 1.7 source`, нажми **Commit to main**, затем **Publish repository**.
 6. Выбери Private или Public и опубликуй репозиторий.
 
 ## 5. Способ через Git в командной строке
@@ -42,7 +42,7 @@
 git init
 git add .
 git status
-git commit -m "Add NOVA AI 1.7 source"
+git commit -m "Add MAVYREN AI 1.7 source"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/nova-ai-desktop.git
 git push -u origin main
@@ -60,7 +60,7 @@ npm run check
 npm start
 ```
 
-Или запусти `NOVA_START.bat`. После открытия приложения введи свой API-ключ провайдера моделей в настройках подключения. Не добавляй ключ в GitHub, README, `main.js`, `renderer.js`, скриншоты или Issues.
+Или запусти `MAVYREN_START.bat`. После открытия приложения введи свой API-ключ провайдера моделей в настройках подключения. Не добавляй ключ в GitHub, README, `main.js`, `renderer.js`, скриншоты или Issues.
 
 ## Важно о секретах и публичном репозитории
 
